@@ -1,8 +1,8 @@
 /* Nanhe Taare service worker: works offline after the first visit.
    App files: network-first (always fresh when online, cached copy offline) — never stuck on an old version.
    Pictures/icons/data/fonts: cache-first. Firebase (login/cloud) is never cached. */
-const V = 'nt-v6';
-const SHELL = ['./', './index.html', './app.css?v=6', './app.js?v=6', './rang.js?v=1', './cloud.js?v=2', './privacy.html', './firebase-config.js', './manifest.json', './data/seekho.json', './icons/taara.svg', './icons/icon-192.png'];
+const V = 'nt-v7';
+const SHELL = ['./', './index.html', './app.css?v=7', './app.js?v=7', './rang.js?v=1', './cloud.js?v=2', './privacy.html', './firebase-config.js', './manifest.json', './data/seekho.json', './icons/taara.svg', './icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
