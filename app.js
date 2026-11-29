@@ -393,7 +393,8 @@
   };
   const drawCard = (dir) => {
     const { set, i, k } = card; const it = set.items[i]; const c = cardText(it);
-    const pic = it.img ? `<img src="${esc(it.img)}" alt="" width="150" height="150">` : `<span class="${isEmoji(c.e || it.e) ? '' : 'txt'}">${esc(c.e || it.e)}</span>`;
+    const im = c.img || it.img;
+    const pic = im ? `<img src="${esc(im)}" alt="" width="150" height="150">` : `<span class="${isEmoji(c.e || it.e) ? '' : 'txt'}">${esc(c.e || it.e)}</span>`;
     document.getElementById('cardbox').innerHTML = `
       <button class="fcard c${k % 6}b ${dir ? `in-${dir}` : ''}" data-card="tap" aria-label="${esc(c.big)}"><span class="pic">${pic}</span><b class="big">${esc(c.big)}</b>${c.sub && c.sub !== c.big ? `<span class="small">${esc(c.sub)}</span>` : ''}</button>
       <p class="hint">👆 ${esc(t('tapHear'))}</p>`;

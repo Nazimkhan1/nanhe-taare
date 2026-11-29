@@ -9,7 +9,11 @@ const { KIDS_SETS } = await import(join(SITE, 'src/kids.mjs'));
 const PICK = [['abc'], ['hindi-varnamala'], ['bangla-bornomala'], ['ginti', 20], ['colours'], ['shapes'], ['fruits'], ['vegetables'], ['animals'], ['birds'], ['flowers'], ['body-parts'], ['vehicles'], ['week-days'], ['months']];
 const SPK = { hi: { say: 'hi', sub: 'en', al: 'hi' }, hinglish: { say: 'hi', sub: 'en', al: 'hi' }, bn: { say: 'bn', sub: 'en', al: 'bn' }, en: { say: 'en', sub: 'hi', al: 'en' } };
 const kslug = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const pic = (e) => { const m = /src="([^"]+)"/.exec(e || ''); return m ? { img: NG + m[1] } : { e }; };
+// Small children recognise an animal from its whole body, not a face-only emoji: use the full-body emoji, or our own
+// full-body picture (img/kids/*.svg, drawn for this app) where no full-body emoji exists.
+const FULL = { '🐶': '🐕', '🐱': '🐈', '🐯': '🐅', '🐰': '🐇', '🐭': '🐁', '🐴': '🐎', '🐵': '🐒', '🦁': { img: 'img/kids/lion.svg' }, '🐻': { img: 'img/kids/bear.svg' }, '🦊': { img: 'img/kids/fox.svg' }, '🐸': { img: 'img/kids/frog.svg' }, '🦓': { img: 'img/kids/zebra.svg' } };
+const full = (e) => { const f = FULL[e]; return f === undefined ? { e } : typeof f === 'string' ? { e: f } : { ...f }; };
+const pic = (e) => { const m = /src="([^"]+)"/.exec(e || ''); return m ? { img: NG + m[1] } : full(e); };
 let missing = 0;
 const clip = (rel) => { if (!existsSync(join(SITE, 'src', rel))) missing++; return NG + rel; };
 const out = PICK.map(([slug, max]) => {
@@ -22,7 +26,7 @@ const out = PICK.map(([slug, max]) => {
     }
     const per = {};
     for (const [code, k] of Object.entries(SPK)) per[code] = { big: it[k.say], sub: it[k.sub] || '', say: it[k.say], audio: clip(`/assets/kids-audio/${k.al}/${slug}-${kslug(it.en)}.mp3`), vl: k.al };
-    if (it.emojiBn) per.bn.e = it.emojiBn;
+    if (it.emojiBn) { const f = full(it.emojiBn); if (f.img) per.bn.img = f.img; else per.bn.e = f.e; }
     return { ...pic(it.emoji), ...per };
   });
   return { slug, emoji: s.emoji, name: s.name, items };
