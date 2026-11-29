@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each family (one parent Google account) can read/write only its own data.
+    match /families/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      match /children/{cid} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        // Only these few fields may be stored for a child (COPPA / DPDP: minimal data).
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['nick','avatar','ageBand','lang','stars','stickers','done','streak','createdAt','updatedAt'])
+          && (!('nick' in request.resource.data) || (request.resource.data.nick is string && request.resource.data.nick.size() <= 12));
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
