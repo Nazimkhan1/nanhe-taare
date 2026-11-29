@@ -174,4 +174,27 @@ button { border: 0; cursor: pointer; background: none; }
 body.hasnav .app { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 body.hasnav .toast { bottom: calc(110px + env(safe-area-inset-bottom)); }
 
+/* top header (like desi-games): brand · ⭐ · 🔊 · 🌐 — sticky */
+.top { position: sticky; top: 0; z-index: 26; display: flex; align-items: center; gap: 8px; max-width: 760px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) 14px 10px; background: rgba(255,247,230,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(59,42,26,.07); border-radius: 0 0 22px 22px; }
+.top[hidden] { display: none; }
+.top .brand { flex: 1; gap: 8px; font-size: 18px; min-width: 0; }
+.top .brand img { width: 40px; height: 40px; }
+.top .brand b { display: block; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .brand > span { min-width: 0; }
+.top .brand small { display: block; white-space: nowrap; font-size: 9.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #E8590C; line-height: 1.2; }
+.hpill { flex: none; min-height: 44px; padding: 0 11px; border-radius: 99px; background: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 2px 0 rgba(0,0,0,.07), 0 4px 10px rgba(0,0,0,.05); white-space: nowrap; }
+.hpill.round-h { width: 44px; padding: 0; font-size: 19px; }
+.hpill[data-h="stars"] { color: #E8590C; }
+.langmenu { position: absolute; right: 12px; top: calc(100% + 4px); background: #fff; border-radius: 18px; padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.15); display: grid; min-width: 150px; }
+.langmenu[hidden] { display: none; }
+.langmenu button { min-height: 48px; border-radius: 12px; font-weight: 800; font-size: 17px; text-align: left; padding: 0 14px; }
+.langmenu button.on { background: #FFE8CC; color: #D9480F; }
+.sec { display: flex; align-items: center; gap: 10px; margin: 8px 0 2px; }
+.sec h1 { flex: 1; margin: 0; font-size: clamp(26px, 7vw, 34px); font-weight: 800; line-height: 1.15; }
+.round.sm { width: 48px; height: 48px; font-size: 22px; }
+.note { text-align: center; color: var(--muted); font-weight: 600; font-size: 14px; line-height: 1.7; margin: 30px 0 6px; font-family: "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; }
+.note .orn { display: block; color: var(--orange); font-size: 16px; margin-bottom: 4px; }
+body.hasnav .app { padding-top: 6px; }
+.about { margin-top: 22px; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

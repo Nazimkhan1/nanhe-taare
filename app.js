@@ -94,6 +94,8 @@
     byName: ['{n} की बनाई तस्वीर', 'Coloured by {n}', '{n} ki banayi tasveer', '{n}-এর আঁকা ছবি'],
     todayPlay: ['आज का खेल', "Today's pick", 'Aaj ka khel', 'আজকের খেলা'],
     todaySay: ['चलो, आज यह करें!', "Let's do this today!", 'चलो, आज यह करें!', 'চলো, আজ এটা করি!'],
+    foot1: ['नन्हे तारों के लिए खेल-खेल में सीखना ⭐', 'Learning through play for little stars ⭐', 'Nanhe taaron ke liye khel-khel mein seekhna ⭐', 'ছোট্ট তারাদের জন্য খেলতে খেলতে শেখা ⭐'],
+    foot2: ['फ़्री · बिना लॉग-इन · बिना विज्ञापन · ऑफ़लाइन भी', 'Free · no login · no ads · works offline', 'Free · bina login · bina ad · offline bhi', 'ফ্রি · লগ-ইন নেই · বিজ্ঞাপন নেই · অফলাইনেও'],
     pBack: ['🧒 बच्चों वाले हिस्से पर लौटें', "🧒 Back to the children's part", '🧒 Bachchon wale hisse par lautein', '🧒 ছোটদের অংশে ফিরুন'],
   };
   const t = (k) => pick(T[k]);
@@ -194,6 +196,8 @@
 
   // ---- pieces
   const bar = (title, up) => `<div class="bar"><button class="round" data-act="${up ? 'up' : 'home'}" aria-label="${esc(up ? t('back') : t('home'))}">${up ? '⬅️' : '🏠'}</button><h1>${esc(title)}</h1><button class="round" data-act="speak" aria-label="${esc(t('listen'))}">🔊</button></div>`;
+  const secHead = (title) => `<div class="sec"><h1>${esc(title)}</h1><button class="round sm" data-act="speak" aria-label="${esc(t('listen'))}">🔊</button></div>`;
+  const footNote = () => `<p class="note"><span class="orn" aria-hidden="true">✦</span>${esc(t('foot1'))}<br>${esc(t('foot2'))}</p>`;
   const tile = (e, name, sub, cls, attrs, soon) => `<button class="tile ${cls}" ${attrs}>${soon ? '<span class="soon" aria-hidden="true">🌱</span>' : ''}<span class="e${isEmoji(e) ? '' : ' txt'}" aria-hidden="true">${esc(e)}</span><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
 
   // ---- screens
@@ -232,12 +236,11 @@
     dailyStar();
     const p = profile() || {};
     const name = p.name ? `, ${p.name}` : '';
-    $app.innerHTML = `<div class="bar"><span class="brand"><img src="icons/taara.svg" alt="" width="44" height="44">${esc(t('app'))}</span><button class="starpill" data-go="inaam" aria-label="${esc(t('sToday'))}">⭐ ${todayStars()}</button></div>
-      <button class="taara" data-act="taara" aria-label="Taara"><img src="icons/taara.svg" alt=""></button>
+    $app.innerHTML = `<button class="taara" data-act="taara" aria-label="Taara"><img src="icons/taara.svg" alt=""></button>
       <p class="hello">${esc(t('hello'))}${esc(name)}! ${p.av || '👋'}</p>
       <p class="sub">${esc(t('helloSub'))}</p>
       <div class="tiles">${SCREENS.map((s) => tile(s.e, pick(s.n), pick(s.s), `c${s.c}`, `data-go="${s.id}"`, false)).join('')}</div>
-      <button class="parentlink" data-go="mummy-papa">🔒 ${esc(t('parents'))}</button>`;
+      <button class="parentlink" data-go="mummy-papa">🔒 ${esc(t('parents'))}</button>${footNote()}`;
   };
 
   const renderSection = (s) => {
@@ -246,8 +249,8 @@
       const st = stars();
       extra = `<div class="stats"><div class="stat"><b>${todayStars()}</b><span>${esc(t('sToday'))}</span></div><div class="stat"><b>${st.total}</b><span>${esc(t('sTotal'))}</span></div><div class="stat"><b>${streakNow()}</b><span>${esc(t('sStreak'))}</span></div></div>`;
     }
-    $app.innerHTML = `${bar(pick(s.n))}${extra}<p class="sub">${esc(s.live ? t('pickSet') : t('soon'))}</p>
-      <div class="tiles">${s.items.map(([e, n, slug], k) => tile(e, pick(n), s.live && seen()[slug] ? '⭐' : '', `c${(s.c + k) % 6}`, s.live ? `data-set="${slug}" data-k="${k}"` : `data-item="${k}"`, !s.live)).join('')}</div>`;
+    $app.innerHTML = `${secHead(pick(s.n))}${extra}<p class="sub">${esc(s.live ? t('pickSet') : t('soon'))}</p>
+      <div class="tiles">${s.items.map(([e, n, slug], k) => tile(e, pick(n), s.live && seen()[slug] ? '⭐' : '', `c${(s.c + k) % 6}`, s.live ? `data-set="${slug}" data-k="${k}"` : `data-item="${k}"`, !s.live)).join('')}</div>${footNote()}`;
   };
 
   // parents: behind a small sum
@@ -265,19 +268,20 @@
   const renderParents = () => {
     if (!unlocked) {
       if (!lockQ) newLock();
-      $app.innerHTML = `${bar(t('lockTitle'))}<div class="wbox lock"><h2>🔒 ${esc(t('lockQ'))}</h2><p class="q">${lockQ.a} + ${lockQ.b} = ?</p>
+      $app.innerHTML = `${secHead(t('lockTitle'))}<div class="wbox lock"><h2>🔒 ${esc(t('lockQ'))}</h2><p class="q">${lockQ.a} + ${lockQ.b} = ?</p>
         <div class="choices">${lockQ.opts.map((o) => `<button class="choice" data-ans="${o}">${o}</button>`).join('')}</div></div>`;
       return;
     }
     const p = profile() || {}; const snd = settings().sound;
-    $app.innerHTML = `${bar(t('lockTitle'))}
+    $app.innerHTML = `${secHead(t('lockTitle'))}
       <div class="panel"><h3>🌐 ${esc(t('pLang'))}</h3><div class="row">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-plang="${l}">${esc(LNAME[l])}</button>`).join('')}</div></div>
       <div class="panel"><h3>🧒 ${esc(t('pChild'))}</h3><p style="font-size:20px">${p.av || ''} ${esc(p.name || '—')} ${p.age ? `· ${esc(p.age)} ${esc(t('years'))}` : ''}</p><div class="row"><button class="choice" data-act="edit">✏️ ${esc(t('pEdit'))}</button></div></div>
       <div class="panel"><h3>🔊 ${esc(t('pSound'))}</h3><div class="row"><button class="choice${snd ? ' on' : ''}" data-snd="1">${esc(t('on'))}</button><button class="choice${snd ? '' : ' on'}" data-snd="0">${esc(t('off'))}</button></div></div>
       <div class="panel"><h3>⏰ ${esc(t('pTime'))}</h3><p>${esc(t('pTimeP'))}</p></div>
       <div class="panel"><h3>📲 ${esc(t('pInstall'))}</h3>${standalone() ? `<p>${esc(t('pInstalled'))}</p>` : `${installEvt ? `<div class="row" style="margin-bottom:10px"><button class="choice on" data-act="install">${esc(t('pInstallBtn'))}</button></div>` : ''}<p>${esc(t('pInstallP'))}</p>`}</div>
       <div class="panel"><h3>🛡️ ${esc(t('pPrivacy'))}</h3><p>${esc(t('pPrivacyP'))}</p><div class="row"><button class="choice danger" data-act="reset">🗑️ ${esc(t('pReset'))}</button></div></div>
-      <button class="btn" style="width:100%" data-act="home">${esc(t('pBack'))}</button>`;
+      <button class="btn" style="width:100%" data-act="home">${esc(t('pBack'))}</button>
+      <div class="about" id="about"></div>`;
   };
 
   // ---- the parents' / Google text under the home screen
@@ -292,7 +296,8 @@
   const HOME_HREF = { hi: `${NG}/`, en: `${NG}/en/`, hinglish: `${NG}/hinglish/`, bn: `${NG}/bn/` };
   const renderAbout = () => {
     const a = ABOUT[lang];
-    document.getElementById('about').innerHTML = `<h2>${esc(a.h)}</h2>${a.p.map((x) => `<p>${esc(x)}</p>`).join('')}
+    const box = document.getElementById('about'); if (!box) return;
+    box.innerHTML = `<h2>${esc(a.h)}</h2>${a.p.map((x) => `<p>${esc(x)}</p>`).join('')}
       <h3>${esc(a.fh)}</h3><ul>${a.f.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(a.now)}</p>
       <h3>🛡️ ${esc(a.sh)}</h3><p>${esc(a.s)}</p><h3>📲 ${esc(a.ih)}</h3><p>${esc(a.i)}</p>
       <h3>❓ FAQ</h3>${a.faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}
@@ -373,8 +378,8 @@
   const isDone = (id) => { const p = PICS().find((x) => x[0] === id); const f = fillsOf(id); const n = (p[2].join('').match(/data-r/g) || []).length; return n > 0 && f.length >= n && f.slice(0, n).every((c) => c && c.toLowerCase() !== '#fff' && c.toLowerCase() !== '#ffffff'); };
   const renderRangHub = () => {
     const done = store.get('nt-rdone', {});
-    $app.innerHTML = `${bar(pick(SCREENS.find((s) => s.id === 'rang').n))}<p class="sub">${esc(t('rangPick'))}</p>
-      <div class="pics">${PICS().map((p) => `<button class="picc" data-pic="${p[0]}">${done[p[0]] ? '<span class="pstar" aria-hidden="true">⭐</span>' : ''}${picSvg(p, fillsOf(p[0]), false)}<b>${esc(pick(p[1]))}</b></button>`).join('')}</div>`;
+    $app.innerHTML = `${secHead(pick(SCREENS.find((s) => s.id === 'rang').n))}<p class="sub">${esc(t('rangPick'))}</p>
+      <div class="pics">${PICS().map((p) => `<button class="picc" data-pic="${p[0]}">${done[p[0]] ? '<span class="pstar" aria-hidden="true">⭐</span>' : ''}${picSvg(p, fillsOf(p[0]), false)}<b>${esc(pick(p[1]))}</b></button>`).join('')}</div>${footNote()}`;
   };
   const colorClip = (c) => `https://nextgrade.in/assets/kids-audio/${lang === 'bn' ? 'bn' : lang === 'en' ? 'en' : 'hi'}/colours-${c[1]}.mp3`;
   const sayColor = (c) => { if (!settings().sound) return; if (clip) clip.pause(); clip = new Audio(colorClip(c)); clip.play().catch(() => say(speakText(c[2]))); };
@@ -453,10 +458,27 @@
   // ---- bottom bar (like desi-games): hidden on the welcome steps and inside a card set / picture (full focus there)
   const NAV = [['ghar', '🏠', 'home'], ['seekho', '📚'], null, ['rang', '🖍️'], ['inaam', '🏆']];
   const $nav = document.getElementById('nav');
+  const $top = document.getElementById('top');
+  const renderTop = () => {
+    const snd = settings().sound;
+    $top.innerHTML = `<span class="brand"><img src="icons/taara.svg" alt="" width="40" height="40"><span><b>${esc(t('app'))}</b><small>by NextGrade</small></span></span>
+      <button class="hpill" data-h="stars" aria-label="${esc(t('sToday'))}">⭐ ${todayStars()}</button>
+      <button class="hpill round-h" data-h="snd" aria-label="${esc(t('pSound'))}">${snd ? '🔊' : '🔇'}</button>
+      <button class="hpill" data-h="lang" aria-label="${esc(LNAME[lang])}">🌐 ${esc({ hi: 'हिं', en: 'EN', hinglish: 'Hing', bn: 'বাং' }[lang])}</button>
+      <div class="langmenu" id="langmenu" hidden>${LANGS.map((l) => `<button class="${l === lang ? 'on' : ''}" data-hl="${l}">${esc(LNAME[l])}</button>`).join('')}</div>`;
+  };
+  $top.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return; const d = b.dataset; pop();
+    if (d.h === 'stars') { if (route() !== 'inaam') { if (route() === 'ghar') go('inaam'); else location.replace('#inaam'); } return; }
+    if (d.h === 'snd') { store.set('nt-settings', Object.assign(settings(), { sound: !settings().sound })); renderTop(); return; }
+    if (d.h === 'lang') { const m = document.getElementById('langmenu'); m.hidden = !m.hidden; return; }
+    if (d.hl) { setLang(d.hl); say(LNAME[d.hl]); render(); }
+  });
   const renderNav = (r) => {
     const show = r !== 'welcome' && !subRoute();
-    $nav.hidden = !show; document.body.classList.toggle('hasnav', show);
+    $nav.hidden = !show; $top.hidden = !show; document.body.classList.toggle('hasnav', show);
     if (!show) return;
+    renderTop();
     $nav.innerHTML = NAV.map((n) => n ? `<button class="nb${n[0] === r ? ' on' : ''}" data-nav="${n[0]}"><span class="ni" aria-hidden="true">${n[1]}</span><span>${esc(n[2] ? t(n[2]) : pick(SCREENS.find((s) => s.id === n[0]).n))}</span></button>`
       : `<button class="play" data-nav="today" aria-label="${esc(t('todayPlay'))}"><img src="icons/taara.svg" alt=""></button>`).join('');
   };
@@ -488,7 +510,6 @@
     if (r !== 'mummy-papa') { unlocked = false; lockQ = null; }
     if (navStack.length && navStack[navStack.length - 1] === curHash()) navStack.pop();
     if (r !== 'seekho' || !subRoute()) stopCard();
-    document.getElementById('about').parentElement.hidden = r !== 'ghar';
     if (r === 'welcome') renderWelcome();
     else if (r === 'ghar') renderGhar();
     else if (r === 'mummy-papa') renderParents();
