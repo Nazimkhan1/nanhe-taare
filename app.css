@@ -198,3 +198,6 @@ body.hasnav .app { padding-top: 6px; }
 .about { margin-top: 22px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* parents: progress chips */
+.prog { gap: 8px; flex-wrap: wrap; }
+.chip { display: inline-block; background: #fff4e6; border: 1px solid #ffd8a8; border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 15px; }

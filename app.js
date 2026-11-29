@@ -10,7 +10,7 @@
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: works for this visit only */ } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: works for this visit only */ } if (window.NTCloud && /^nt-(profile|stars|seen|rdone|settings)$/.test(k)) window.NTCloud.changed(); },
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
   };
 
@@ -73,7 +73,21 @@
     pInstallP: ['Chrome में ⋮ मेनू → "होम स्क्रीन पर जोड़ें" → इंस्टॉल। iPhone (Safari): शेयर ⬆️ → "Add to Home Screen"।', 'Chrome: ⋮ menu → "Add to Home screen" → Install. iPhone (Safari): Share ⬆️ → "Add to Home Screen".', 'Chrome mein ⋮ menu → "Add to Home screen" → Install. iPhone (Safari): Share ⬆️ → "Add to Home Screen".', 'Chrome-এ ⋮ মেনু → "Add to Home screen" → Install। iPhone (Safari): শেয়ার ⬆️ → "Add to Home Screen"।'],
     pInstalled: ['✅ ऐप फ़ोन पर लगा हुआ है', '✅ The app is installed', '✅ App phone par laga hua hai', '✅ অ্যাপটি ফোনে বসানো আছে'],
     pPrivacy: ['निजता', 'Privacy', 'Privacy', 'গোপনীয়তা'],
-    pPrivacyP: ['कोई लॉग-इन नहीं, इस ऐप में कोई विज्ञापन नहीं। बच्चे का नाम, उम्र और तारे सिर्फ़ इसी फ़ोन में सेव रहते हैं — कहीं भेजे नहीं जाते। बच्चों वाले हिस्से में बाहर का कोई लिंक नहीं है।', "No login and no ads in this app. The child's name, age and stars are saved only on this phone — never sent anywhere. The children's part has no links that leave the app.", 'Koi login nahi, is app mein koi ad nahi. Bachche ka naam, umar aur taare sirf isi phone mein save rehte hain — kahin bheje nahi jaate. Bachchon wale hisse mein bahar ka koi link nahi hai.', 'কোনো লগ-ইন নেই, এই অ্যাপে কোনো বিজ্ঞাপন নেই। শিশুর নাম, বয়স আর তারা শুধু এই ফোনেই থাকে — কোথাও পাঠানো হয় না। ছোটদের অংশে বাইরের কোনো লিংক নেই।'],
+    pPrivacyP: ['लॉग-इन ज़रूरी नहीं, इस ऐप में कोई विज्ञापन नहीं। बिना लॉग-इन बच्चे का नाम, उम्र और तारे सिर्फ़ इसी फ़ोन में रहते हैं। मम्मी-पापा चाहें तो Google से लॉग-इन करके सिर्फ़ प्रगति अपने खाते में सेव कर सकते हैं, और कभी भी मिटा सकते हैं। बच्चों वाले हिस्से में बाहर का कोई लिंक नहीं है।', "Login is optional and there are no ads in this app. Without login the child's name, age and stars stay only on this phone. Parents may log in with Google to save just the progress to their own account, and can delete it any time. The children's part has no links that leave the app.", 'Login zaroori nahi, is app mein koi ad nahi. Bina login bachche ka naam, umar aur taare sirf isi phone mein rehte hain. Mummy-Papa chahein to Google se login karke sirf pragati apne account mein save kar sakte hain, aur kabhi bhi mita sakte hain. Bachchon wale hisse mein bahar ka koi link nahi hai.', 'লগইন জরুরি নয়, এই অ্যাপে কোনো বিজ্ঞাপন নেই। লগইন ছাড়া শিশুর নাম, বয়স আর তারা শুধু এই ফোনেই থাকে। মা-বাবা চাইলে Google দিয়ে লগইন করে শুধু অগ্রগতি নিজের অ্যাকাউন্টে সেভ করতে পারেন, যখন খুশি মুছতে পারেন। শিশুদের অংশে বাইরের কোনো লিংক নেই।'],
+    pProg: ['📈 बच्चे की प्रगति', '📈 Your child’s progress', '📈 Bachche ki pragati', '📈 শিশুর অগ্রগতি'],
+    pStars: ['कुल तारे', 'Total stars', 'Kul taare', 'মোট তারা'], pStreak: ['दिन लगातार', 'Day streak', 'Din lagataar', 'টানা দিন'],
+    pSets: ['सीखे हुए सेट', 'Sets learned', 'Seekhe hue set', 'শেখা সেট'], pPics: ['रंगी तस्वीरें', 'Pictures coloured', 'Rangi tasveerein', 'রং করা ছবি'],
+    pRecent: ['हाल में सीखा', 'Recently learned', 'Haal mein seekha', 'সম্প্রতি শিখেছে'],
+    pCloud: ['☁️ प्रगति सेव करें (मर्ज़ी से)', '☁️ Save progress (optional)', '☁️ Progress save karein (marzi se)', '☁️ অগ্রগতি সেভ করুন (ইচ্ছা হলে)'],
+    pCloudP: ['लॉग-इन ज़रूरी नहीं है — बिना लॉग-इन भी पूरा ऐप चलता है। Google से लॉग-इन करेंगे तो बच्चे के तारे और प्रगति आपके खाते में सेव रहेगी और दूसरे फ़ोन पर भी दिखेगी। सिर्फ़ उपनाम, अवतार, उम्र-समूह, भाषा और प्रगति सेव होती है — कोई फ़ोटो, पूरा नाम या जगह नहीं।', 'Login is optional — the whole app works without it. Log in with Google to keep your child’s stars and progress in your account and see them on another phone too. Only a nickname, avatar, age group, language and progress are saved — no photos, full name or location.', 'Login zaroori nahi hai — bina login bhi poora app chalta hai. Google se login karenge to bachche ke taare aur pragati aapke account mein save rahegi aur doosre phone par bhi dikhegi. Sirf upnaam, avatar, umar-samooh, bhasha aur pragati save hoti hai — koi photo, poora naam ya jagah nahi.', 'লগইন জরুরি নয় — লগইন ছাড়াও পুরো অ্যাপ চলে। Google দিয়ে লগইন করলে শিশুর তারা আর অগ্রগতি আপনার অ্যাকাউন্টে থাকবে, অন্য ফোনেও দেখা যাবে। শুধু ডাকনাম, অবতার, বয়স-দল, ভাষা আর অগ্রগতি সেভ হয় — কোনো ছবি, পুরো নাম বা জায়গা নয়।'],
+    pLogin: ['Google से लॉग-इन', 'Log in with Google', 'Google se login', 'Google দিয়ে লগইন'],
+    pLoggedAs: ['लॉग-इन:', 'Logged in:', 'Login:', 'লগইন:'], pSynced: ['आख़िरी सेव:', 'Last saved:', 'Aakhri save:', 'শেষ সেভ:'],
+    pSync: ['अभी सेव करें', 'Save now', 'Abhi save karein', 'এখনই সেভ'], pLogout: ['लॉग-आउट', 'Log out', 'Logout', 'লগআউট'],
+    pExport: ['मेरा डेटा डाउनलोड', 'Download my data', 'Mera data download', 'আমার ডেটা ডাউনলোড'],
+    pDelCloud: ['क्लाउड का सारा डेटा मिटाएँ', 'Delete all cloud data', 'Cloud ka saara data mitayein', 'ক্লাউডের সব ডেটা মুছুন'],
+    pDelCloudQ: ['क्लाउड से सारा डेटा मिटाना है? इस फ़ोन की प्रगति बनी रहेगी।', 'Delete everything saved in the cloud? This phone keeps its own progress.', 'Cloud se saara data mitana hai? Is phone ki pragati bani rahegi.', 'ক্লাউড থেকে সব ডেটা মুছবেন? এই ফোনের অগ্রগতি থাকবে।'],
+    pBusy: ['एक पल…', 'One moment…', 'Ek pal…', 'এক মুহূর্ত…'], pDone: ['सेव हो गया ✓', 'Saved ✓', 'Save ho gaya ✓', 'সেভ হয়েছে ✓'],
+    pErr: ['नहीं हो पाया — इंटरनेट देखें और फिर कोशिश करें', 'Could not do it — check the internet and try again', 'Nahi ho paaya — internet dekhein aur phir koshish karein', 'হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন'],
     pReset: ['सब मिटाएँ (नाम + तारे)', 'Reset everything (name + stars)', 'Sab mitayein (naam + taare)', 'সব মুছে দিন (নাম + তারা)'],
     pResetQ: ['सच में सब मिटाना है? नाम, उम्र और सारे तारे हट जाएँगे।', 'Really reset? Name, age and all stars will be removed.', 'Sach mein sab mitana hai? Naam, umar aur saare taare hat jayenge.', 'সত্যিই সব মুছবেন? নাম, বয়স আর সব তারা মুছে যাবে।'],
     tapHear: ['कार्ड छूकर फिर सुनो', 'Tap the card to hear it again', 'Card chhoo kar phir suno', 'কার্ড ছুঁয়ে আবার শোনো'],
@@ -279,10 +293,40 @@
       <div class="panel"><h3>🔊 ${esc(t('pSound'))}</h3><div class="row"><button class="choice${snd ? ' on' : ''}" data-snd="1">${esc(t('on'))}</button><button class="choice${snd ? '' : ' on'}" data-snd="0">${esc(t('off'))}</button></div></div>
       <div class="panel"><h3>⏰ ${esc(t('pTime'))}</h3><p>${esc(t('pTimeP'))}</p></div>
       <div class="panel"><h3>📲 ${esc(t('pInstall'))}</h3>${standalone() ? `<p>${esc(t('pInstalled'))}</p>` : `${installEvt ? `<div class="row" style="margin-bottom:10px"><button class="choice on" data-act="install">${esc(t('pInstallBtn'))}</button></div>` : ''}<p>${esc(t('pInstallP'))}</p>`}</div>
+      ${progressPanel()}${cloudPanel()}
       <div class="panel"><h3>🛡️ ${esc(t('pPrivacy'))}</h3><p>${esc(t('pPrivacyP'))}</p><div class="row"><button class="choice danger" data-act="reset">🗑️ ${esc(t('pReset'))}</button></div></div>
       <button class="btn" style="width:100%" data-act="home">${esc(t('pBack'))}</button>
       <div class="about" id="about"></div>`;
   };
+
+  // ---- progress summary + optional cloud login (cloud.js is loaded only when needed) ----
+  let cloudBusy = false;
+  const progressPanel = () => {
+    const st = stars(), seenMap = store.get('nt-seen', {}), rd = store.get('nt-rdone', {});
+    const pics = Array.isArray(rd) ? rd.length : Object.keys(rd).length;
+    const recent = Object.entries(seenMap).sort((a, b) => (String(b[1]) > String(a[1]) ? 1 : -1)).slice(0, 4).map(([k]) => k);
+    const name = (slug) => { const it = SCREENS[0].items.find((x) => x[3] === slug || x[2] === slug); return it ? pick(it[1]) : slug; };
+    return `<div class="panel"><h3>${esc(t('pProg'))}</h3><div class="row prog">
+      <span class="chip">⭐ ${st.total || 0} ${esc(t('pStars'))}</span><span class="chip">🔥 ${streakNow()} ${esc(t('pStreak'))}</span>
+      <span class="chip">📚 ${Object.keys(seenMap).length} ${esc(t('pSets'))}</span><span class="chip">🎨 ${pics} ${esc(t('pPics'))}</span></div>
+      ${recent.length ? `<p>${esc(t('pRecent'))}: ${recent.map((k) => esc(name(k))).join(' · ')}</p>` : ''}</div>`;
+  };
+  const cloudPanel = () => {
+    const u = window.NTCloud && window.NTCloud.user();
+    if (!u) return `<div class="panel"><h3>${esc(t('pCloud'))}</h3><p>${esc(t('pCloudP'))}</p><div class="row"><button class="choice on" data-act="login"${cloudBusy ? ' disabled' : ''}>${cloudBusy ? esc(t('pBusy')) : `<b>G</b> ${esc(t('pLogin'))}`}</button></div></div>`;
+    const at = window.NTCloud.lastSync();
+    return `<div class="panel"><h3>${esc(t('pCloud'))}</h3><p>✅ ${esc(t('pLoggedAs'))} <b>${esc(u.name || u.email)}</b><br><small>${esc(u.email)}${at ? ` · ${esc(t('pSynced'))} ${esc(new Date(at).toLocaleString())}` : ''}</small></p>
+      <div class="row"><button class="choice on" data-act="sync"${cloudBusy ? ' disabled' : ''}>☁️ ${esc(t('pSync'))}</button><button class="choice" data-act="export">⬇️ ${esc(t('pExport'))}</button><button class="choice" data-act="logout">${esc(t('pLogout'))}</button></div>
+      <div class="row" style="margin-top:8px"><button class="choice danger" data-act="delcloud">🗑️ ${esc(t('pDelCloud'))}</button></div></div>`;
+  };
+  const loadCloud = () => (window.NTCloud ? Promise.resolve() : import('./cloud.js?v=1'));
+  const cloudDo = async (fn, okMsg) => {
+    cloudBusy = true; render();
+    try { await loadCloud(); await fn(); if (okMsg) toast(okMsg); } catch (e) { if (!(e && e.code === 'auth/popup-closed-by-user')) toast(t('pErr')); console.warn('[cloud]', e && (e.code || e.message)); }
+    cloudBusy = false; render();
+  };
+  // a phone that logged in before refreshes quietly in the background
+  if (store.get('nt-cloud', 0)) loadCloud().then(() => window.NTCloud.start()).then((ok) => { if (ok) render(); }).catch(() => {});
 
   // ---- the parents' / Google text under the home screen
   const ABOUT = {
@@ -556,6 +600,11 @@
     if (d.snd) { store.set('nt-settings', Object.assign(settings(), { sound: d.snd === '1' })); render(); return; }
     if (d.act === 'edit') { wDraft = null; wStep = 0; location.hash = 'welcome'; return; }
     if (d.act === 'install' && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); return; }
+    if (d.act === 'login') { cloudDo(() => window.NTCloud.login(), t('pDone')); return; }
+    if (d.act === 'sync') { cloudDo(() => window.NTCloud.syncNow(), t('pDone')); return; }
+    if (d.act === 'logout') { cloudDo(() => window.NTCloud.logout()); return; }
+    if (d.act === 'export') { cloudDo(async () => { const j = await window.NTCloud.exportJson(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type: 'application/json' })); a.download = 'nanhe-taare-my-data.json'; a.click(); }); return; }
+    if (d.act === 'delcloud') { if (confirm(t('pDelCloudQ'))) cloudDo(() => window.NTCloud.deleteAll(), t('pDone')); return; }
     if (d.act === 'reset') { if (confirm(t('pResetQ'))) { ['nt-profile', 'nt-stars', 'nt-settings'].forEach(store.del); wDraft = null; wStep = 0; location.replace('#welcome'); } }
   });
   $app.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.id === 'nm') { ev.target.blur(); wDraft.name = ev.target.value; wStep = 2; render(); } });

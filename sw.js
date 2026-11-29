@@ -1,0 +1,23 @@
+/* Nanhe Taare service worker: works offline after the first visit.
+   App files: network-first (always fresh when online, cached copy offline) — never stuck on an old version.
+   Pictures/icons/data/fonts: cache-first. Firebase (login/cloud) is never cached. */
+const V = 'nt-v5';
+const SHELL = ['./', './index.html', './app.css?v=5', './app.js?v=5', './rang.js?v=1', './cloud.js?v=1', './firebase-config.js', './manifest.json', './data/seekho.json', './icons/taara.svg', './icons/icon-192.png'];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', (e) => {
+  const req = e.request; if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (/firebase|googleapis|gstatic\.com\/firebasejs|accounts\.google/.test(url.href)) return; // login + cloud: always live
+  const own = url.origin === location.origin;
+  const isFont = url.hostname === 'nextgrade.in' && url.pathname.startsWith('/fonts/');
+  const isAudio = url.hostname === 'nextgrade.in' && url.pathname.startsWith('/assets/kids-audio/');
+  if (!own && !isFont && !isAudio) return;
+  const cacheFirst = isFont || isAudio || /\/(icons|data)\//.test(url.pathname);
+  if (cacheFirst) {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok || res.type === 'opaque') { const cp = res.clone(); caches.open(V).then((c) => c.put(req, cp)); } return res; })));
+    return;
+  }
+  e.respondWith(fetch(req).then((res) => { if (res.ok) { const cp = res.clone(); caches.open(V).then((c) => c.put(req, cp)); } return res; })
+    .catch(() => caches.match(req).then((r) => r || caches.match('./index.html'))));
+});
