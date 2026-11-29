@@ -1,8 +1,8 @@
 /* Nanhe Taare service worker (scope /, nanhe-taare.nextgrade.in).
    The page itself (navigations): network-first, so a new build shows up as soon as the phone is online;
    the last copy opens offline. App files + icons: cache-first, refreshed in the background (never stale forever). */
-const VER = 'nt-v2';
-const SHELL = ['./', 'app.css', 'app.js', 'data/seekho.json', 'manifest.json', 'icons/taara.svg', 'icons/icon-192.png'];
+const VER = 'nt-v3';
+const SHELL = ['./', 'app.css', 'app.js', 'rang.js', 'data/seekho.json', 'manifest.json', 'icons/taara.svg', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(VER).then((c) => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', (e) => {

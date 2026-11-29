@@ -83,6 +83,17 @@
     otherSet: ['📚 दूसरा सेट', '📚 Another set', '📚 Doosra set', '📚 অন্য সেট'],
     pickSet: ['क्या सीखें? एक चुनो', 'What shall we learn? Pick one', 'Kya seekhein? Ek chuno', 'কী শিখবে? একটা বাছো'],
     offline: ['इंटरनेट चालू करके फिर खोलो', 'Turn on the internet and open again', 'Internet chalu karke phir kholo', 'ইন্টারনেট চালু করে আবার খোলো'],
+    rangPick: ['किस तस्वीर में रंग भरें?', 'Which picture shall we colour?', 'Kis tasveer mein rang bharein?', 'কোন ছবিতে রং করবে?'],
+    rangHint: ['रंग चुनो, फिर तस्वीर में छुओ', 'Pick a colour, then tap the picture', 'Rang chuno, phir tasveer mein chhuo', 'রং বাছো, তারপর ছবিতে ছোঁও'],
+    rangDone: ['वाह! कितनी सुंदर तस्वीर!', 'Wow! What a beautiful picture!', 'Waah! Kitni sundar tasveer!', 'বাহ! কী সুন্দর ছবি!'],
+    rangDoneSay: ['वाह! कितनी सुंदर तस्वीर! यह लो एक तारा', 'Wow! What a beautiful picture! Here is a star', 'वाह! कितनी सुंदर तस्वीर! यह लो एक तारा', 'বাহ! কী সুন্দর ছবি! এই নাও একটা তারা'],
+    tUndo: ['वापस', 'Undo', 'Wapas', 'ফেরাও'], tClear: ['साफ़', 'Clear', 'Saaf', 'মোছো'], tSave: ['सेव', 'Save', 'Save', 'সেভ'], tNext: ['अगली', 'Next', 'Agli', 'পরের'],
+    saveBtn: ['💾 सेव करो', '💾 Save', '💾 Save karo', '💾 সেভ করো'],
+    nextPic: ['➡️ अगली तस्वीर', '➡️ Next picture', '➡️ Agli tasveer', '➡️ পরের ছবি'],
+    savedOk: ['तस्वीर सेव हो गई ✅', 'Picture saved ✅', 'Tasveer save ho gayi ✅', 'ছবি সেভ হয়েছে ✅'],
+    byName: ['{n} की बनाई तस्वीर', 'Coloured by {n}', '{n} ki banayi tasveer', '{n}-এর আঁকা ছবি'],
+    todayPlay: ['आज का खेल', "Today's pick", 'Aaj ka khel', 'আজকের খেলা'],
+    todaySay: ['चलो, आज यह करें!', "Let's do this today!", 'चलो, आज यह करें!', 'চলো, আজ এটা করি!'],
     pBack: ['🧒 बच्चों वाले हिस्से पर लौटें', "🧒 Back to the children's part", '🧒 Bachchon wale hisse par lautein', '🧒 ছোটদের অংশে ফিরুন'],
   };
   const t = (k) => pick(T[k]);
@@ -103,7 +114,7 @@
     { id: 'likho', e: '✏️', c: 0, n: N('लिखो', 'Write', 'Likho', 'লেখো'), s: N('उंगली से लिखो', 'Write with a finger', 'Ungli se likho', 'আঙুলে লেখো'), items: [
       ['अ', N('हिंदी अक्षर लिखो', 'Write Hindi letters', 'Hindi akshar likho', 'হিন্দি অক্ষর লেখো')], ['A', N('ए बी सी लिखो', 'Write A B C', 'ABC likho', 'A B C লেখো')], ['অ', N('बांग्ला अक्षर लिखो', 'Write Bangla letters', 'Bangla akshar likho', 'বাংলা অক্ষর লেখো')],
       ['1', N('गिनती लिखो', 'Write numbers', 'Ginti likho', 'সংখ্যা লেখো')], ['🪄', N('जादुई स्लेट', 'Magic slate', 'Jaadui slate', 'জাদু স্লেট')]] },
-    { id: 'rang', e: '🖍️', c: 3, n: N('रंग भरो', 'Colour', 'Rang Bharo', 'রং করো'), s: N('तस्वीरों में रंग', 'Colour the pictures', 'Tasveeron mein rang', 'ছবিতে রং'), items: [
+    { id: 'rang', e: '🖍️', c: 3, custom: true, n: N('रंग भरो', 'Colour', 'Rang Bharo', 'রং করো'), s: N('तस्वीरों में रंग', 'Colour the pictures', 'Tasveeron mein rang', 'ছবিতে রং'), items: [
       ['🐘', N('जानवर', 'Animals', 'Janwar', 'পশু')], ['🚂', N('गाड़ियाँ', 'Vehicles', 'Gaadiyan', 'গাড়ি')], ['🍉', N('फल', 'Fruits', 'Phal', 'ফল')],
       ['🪔', N('दीया', 'Diya lamp', 'Diya', 'প্রদীপ')], ['🌸', N('रंगोली', 'Rangoli', 'Rangoli', 'আলপনা')], ['🌙', N('चाँद-तारा', 'Moon and star', 'Chaand-taara', 'চাঁদ-তারা')],
       ['🎄', N('क्रिसमस ट्री', 'Christmas tree', 'Christmas tree', 'ক্রিসমাস ট্রি')], ['🪁', N('पतंग', 'Kite', 'Patang', 'ঘুড়ি')], ['🖼️', N('मेरी गैलरी', 'My gallery', 'Meri gallery', 'আমার গ্যালারি')]] },
@@ -349,6 +360,119 @@
   $app.addEventListener('touchstart', (e) => { sx = e.target.closest('.fcard') ? e.touches[0].clientX : null; }, { passive: true });
   $app.addEventListener('touchend', (e) => { if (sx == null || !card) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { pop(); cardAct(dx < 0 ? 'next' : 'prev'); } }, { passive: true });
 
+  // ---- Rang Bharo: tap an area to fill it; every picture remembers its colours on this phone
+  const PICS = () => window.NT_PICS || [];
+  const COLS = () => window.NT_COLORS || [];
+  let rcol = store.get('nt-rcol', 0); let rundo = []; let rpic = null;
+  const fillsOf = (id) => store.get(`nt-fill-${id}`, []);
+  const picSvg = (p, fills, big) => {
+    let k = -1;
+    const parts = p[2].join('').replace(/data-r fill="#fff"/g, () => { k++; return `data-r="${k}" fill="${fills[k] || '#fff'}"`; });
+    return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" ${big ? `role="img" aria-label="${esc(pick(p[1]))}"` : 'aria-hidden="true"'}><rect width="300" height="300" fill="#fff"/>${parts}</svg>`;
+  };
+  const isDone = (id) => { const p = PICS().find((x) => x[0] === id); const f = fillsOf(id); const n = (p[2].join('').match(/data-r/g) || []).length; return n > 0 && f.length >= n && f.slice(0, n).every((c) => c && c.toLowerCase() !== '#fff' && c.toLowerCase() !== '#ffffff'); };
+  const renderRangHub = () => {
+    const done = store.get('nt-rdone', {});
+    $app.innerHTML = `${bar(pick(SCREENS.find((s) => s.id === 'rang').n))}<p class="sub">${esc(t('rangPick'))}</p>
+      <div class="pics">${PICS().map((p) => `<button class="picc" data-pic="${p[0]}">${done[p[0]] ? '<span class="pstar" aria-hidden="true">⭐</span>' : ''}${picSvg(p, fillsOf(p[0]), false)}<b>${esc(pick(p[1]))}</b></button>`).join('')}</div>`;
+  };
+  const colorClip = (c) => `https://nextgrade.in/assets/kids-audio/${lang === 'bn' ? 'bn' : lang === 'en' ? 'en' : 'hi'}/colours-${c[1]}.mp3`;
+  const sayColor = (c) => { if (!settings().sound) return; if (clip) clip.pause(); clip = new Audio(colorClip(c)); clip.play().catch(() => say(speakText(c[2]))); };
+  const paintPalette = () => {
+    const c = COLS()[rcol];
+    document.getElementById('palette').innerHTML = COLS().map((x, i) => `<button class="sw${i === rcol ? ' on' : ''}" data-rc="${i}" style="--c:${x[0]}" aria-label="${esc(pick(x[2]))}"></button>`).join('');
+    const cur = document.getElementById('curc'); if (cur) { cur.style.setProperty('--c', c[0]); cur.textContent = pick(c[2]); }
+  };
+  const rangColor = (i) => { rcol = i; store.set('nt-rcol', i); paintPalette(); sayColor(COLS()[i]); };
+  const renderBoard = (id) => {
+    const p = PICS().find((x) => x[0] === id);
+    if (!p) { location.replace('#rang'); return; }
+    rpic = p; rundo = [];
+    $app.innerHTML = `${bar(pick(p[1]), true)}
+      <div class="board" id="board">${picSvg(p, fillsOf(id), true)}</div>
+      <p class="curline"><span class="curc" id="curc"></span><span>${esc(t('rangHint'))}</span></p>
+      <div class="palette" id="palette"></div>
+      <div class="tools"><button class="tool" data-rt="undo">↩️<small>${esc(t('tUndo'))}</small></button><button class="tool" data-rt="clear">🧽<small>${esc(t('tClear'))}</small></button><button class="tool" data-rt="save">💾<small>${esc(t('tSave'))}</small></button><button class="tool go" data-rt="next">➡️<small>${esc(t('tNext'))}</small></button></div>
+      <div class="done" id="done" hidden></div>`;
+    paintPalette();
+  };
+  const saveFills = () => store.set(`nt-fill-${rpic[0]}`, [...document.querySelectorAll('#board [data-r]')].map((el) => el.getAttribute('fill')));
+  const checkDone = () => {
+    if (!isDone(rpic[0])) return;
+    const rd = store.get('nt-rdone', {}); const first = rd[rpic[0]] !== today();
+    rd[rpic[0]] = today(); store.set('nt-rdone', rd);
+    if (first) addStar(1);
+    chime(); setTimeout(() => say(speakText(T.rangDoneSay)), 250);
+    const box = document.getElementById('done'); box.hidden = false;
+    box.innerHTML = `<div class="donebox"><div class="burst" aria-hidden="true">${['⭐', '🌟', '✨', '🎨', '⭐', '🌈', '✨', '🖍️'].map((x, j) => `<i style="--a:${j * 45}deg">${x}</i>`).join('')}</div>
+      <div class="mini">${picSvg(rpic, fillsOf(rpic[0]), false)}</div><h2>${esc(t('rangDone'))}</h2>${first ? '<p class="plus">+1 ⭐</p>' : ''}
+      <div class="wnav"><button class="btn ghost" data-rt="save">${esc(t('saveBtn'))}</button><button class="btn" data-rt="next">${esc(t('nextPic'))}</button></div><button class="closex" data-rt="close" aria-label="✕">✕</button></div>`;
+  };
+  const savePng = () => {
+    const p = profile() || {};
+    const svg = document.querySelector('#board svg') || new DOMParser().parseFromString(picSvg(rpic, fillsOf(rpic[0]), true), 'image/svg+xml').documentElement;
+    const img = new Image();
+    img.onload = () => {
+      const W = 1080; const H = 1240; const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+      g.fillStyle = '#FFF7E6'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#fff'; g.beginPath(); g.roundRect(60, 60, 960, 960, 48); g.fill();
+      g.drawImage(img, 90, 90, 900, 900);
+      g.fillStyle = '#3B2A1A'; g.textAlign = 'center'; g.font = '800 64px "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif';
+      g.fillText(p.name ? t('byName').replace('{n}', p.name) : pick(rpic[1]), W / 2, 1110);
+      g.fillStyle = '#7A6650'; g.font = '700 36px "Baloo 2", sans-serif'; g.fillText('⭐ Nanhe Taare · nanhe-taare.nextgrade.in', W / 2, 1180);
+      c.toBlob((blob) => {
+        const name = `nanhe-taare-${rpic[0]}.png`; const file = new File([blob], name, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).then(() => toast(t('savedOk'))).catch(() => {}); return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t('savedOk'));
+      }, 'image/png');
+    };
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+  };
+  const rangTool = (a) => {
+    const board = document.getElementById('board');
+    if (a === 'undo') { const u = rundo.pop(); if (u) { u.forEach(([el, f]) => el.setAttribute('fill', f)); saveFills(); tone([[330, 0.1]]); } }
+    else if (a === 'clear') { const els = [...board.querySelectorAll('[data-r]')]; if (els.some((el) => el.getAttribute('fill') !== '#fff')) { rundo.push(els.map((el) => [el, el.getAttribute('fill')])); els.forEach((el) => el.setAttribute('fill', '#fff')); saveFills(); tone([[260, 0.2]]); } }
+    else if (a === 'save') savePng();
+    else if (a === 'close') document.getElementById('done').hidden = true;
+    else if (a === 'next') { const ps = PICS(); const i = ps.findIndex((x) => x[0] === rpic[0]); location.replace(`#rang/${ps[(i + 1) % ps.length][0]}`); }
+  };
+  // filling: tap (pointerdown feels instant on phones) — a little splash where the finger touched
+  $app.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest && e.target.closest('#board [data-r]'); if (!el || !rpic) return;
+    const col = COLS()[rcol][0];
+    if (el.getAttribute('fill') === col) return;
+    rundo.push([[el, el.getAttribute('fill')]]); if (rundo.length > 60) rundo.shift();
+    el.setAttribute('fill', col); saveFills();
+    tone([[420 + Math.random() * 420, 0.1]]); if (navigator.vibrate) navigator.vibrate(12);
+    const b = document.getElementById('board').getBoundingClientRect();
+    const sp = document.createElement('i'); sp.className = 'splash'; sp.style.cssText = `left:${e.clientX - b.left}px;top:${e.clientY - b.top}px;--c:${col}`;
+    document.getElementById('board').appendChild(sp); setTimeout(() => sp.remove(), 600);
+    checkDone();
+  });
+
+  // ---- bottom bar (like desi-games): hidden on the welcome steps and inside a card set / picture (full focus there)
+  const NAV = [['ghar', '🏠', 'home'], ['seekho', '📚'], null, ['rang', '🖍️'], ['inaam', '🏆']];
+  const $nav = document.getElementById('nav');
+  const renderNav = (r) => {
+    const show = r !== 'welcome' && !subRoute();
+    $nav.hidden = !show; document.body.classList.toggle('hasnav', show);
+    if (!show) return;
+    $nav.innerHTML = NAV.map((n) => n ? `<button class="nb${n[0] === r ? ' on' : ''}" data-nav="${n[0]}"><span class="ni" aria-hidden="true">${n[1]}</span><span>${esc(n[2] ? t(n[2]) : pick(SCREENS.find((s) => s.id === n[0]).n))}</span></button>`
+      : `<button class="play" data-nav="today" aria-label="${esc(t('todayPlay'))}"><img src="icons/taara.svg" alt=""></button>`).join('');
+  };
+  $nav.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-nav]'); if (!b) return;
+    const id = b.dataset.nav; const r = route(); pop();
+    if (id === 'today') { // Taara picks something to do: a flashcard set or a picture to colour
+      const sets = SCREENS[0].items.map((x) => `seekho/${x[2]}`); const pics = PICS().map((p) => `rang/${p[0]}`);
+      const all = [...sets, ...pics]; const to = all[Math.floor(Math.random() * all.length)];
+      chime(); say(speakText(T.todaySay)); go(to); return;
+    }
+    if (id === r) return;
+    if (id !== 'ghar') { const s = SCREENS.find((x) => x.id === id); if (s) say(speakText(s.n)); }
+    if (id === 'ghar') goHome(); else if (r === 'ghar') go(id); else location.replace(`#${id}`);
+  });
+
   // ---- router
   const ROUTES = ['welcome', 'ghar', 'mummy-papa', ...SCREENS.map((s) => s.id)];
   const route = () => { const h = location.hash.slice(1).split('/')[0]; return ROUTES.includes(h) ? h : 'ghar'; };
@@ -369,8 +493,10 @@
     else if (r === 'ghar') renderGhar();
     else if (r === 'mummy-papa') renderParents();
     else if (r === 'seekho' && subRoute()) renderCards(subRoute());
+    else if (r === 'rang') { if (subRoute()) renderBoard(subRoute()); else renderRangHub(); }
     else renderSection(SCREENS.find((s) => s.id === r));
     renderAbout();
+    renderNav(r);
     window.scrollTo(0, 0);
   }
 
@@ -386,10 +512,14 @@
     if (d.go) { const s = SCREENS.find((x) => x.id === d.go); if (s) say(speakText(s.n)); go(d.go); return; }
     if (d.item != null) { const s = SCREENS.find((x) => x.id === r); const n = s.items[+d.item][1]; say(`${speakText(n)}. ${speakText(T.soonSay)}`); toast(`${pick(n)} — ${t('soon')}`); return; }
     if (d.act === 'home') { goHome(); return; }
-    if (d.act === 'up') { up('seekho'); return; }
+    if (d.act === 'up') { up(r); return; }
+    if (d.pic) { go(`rang/${d.pic}`); return; }
+    if (d.rc != null) { rangColor(+d.rc); return; }
+    if (d.rt) { rangTool(d.rt); return; }
     if (d.set) { const it = SCREENS[0].items[+d.k]; say(speakText(it[1])); go(`seekho/${d.set}`); return; }
     if (d.card) { cardAct(d.card); return; }
     if (d.act === 'speak' && card) { playCard(); return; }
+    if (d.act === 'speak' && r === 'rang') { const pc = subRoute() && PICS().find((x) => x[0] === subRoute()); say(pc ? speakText(pc[1]) : speakText(T.rangPick)); return; }
     if (d.act === 'speak') { const s = SCREENS.find((x) => x.id === r); say(s ? `${speakText(s.n)}. ${speakText(s.s)}` : speakText(T.lockTitle)); return; }
     if (d.act === 'taara') { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); chime(); say(speakText(T.taaraHi)); return; }
     // welcome
