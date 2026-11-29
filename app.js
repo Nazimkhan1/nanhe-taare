@@ -1,0 +1,338 @@
+/* Nanhe Taare (नन्हे तारे · ছোট্ট তারা) — P1 clickable skeleton.
+   One page, hash routes: #welcome #ghar #seekho #khelo #likho #rang #gaao #kahani #inaam #mummy-papa.
+   Everything stays on the phone (localStorage: nt-lang, nt-profile, nt-stars, nt-settings). No login, no ads. */
+(() => {
+  'use strict';
+  const LANGS = ['hi', 'en', 'hinglish', 'bn'];
+  const LNAME = { hi: 'हिंदी', en: 'English', hinglish: 'Hinglish', bn: 'বাংলা' };
+  const HTML_LANG = { hi: 'hi', en: 'en-IN', hinglish: 'hi-Latn', bn: 'bn' };
+  const VOICE_LANG = { hi: 'hi-IN', en: 'en-IN', hinglish: 'hi-IN', bn: 'bn-IN' };
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: works for this visit only */ } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
+  };
+
+  // ---- language: ?lang= wins, then the saved choice, then the phone's language
+  let lang = (() => {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(q)) { store.set('nt-lang', q); return q; }
+    const s = store.get('nt-lang', null);
+    if (LANGS.includes(s)) return s;
+    const n = (navigator.language || '').toLowerCase();
+    return n.startsWith('bn') ? 'bn' : n.startsWith('hi') ? 'hi' : 'hi';
+  })();
+  const I = () => LANGS.indexOf(lang);
+  const pick = (a) => a[I()];
+  const speakText = (a) => a[lang === 'hinglish' ? 0 : I()]; // Hinglish is spoken by the Hindi voice from the Hindi words
+
+  // ---- words on screen: [hi, en, hinglish, bn]
+  const T = {
+    app: ['नन्हे तारे', 'Nanhe Taare', 'Nanhe Taare', 'ছোট্ট তারা'],
+    title: ['नन्हे तारे — छोटे बच्चों का फ़्री ऐप: सीखो, खेलो, लिखो, रंग भरो | NextGrade Kids', 'Nanhe Taare (Little Stars) — free app for little kids: learn, play, write, colour | NextGrade Kids', 'Nanhe Taare — chhote bachchon ka free app: seekho, khelo, likho, rang bharo | NextGrade Kids', 'ছোট্ট তারা — ছোটদের ফ্রি অ্যাপ: শেখো, খেলো, লেখো, রং করো | NextGrade Kids'],
+    hello: ['नमस्ते', 'Hello', 'Namaste', 'নমস্কার'],
+    helloSub: ['आज क्या करें?', 'What shall we do today?', 'Aaj kya karein?', 'আজ কী করবে?'],
+    taaraHi: ['नमस्ते! मैं तारा हूँ। चलो खेलें!', "Hi! I'm Taara. Let's play!", 'नमस्ते! मैं तारा हूँ। चलो खेलें!', 'নমস্কার! আমি তারা। চলো খেলি!'],
+    soon: ['जल्द आ रहा है 🌱', 'Coming soon 🌱', 'Jald aa raha hai 🌱', 'শিগগির আসছে 🌱'],
+    soonSay: ['यह जल्द आ रहा है', 'This is coming soon', 'यह जल्द आ रहा है', 'এটা শিগগির আসছে'],
+    dailyStar: ['आज आने का एक तारा! ⭐', 'A star for coming today! ⭐', 'Aaj aane ka ek taara! ⭐', 'আজ আসার জন্য একটা তারা! ⭐'],
+    dailyStarSay: ['शाबाश! आज का पहला तारा', 'Well done! Your first star today', 'शाबाश! आज का पहला तारा', 'দারুণ! আজকের প্রথম তারা'],
+    home: ['घर', 'Home', 'Ghar', 'বাড়ি'],
+    listen: ['सुनो', 'Listen', 'Suno', 'শোনো'],
+    parents: ['मम्मी-पापा', 'Parents', 'Mummy-Papa', 'মা-বাবা'],
+    // welcome
+    wLang: ['भाषा चुनो', 'Pick a language', 'Bhasha chuno', 'ভাষা বাছো'],
+    wName: ['बच्चे का नाम (चाहें तो)', "Child's first name (optional)", 'Bachche ka naam (chahein to)', 'শিশুর নাম (চাইলে)'],
+    wNamePh: ['जैसे: आरव, सारा, ज़ोया', 'e.g. Aarav, Sara, Zoya', 'jaise: Aarav, Sara, Zoya', 'যেমন: আরভ, সারা, জোয়া'],
+    wAvatar: ['अपना साथी चुनो', 'Pick a buddy', 'Apna saathi chuno', 'নিজের বন্ধু বাছো'],
+    wAge: ['उम्र कितनी है?', 'How old?', 'Umar kitni hai?', 'বয়স কত?'],
+    years: ['साल', 'years', 'saal', 'বছর'],
+    next: ['आगे ➜', 'Next ➜', 'Aage ➜', 'পরের ধাপ ➜'],
+    back: ['पीछे', 'Back', 'Peeche', 'পেছনে'],
+    skip: ['छोड़ो', 'Skip', 'Chhodo', 'বাদ দাও'],
+    start: ['शुरू करो! 🚀', "Let's start! 🚀", 'Shuru karo! 🚀', 'শুরু করো! 🚀'],
+    // inaam
+    sToday: ['आज के तारे', "Today's stars", 'Aaj ke taare', 'আজকের তারা'],
+    sTotal: ['कुल तारे', 'All stars', 'Kul taare', 'মোট তারা'],
+    sStreak: ['लगातार दिन', 'Days in a row', 'Lagataar din', 'টানা দিন'],
+    // parents
+    lockTitle: ['मम्मी-पापा के लिए', 'For parents', 'Mummy-Papa ke liye', 'মা-বাবার জন্য'],
+    lockQ: ['खोलने के लिए सही जवाब चुनें:', 'To open, pick the right answer:', 'Kholne ke liye sahi jawab chunein:', 'খুলতে সঠিক উত্তরটি বাছুন:'],
+    wrong: ['फिर से कोशिश करें', 'Try again', 'Phir se koshish karein', 'আবার চেষ্টা করুন'],
+    pLang: ['ऐप की भाषा', 'App language', 'App ki bhasha', 'অ্যাপের ভাষা'],
+    pChild: ['बच्चे की जानकारी', "Child's profile", 'Bachche ki jaankari', 'শিশুর তথ্য'],
+    pEdit: ['नाम / साथी / उम्र बदलें', 'Change name / buddy / age', 'Naam / saathi / umar badlein', 'নাম / বন্ধু / বয়স বদলান'],
+    pSound: ['आवाज़ और बोलना', 'Sounds and voice', 'Awaaz aur bolna', 'শব্দ আর কথা'],
+    on: ['चालू', 'On', 'On', 'চালু'],
+    off: ['बंद', 'Off', 'Off', 'বন্ধ'],
+    pTime: ['रोज़ का समय (जल्द)', 'Daily time limit (soon)', 'Roz ka samay (jald)', 'রোজের সময়সীমা (শিগগির)'],
+    pTimeP: ['15 / 30 / 45 मिनट चुन पाएँगे; समय पूरा होने पर तारा कहेगा "आराम का समय 😴"।', 'You will pick 15 / 30 / 45 minutes; when time is up, Taara says "rest time 😴".', '15 / 30 / 45 minute chun payenge; samay poora hone par Taara kahega "aaram ka time 😴".', '১৫ / ৩০ / ৪৫ মিনিট বাছা যাবে; সময় শেষ হলে তারা বলবে "বিশ্রামের সময় 😴"।'],
+    pInstall: ['फ़ोन पर ऐप की तरह लगाएँ', 'Install on the phone', 'Phone par app ki tarah lagayein', 'ফোনে অ্যাপের মতো বসান'],
+    pInstallBtn: ['📲 होम स्क्रीन पर जोड़ें', '📲 Add to Home screen', '📲 Home screen par jodein', '📲 হোম স্ক্রিনে যোগ করুন'],
+    pInstallP: ['Chrome में ⋮ मेनू → "होम स्क्रीन पर जोड़ें" → इंस्टॉल। iPhone (Safari): शेयर ⬆️ → "Add to Home Screen"।', 'Chrome: ⋮ menu → "Add to Home screen" → Install. iPhone (Safari): Share ⬆️ → "Add to Home Screen".', 'Chrome mein ⋮ menu → "Add to Home screen" → Install. iPhone (Safari): Share ⬆️ → "Add to Home Screen".', 'Chrome-এ ⋮ মেনু → "Add to Home screen" → Install। iPhone (Safari): শেয়ার ⬆️ → "Add to Home Screen"।'],
+    pInstalled: ['✅ ऐप फ़ोन पर लगा हुआ है', '✅ The app is installed', '✅ App phone par laga hua hai', '✅ অ্যাপটি ফোনে বসানো আছে'],
+    pPrivacy: ['निजता', 'Privacy', 'Privacy', 'গোপনীয়তা'],
+    pPrivacyP: ['कोई लॉग-इन नहीं, इस ऐप में कोई विज्ञापन नहीं। बच्चे का नाम, उम्र और तारे सिर्फ़ इसी फ़ोन में सेव रहते हैं — कहीं भेजे नहीं जाते। बच्चों वाले हिस्से में बाहर का कोई लिंक नहीं है।', "No login and no ads in this app. The child's name, age and stars are saved only on this phone — never sent anywhere. The children's part has no links that leave the app.", 'Koi login nahi, is app mein koi ad nahi. Bachche ka naam, umar aur taare sirf isi phone mein save rehte hain — kahin bheje nahi jaate. Bachchon wale hisse mein bahar ka koi link nahi hai.', 'কোনো লগ-ইন নেই, এই অ্যাপে কোনো বিজ্ঞাপন নেই। শিশুর নাম, বয়স আর তারা শুধু এই ফোনেই থাকে — কোথাও পাঠানো হয় না। ছোটদের অংশে বাইরের কোনো লিংক নেই।'],
+    pReset: ['सब मिटाएँ (नाम + तारे)', 'Reset everything (name + stars)', 'Sab mitayein (naam + taare)', 'সব মুছে দিন (নাম + তারা)'],
+    pResetQ: ['सच में सब मिटाना है? नाम, उम्र और सारे तारे हट जाएँगे।', 'Really reset? Name, age and all stars will be removed.', 'Sach mein sab mitana hai? Naam, umar aur saare taare hat jayenge.', 'সত্যিই সব মুছবেন? নাম, বয়স আর সব তারা মুছে যাবে।'],
+    pBack: ['🧒 बच्चों वाले हिस्से पर लौटें', "🧒 Back to the children's part", '🧒 Bachchon wale hisse par lautein', '🧒 ছোটদের অংশে ফিরুন'],
+  };
+  const t = (k) => pick(T[k]);
+
+  // ---- screens and what will come in them (plan §2) — placeholders in P1
+  const N = (hi, en, hinglish, bn) => [hi, en, hinglish, bn];
+  const SCREENS = [
+    { id: 'seekho', e: '📚', c: 1, n: N('सीखो', 'Learn', 'Seekho', 'শেখো'), s: N('ABC · अ आ · 123', 'ABC · अ आ · 123', 'ABC · अ आ · 123', 'ABC · অ আ · ১২৩'), items: [
+      ['ABC', N('ए बी सी', 'A B C', 'A B C', 'এ বি সি')], ['अ आ', N('अ आ इ ई', 'Hindi letters', 'Hindi akshar', 'হিন্দি অক্ষর')], ['অ আ', N('बांग्ला अक्षर', 'Bangla letters', 'Bangla akshar', 'অ আ ক খ')],
+      ['123', N('गिनती', 'Counting', 'Ginti', 'গোনা')], ['🎨', N('रंग', 'Colours', 'Rang', 'রং')], ['🔺', N('आकार', 'Shapes', 'Aakaar', 'আকার')],
+      ['🍎', N('फल', 'Fruits', 'Phal', 'ফল')], ['🥕', N('सब्ज़ियाँ', 'Vegetables', 'Sabziyan', 'সবজি')], ['🐘', N('जानवर', 'Animals', 'Janwar', 'পশু')],
+      ['🦜', N('पक्षी', 'Birds', 'Pakshi', 'পাখি')], ['👀', N('शरीर के अंग', 'Body parts', 'Sharir ke ang', 'শরীরের অঙ্গ')], ['🚗', N('गाड़ियाँ', 'Vehicles', 'Gaadiyan', 'গাড়ি')],
+      ['📅', N('दिन और महीने', 'Days and months', 'Din aur mahine', 'দিন আর মাস')]] },
+    { id: 'khelo', e: '🧩', c: 2, n: N('खेलो', 'Play', 'Khelo', 'খেলো'), s: N('सुनो-चुनो · जोड़ी', 'Listen · Match', 'Suno-chuno · Jodi', 'শোনো · জোড়া'), items: [
+      ['👂', N('सुनो और चुनो', 'Listen and pick', 'Suno aur chuno', 'শোনো আর বাছো')], ['🃏', N('जोड़ी मिलाओ', 'Match the pairs', 'Jodi milao', 'জোড়া মেলাও')], ['🏃', N('अक्षर दौड़', 'Letter run', 'Akshar daud', 'অক্ষর দৌড়')],
+      ['🔢', N('गिनो और चुनो', 'Count and pick', 'Gino aur chuno', 'গোনো আর বাছো')], ['🔷', N('आकार मिलाओ', 'Match the shapes', 'Aakaar milao', 'আকার মেলাও')], ['🐭', N('छोटा-बड़ा', 'Big and small', 'Chhota-bada', 'ছোট-বড়')],
+      ['🙈', N('क्या गायब हुआ?', "What's missing?", 'Kya gaayab hua?', 'কী হারিয়ে গেল?')]] },
+    { id: 'likho', e: '✏️', c: 0, n: N('लिखो', 'Write', 'Likho', 'লেখো'), s: N('उंगली से लिखो', 'Write with a finger', 'Ungli se likho', 'আঙুলে লেখো'), items: [
+      ['अ', N('हिंदी अक्षर लिखो', 'Write Hindi letters', 'Hindi akshar likho', 'হিন্দি অক্ষর লেখো')], ['A', N('ए बी सी लिखो', 'Write A B C', 'ABC likho', 'A B C লেখো')], ['অ', N('बांग्ला अक्षर लिखो', 'Write Bangla letters', 'Bangla akshar likho', 'বাংলা অক্ষর লেখো')],
+      ['1', N('गिनती लिखो', 'Write numbers', 'Ginti likho', 'সংখ্যা লেখো')], ['🪄', N('जादुई स्लेट', 'Magic slate', 'Jaadui slate', 'জাদু স্লেট')]] },
+    { id: 'rang', e: '🖍️', c: 3, n: N('रंग भरो', 'Colour', 'Rang Bharo', 'রং করো'), s: N('तस्वीरों में रंग', 'Colour the pictures', 'Tasveeron mein rang', 'ছবিতে রং'), items: [
+      ['🐘', N('जानवर', 'Animals', 'Janwar', 'পশু')], ['🚂', N('गाड़ियाँ', 'Vehicles', 'Gaadiyan', 'গাড়ি')], ['🍉', N('फल', 'Fruits', 'Phal', 'ফল')],
+      ['🪔', N('दीया', 'Diya lamp', 'Diya', 'প্রদীপ')], ['🌸', N('रंगोली', 'Rangoli', 'Rangoli', 'আলপনা')], ['🌙', N('चाँद-तारा', 'Moon and star', 'Chaand-taara', 'চাঁদ-তারা')],
+      ['🎄', N('क्रिसमस ट्री', 'Christmas tree', 'Christmas tree', 'ক্রিসমাস ট্রি')], ['🪁', N('पतंग', 'Kite', 'Patang', 'ঘুড়ি')], ['🖼️', N('मेरी गैलरी', 'My gallery', 'Meri gallery', 'আমার গ্যালারি')]] },
+    { id: 'gaao', e: '🎵', c: 4, n: N('गाओ', 'Sing', 'Gaao', 'গান গাও'), s: N('कविताएँ · बालगीत', 'Rhymes · songs', 'Kavitayein · baalgeet', 'ছড়া · গান'), items: [
+      ['🎵', N('कविताएँ', 'Rhymes', 'Kavitayein', 'ছড়া')], ['🥁', N('बालगीत', "Children's songs", 'Baalgeet', 'ছোটদের গান')], ['🔢', N('गिनती गीत', 'Counting songs', 'Ginti geet', 'গোনার গান')]] },
+    { id: 'kahani', e: '📖', c: 5, n: N('कहानी', 'Stories', 'Kahani', 'গল্প'), s: N('तस्वीरों वाली कहानियाँ', 'Picture stories', 'Tasveeron wali kahaniyan', 'ছবির গল্প'), items: [
+      ['📖', N('चित्र कहानियाँ', 'Picture stories', 'Chitra kahaniyan', 'ছবির গল্প')], ['🔊', N('सुनो कहानी', 'Listen to a story', 'Suno kahani', 'গল্প শোনো')], ['🌙', N('सोने से पहले की कहानी', 'Bedtime stories', 'Sone se pehle ki kahani', 'ঘুমের আগের গল্প')]] },
+    { id: 'inaam', e: '🏆', c: 3, n: N('इनाम', 'Prizes', 'Inaam', 'পুরস্কার'), s: N('तारे और स्टिकर', 'Stars and stickers', 'Taare aur sticker', 'তারা আর স্টিকার'), items: [
+      ['🌟', N('स्टिकर एल्बम', 'Sticker album', 'Sticker album', 'স্টিকার অ্যালবাম')], ['📜', N('सर्टिफ़िकेट', 'Certificate', 'Certificate', 'সার্টিফিকেট')]] },
+  ];
+  const AVATARS = ['🐯', '🐰', '🐼', '🦁', '🐵', '🐘', '🦋', '🐥'];
+  const AGES = ['2–3', '4–5', '6–7'];
+
+  // ---- small helpers
+  const $app = document.getElementById('app');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const isEmoji = (s) => !/[ऀ-৿A-Za-z0-9]/.test(s);
+  const settings = () => store.get('nt-settings', { sound: true });
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+
+  let toastTimer;
+  const toast = (msg) => {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+  };
+
+  // gentle sounds (Web Audio, no files)
+  let ac;
+  const tone = (notes) => {
+    if (!settings().sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      let at = ac.currentTime;
+      notes.forEach(([f, d]) => {
+        const o = ac.createOscillator(); const g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.18, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + d);
+        o.connect(g).connect(ac.destination); o.start(at); o.stop(at + d + 0.02); at += d * 0.8;
+      });
+    } catch (e) { /* no audio */ }
+  };
+  const pop = () => tone([[660, 0.12]]);
+  const chime = () => tone([[784, 0.14], [988, 0.14], [1319, 0.3]]);
+
+  // voice (Web Speech; a female voice where the phone has one)
+  const FEMALE = /lekha|piya|veena|tara|kalpana|swara|heera|neerja|google (हिन्दी|বাংলা)|female/i;
+  const say = (text) => {
+    if (!settings().sound || !('speechSynthesis' in window) || !text) return;
+    try {
+      const want = VOICE_LANG[lang];
+      const vs = speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(want.slice(0, 2)));
+      const v = vs.find((x) => x.lang.replace('_', '-') === want && FEMALE.test(x.name)) || vs.find((x) => FEMALE.test(x.name)) || vs.find((x) => x.lang.replace('_', '-') === want) || vs[0];
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = v ? v.lang : want; if (v) u.voice = v; u.rate = 0.85; u.pitch = 1.1;
+      speechSynthesis.speak(u);
+    } catch (e) { /* no voice */ }
+  };
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+  // ---- stars: one for coming each day (real stars come with the games in later phases)
+  const stars = () => store.get('nt-stars', { date: '', today: 0, total: 0, streak: 0, last: '' });
+  const dailyStar = () => {
+    const s = stars(); const d = today();
+    if (s.date === d) return;
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    const yd = `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}`;
+    s.streak = s.last === yd ? s.streak + 1 : 1;
+    s.last = d; s.date = d; s.today = 1; s.total += 1;
+    store.set('nt-stars', s);
+    setTimeout(() => { toast(t('dailyStar')); chime(); say(speakText(T.dailyStarSay)); }, 500);
+  };
+  const streakNow = () => { const s = stars(); const y = new Date(); y.setDate(y.getDate() - 1); return s.last === today() || s.last === `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}` ? s.streak : 0; };
+  const todayStars = () => { const s = stars(); return s.date === today() ? s.today : 0; };
+
+  // ---- pieces
+  const bar = (title) => `<div class="bar"><button class="round" data-act="home" aria-label="${esc(t('home'))}">🏠</button><h1>${esc(title)}</h1><button class="round" data-act="speak" aria-label="${esc(t('listen'))}">🔊</button></div>`;
+  const tile = (e, name, sub, cls, attrs, soon) => `<button class="tile ${cls}" ${attrs}>${soon ? '<span class="soon" aria-hidden="true">🌱</span>' : ''}<span class="e${isEmoji(e) ? '' : ' txt'}" aria-hidden="true">${esc(e)}</span><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
+
+  // ---- screens
+  const profile = () => store.get('nt-profile', null);
+  let wStep = 0; let wDraft = null;
+
+  const renderWelcome = () => {
+    const p = wDraft || (wDraft = Object.assign({ name: '', av: AVATARS[0], age: '' }, profile() || {}));
+    const dots = `<div class="dots">${[0, 1, 2].map((i) => `<i class="${i === wStep ? 'on' : ''}"></i>`).join('')}</div>`;
+    let body = '';
+    if (wStep === 0) {
+      body = `<h2>🌐 ${esc(t('wLang'))}</h2><div class="choices">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-lang="${l}">${esc(LNAME[l])}</button>`).join('')}</div>
+        <div class="wnav"><button class="btn" data-w="next">${esc(t('next'))}</button></div>`;
+    } else if (wStep === 1) {
+      body = `<h2>${esc(t('wName'))}</h2><input class="namein" id="nm" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="${esc(t('wNamePh'))}" value="${esc(p.name)}">
+        <h2 style="margin-top:18px">${esc(t('wAvatar'))}</h2><div class="avatars">${AVATARS.map((a) => `<button class="choice${a === p.av ? ' on' : ''}" data-av="${a}">${a}</button>`).join('')}</div>
+        <div class="wnav"><button class="btn ghost" data-w="back">${esc(t('back'))}</button><button class="btn" data-w="next">${esc(t('next'))}</button></div>`;
+    } else {
+      body = `<h2>🎂 ${esc(t('wAge'))}</h2><div class="choices" style="grid-template-columns:1fr">${AGES.map((a) => `<button class="choice${a === p.age ? ' on' : ''}" data-age="${a}">${a} ${esc(t('years'))}</button>`).join('')}</div>
+        <div class="wnav"><button class="btn ghost" data-w="back">${esc(t('back'))}</button><button class="btn" data-w="done">${esc(t('start'))}</button></div>`;
+    }
+    $app.innerHTML = `<div class="bar"><span class="brand"><img src="icons/taara.svg" alt="" width="44" height="44">${esc(t('app'))}</span><button class="starpill" data-w="skip">${esc(t('skip'))} ⏭</button></div>
+      <button class="taara" data-act="taara" aria-label="Taara"><img src="icons/taara.svg" alt=""></button>
+      <div class="wbox">${body}${dots}</div>`;
+  };
+
+  const finishWelcome = () => {
+    const nm = document.getElementById('nm');
+    if (nm) wDraft.name = nm.value.trim().slice(0, 20);
+    store.set('nt-profile', { name: wDraft.name || '', av: wDraft.av || AVATARS[0], age: wDraft.age || '', done: true });
+    wDraft = null; wStep = 0;
+    if (location.hash === '#ghar') render(); else location.replace('#ghar');
+  };
+
+  const renderGhar = () => {
+    dailyStar();
+    const p = profile() || {};
+    const name = p.name ? `, ${p.name}` : '';
+    $app.innerHTML = `<div class="bar"><span class="brand"><img src="icons/taara.svg" alt="" width="44" height="44">${esc(t('app'))}</span><button class="starpill" data-go="inaam" aria-label="${esc(t('sToday'))}">⭐ ${todayStars()}</button></div>
+      <button class="taara" data-act="taara" aria-label="Taara"><img src="icons/taara.svg" alt=""></button>
+      <p class="hello">${esc(t('hello'))}${esc(name)}! ${p.av || '👋'}</p>
+      <p class="sub">${esc(t('helloSub'))}</p>
+      <div class="tiles">${SCREENS.map((s) => tile(s.e, pick(s.n), pick(s.s), `c${s.c}`, `data-go="${s.id}"`, false)).join('')}</div>
+      <button class="parentlink" data-go="mummy-papa">🔒 ${esc(t('parents'))}</button>`;
+  };
+
+  const renderSection = (s) => {
+    let extra = '';
+    if (s.id === 'inaam') {
+      const st = stars();
+      extra = `<div class="stats"><div class="stat"><b>${todayStars()}</b><span>${esc(t('sToday'))}</span></div><div class="stat"><b>${st.total}</b><span>${esc(t('sTotal'))}</span></div><div class="stat"><b>${streakNow()}</b><span>${esc(t('sStreak'))}</span></div></div>`;
+    }
+    $app.innerHTML = `${bar(pick(s.n))}${extra}<p class="sub">${esc(t('soon'))}</p>
+      <div class="tiles">${s.items.map(([e, n], k) => tile(e, pick(n), '', `c${(s.c + k) % 6}`, `data-item="${k}"`, true)).join('')}</div>`;
+  };
+
+  // parents: behind a small sum
+  let unlocked = false; let lockQ = null;
+  const newLock = () => {
+    const a = 11 + Math.floor(Math.random() * 9); const b = 6 + Math.floor(Math.random() * 4); const ans = a + b;
+    const opts = new Set([ans]);
+    while (opts.size < 4) { const o = ans + Math.floor(Math.random() * 9) - 4; if (o > 0 && o !== ans) opts.add(o); }
+    lockQ = { a, b, ans, opts: [...opts].sort(() => Math.random() - 0.5) };
+  };
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (location.hash === '#mummy-papa' && unlocked) render(); });
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+  const renderParents = () => {
+    if (!unlocked) {
+      if (!lockQ) newLock();
+      $app.innerHTML = `${bar(t('lockTitle'))}<div class="wbox lock"><h2>🔒 ${esc(t('lockQ'))}</h2><p class="q">${lockQ.a} + ${lockQ.b} = ?</p>
+        <div class="choices">${lockQ.opts.map((o) => `<button class="choice" data-ans="${o}">${o}</button>`).join('')}</div></div>`;
+      return;
+    }
+    const p = profile() || {}; const snd = settings().sound;
+    $app.innerHTML = `${bar(t('lockTitle'))}
+      <div class="panel"><h3>🌐 ${esc(t('pLang'))}</h3><div class="row">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-plang="${l}">${esc(LNAME[l])}</button>`).join('')}</div></div>
+      <div class="panel"><h3>🧒 ${esc(t('pChild'))}</h3><p style="font-size:20px">${p.av || ''} ${esc(p.name || '—')} ${p.age ? `· ${esc(p.age)} ${esc(t('years'))}` : ''}</p><div class="row"><button class="choice" data-act="edit">✏️ ${esc(t('pEdit'))}</button></div></div>
+      <div class="panel"><h3>🔊 ${esc(t('pSound'))}</h3><div class="row"><button class="choice${snd ? ' on' : ''}" data-snd="1">${esc(t('on'))}</button><button class="choice${snd ? '' : ' on'}" data-snd="0">${esc(t('off'))}</button></div></div>
+      <div class="panel"><h3>⏰ ${esc(t('pTime'))}</h3><p>${esc(t('pTimeP'))}</p></div>
+      <div class="panel"><h3>📲 ${esc(t('pInstall'))}</h3>${standalone() ? `<p>${esc(t('pInstalled'))}</p>` : `${installEvt ? `<div class="row" style="margin-bottom:10px"><button class="choice on" data-act="install">${esc(t('pInstallBtn'))}</button></div>` : ''}<p>${esc(t('pInstallP'))}</p>`}</div>
+      <div class="panel"><h3>🛡️ ${esc(t('pPrivacy'))}</h3><p>${esc(t('pPrivacyP'))}</p><div class="row"><button class="choice danger" data-act="reset">🗑️ ${esc(t('pReset'))}</button></div></div>
+      <button class="btn" style="width:100%" data-act="home">${esc(t('pBack'))}</button>`;
+  };
+
+  // ---- the parents' / Google text under the home screen
+  const ABOUT = {
+    hi: { h: 'मम्मी-पापा के लिए: नन्हे तारे क्या है?', p: ['नन्हे तारे 2 से 7 साल के बच्चों के लिए NextGrade का फ़्री ऐप है। इसमें तस्वीरों और आवाज़ के साथ अक्षर, गिनती, रंग और जानवरों की पहचान है, छोटे-छोटे खेल हैं, उंगली से लिखने की स्लेट है और रंग भरने की किताब है।', 'हर बटन बड़ा है और छूते ही अपना नाम बोलता है, ताकि जो बच्चे अभी पढ़ना नहीं जानते, वे भी ख़ुद ऐप चला सकें। हमारा साथी "तारा" हर अच्छे काम पर ⭐ देता है।'], fh: 'ऐप में क्या-क्या होगा', f: ['सीखो — ABC, अ आ, অ আ, 123, रंग, आकार, फल, सब्ज़ियाँ, जानवर, पक्षी, गाड़ियाँ', 'खेलो — सुनो और चुनो, जोड़ी मिलाओ, गिनो और चुनो, छोटा-बड़ा, क्या गायब हुआ', 'लिखो — अक्षर और गिनती पर उंगली चलाकर लिखना, जादुई स्लेट', 'रंग भरो — जानवर, गाड़ी, फल और त्योहारों (दीया, रंगोली, चाँद-तारा, पतंग) की तस्वीरें', 'गाओ और कहानी — पुरानी लोक-कविताएँ और छोटी चित्र-कहानियाँ', 'इनाम — तारे, स्टिकर एल्बम और सर्टिफ़िकेट'], now: 'अभी ऐप का ढाँचा बना है; हिस्से एक-एक करके जुड़ रहे हैं। 🌱 वाले कार्ड जल्द खुलेंगे।', sh: 'सुरक्षित और सादा', s: 'कोई लॉग-इन नहीं, ऐप में कोई विज्ञापन नहीं। बच्चे का नाम और तारे सिर्फ़ इसी फ़ोन में रहते हैं। मम्मी-पापा वाला हिस्सा जोड़ के एक छोटे सवाल से बंद रहता है, ताकि बच्चे से गलती से सेटिंग न बदले।', ih: 'फ़ोन पर ऐप की तरह कैसे लगाएँ', i: 'Android पर Chrome में यह पेज खोलें → ऊपर ⋮ मेनू → "होम स्क्रीन पर जोड़ें" → इंस्टॉल। iPhone पर Safari में शेयर ⬆️ → "Add to Home Screen"। एक बार खुलने के बाद ऐप बिना इंटरनेट भी खुलता है।', faq: [['क्या नन्हे तारे सच में फ़्री है?', 'हाँ, पूरा फ़्री है। न सब्सक्रिप्शन, न ऐप के अंदर कोई ख़रीदारी।'], ['किस उम्र के बच्चों के लिए है?', '2 से 7 साल। शुरू में उम्र चुनते हैं (2–3, 4–5, 6–7), ताकि आगे खेल और सवाल उसी हिसाब से आएँ।'], ['कौन-कौन सी भाषाएँ हैं?', 'हिंदी, English, Hinglish (रोमन में हिंदी) और বাংলা। भाषा मम्मी-पापा वाले हिस्से से कभी भी बदल सकते हैं।'], ['क्या बच्चे की जानकारी कहीं जाती है?', 'नहीं। नाम, उम्र और तारे फ़ोन के ब्राउज़र में ही रहते हैं। "सब मिटाएँ" दबाते ही सब हट जाता है।']], more: 'NextGrade पर और:', l1: 'बच्चों के फ़्लैशकार्ड (आवाज़ के साथ)', l2: 'होम' },
+    en: { h: 'For parents: what is Nanhe Taare?', p: ['Nanhe Taare ("little stars") is a free NextGrade app for children aged 2 to 7. It has letters, numbers, colours and animals with pictures and a voice, small games, a slate to write on with a finger, and a colouring book.', 'Every button is big and says its name when touched, so children who cannot read yet can use the app on their own. Our buddy "Taara" gives a ⭐ for every good try.'], fh: 'What the app will have', f: ['Learn — ABC, Hindi अ आ, Bangla অ আ, 123, colours, shapes, fruits, vegetables, animals, birds, vehicles', "Play — listen and pick, match the pairs, count and pick, big and small, what's missing", 'Write — trace letters and numbers with a finger, magic slate', 'Colour — animals, vehicles, fruits and festival pictures (diya, rangoli, moon and star, kite)', 'Sing and stories — old folk rhymes and short picture stories', 'Prizes — stars, a sticker album and a certificate'], now: 'Right now the frame of the app is ready; parts are being added one by one. Cards with 🌱 open soon.', sh: 'Safe and simple', s: "No login and no ads in the app. The child's name and stars stay only on this phone. The parents' part is locked behind a small sum, so a child cannot change settings by mistake.", ih: 'How to install it like an app', i: 'On Android, open this page in Chrome → ⋮ menu at the top → "Add to Home screen" → Install. On iPhone, Safari → Share ⬆️ → "Add to Home Screen". After the first open, the app opens without internet too.', faq: [['Is Nanhe Taare really free?', 'Yes, fully free. No subscription and nothing to buy inside the app.'], ['Which age is it for?', '2 to 7 years. You pick the age at the start (2–3, 4–5, 6–7) so later games and questions match it.'], ['Which languages are there?', "Hindi, English, Hinglish (Hindi in Roman letters) and Bengali. Change it any time in the parents' part."], ["Does my child's data go anywhere?", 'No. Name, age and stars stay in the phone\'s browser. "Reset everything" removes them all.']], more: 'More on NextGrade:', l1: 'Kids flashcards (with voice)', l2: 'Home' },
+    hinglish: { h: 'Mummy-Papa ke liye: Nanhe Taare kya hai?', p: ['Nanhe Taare 2 se 7 saal ke bachchon ke liye NextGrade ka free app hai. Ismein tasveeron aur awaaz ke saath akshar, ginti, rang aur janwaron ki pehchaan hai, chhote-chhote khel hain, ungli se likhne ki slate hai aur rang bharne ki kitaab hai.', 'Har button bada hai aur chhoote hi apna naam bolta hai, taaki jo bachche abhi padhna nahi jaante, woh bhi khud app chala sakein. Hamara saathi "Taara" har achhe kaam par ⭐ deta hai.'], fh: 'App mein kya-kya hoga', f: ['Seekho — ABC, अ आ, অ আ, 123, rang, aakaar, phal, sabziyan, janwar, pakshi, gaadiyan', 'Khelo — suno aur chuno, jodi milao, gino aur chuno, chhota-bada, kya gaayab hua', 'Likho — akshar aur ginti par ungli chala kar likhna, jaadui slate', 'Rang Bharo — janwar, gaadi, phal aur tyohaaron (diya, rangoli, chaand-taara, patang) ki tasveerein', 'Gaao aur Kahani — purani lok-kavitayein aur chhoti chitra-kahaniyan', 'Inaam — taare, sticker album aur certificate'], now: 'Abhi app ka dhaancha bana hai; hisse ek-ek karke jud rahe hain. 🌱 wale card jald khulenge.', sh: 'Surakshit aur saada', s: 'Koi login nahi, app mein koi ad nahi. Bachche ka naam aur taare sirf isi phone mein rehte hain. Mummy-Papa wala hissa jod ke ek chhote sawaal se band rehta hai, taaki bachche se galti se setting na badle.', ih: 'Phone par app ki tarah kaise lagayein', i: 'Android par Chrome mein yeh page kholein → upar ⋮ menu → "Add to Home screen" → Install. iPhone par Safari mein Share ⬆️ → "Add to Home Screen". Ek baar khulne ke baad app bina internet bhi khulta hai.', faq: [['Kya Nanhe Taare sach mein free hai?', 'Haan, poora free hai. Na subscription, na app ke andar koi khareedari.'], ['Kis umar ke bachchon ke liye hai?', '2 se 7 saal. Shuru mein umar chunte hain (2–3, 4–5, 6–7), taaki aage khel aur sawaal usi hisaab se aayein.'], ['Kaun-kaun si bhashayein hain?', 'Hindi, English, Hinglish aur Bangla. Bhasha Mummy-Papa wale hisse se kabhi bhi badal sakte hain.'], ['Kya bachche ki jaankari kahin jaati hai?', 'Nahi. Naam, umar aur taare phone ke browser mein hi rehte hain. "Sab mitayein" dabate hi sab hat jaata hai.']], more: 'NextGrade par aur:', l1: 'Bachchon ke flashcard (awaaz ke saath)', l2: 'Home' },
+    bn: { h: 'মা-বাবার জন্য: ছোট্ট তারা কী?', p: ['ছোট্ট তারা (নন্হে তারে) ২ থেকে ৭ বছরের শিশুদের জন্য NextGrade-এর ফ্রি অ্যাপ। এতে ছবি আর আওয়াজের সঙ্গে অক্ষর, সংখ্যা, রং আর পশুপাখি চেনা, ছোট ছোট খেলা, আঙুলে লেখার স্লেট আর রং করার বই আছে।', 'প্রতিটি বোতাম বড়, ছুঁলেই নিজের নাম বলে — তাই যে শিশুরা এখনও পড়তে পারে না, তারাও নিজে অ্যাপ চালাতে পারে। আমাদের বন্ধু "তারা" প্রতিটি ভালো চেষ্টায় একটা ⭐ দেয়।'], fh: 'অ্যাপে কী কী থাকবে', f: ['শেখো — ABC, অ আ, हिंदी अ आ, ১২৩, রং, আকার, ফল, সবজি, পশু, পাখি, গাড়ি', 'খেলো — শোনো আর বাছো, জোড়া মেলাও, গোনো আর বাছো, ছোট-বড়, কী হারিয়ে গেল', 'লেখো — অক্ষর আর সংখ্যার ওপর আঙুল চালিয়ে লেখা, জাদু স্লেট', 'রং করো — পশু, গাড়ি, ফল আর উৎসবের ছবি (প্রদীপ, আলপনা, চাঁদ-তারা, ঘুড়ি)', 'গান আর গল্প — পুরোনো লোকছড়া আর ছোট ছবির গল্প', 'পুরস্কার — তারা, স্টিকার অ্যালবাম আর সার্টিফিকেট'], now: 'এখন অ্যাপের কাঠামো তৈরি; অংশগুলো একে একে যোগ হচ্ছে। 🌱 চিহ্নের কার্ড শিগগির খুলবে।', sh: 'নিরাপদ আর সহজ', s: 'কোনো লগ-ইন নেই, অ্যাপে কোনো বিজ্ঞাপন নেই। শিশুর নাম আর তারা শুধু এই ফোনেই থাকে। মা-বাবার অংশটি একটা ছোট যোগের প্রশ্ন দিয়ে বন্ধ থাকে, যাতে শিশু ভুল করে সেটিং বদলে না ফেলে।', ih: 'ফোনে অ্যাপের মতো কীভাবে বসাবেন', i: 'Android-এ Chrome-এ এই পেজ খুলুন → ওপরে ⋮ মেনু → "Add to Home screen" → Install। iPhone-এ Safari → শেয়ার ⬆️ → "Add to Home Screen"। একবার খোলার পর অ্যাপ ইন্টারনেট ছাড়াও খোলে।', faq: [['ছোট্ট তারা কি সত্যিই ফ্রি?', 'হ্যাঁ, পুরোপুরি ফ্রি। কোনো সাবস্ক্রিপশন নেই, অ্যাপের ভেতরে কিছু কিনতে হয় না।'], ['কোন বয়সের শিশুদের জন্য?', '২ থেকে ৭ বছর। শুরুতে বয়স বাছা হয় (২–৩, ৪–৫, ৬–৭), যাতে পরে খেলা আর প্রশ্ন সেই মতো আসে।'], ['কোন কোন ভাষা আছে?', 'হিন্দি, ইংরেজি, হিংলিশ আর বাংলা। মা-বাবার অংশ থেকে যেকোনো সময় ভাষা বদলানো যায়।'], ['শিশুর তথ্য কি কোথাও যায়?', 'না। নাম, বয়স আর তারা ফোনের ব্রাউজারেই থাকে। "সব মুছে দিন" টিপলেই সব মুছে যায়।']], more: 'NextGrade-এ আরও:', l1: 'ছোটদের ফ্ল্যাশকার্ড (আওয়াজসহ)', l2: 'হোম' },
+  };
+  const NG = 'https://nextgrade.in';
+  const KIDS_HREF = { hi: `${NG}/kids/`, en: `${NG}/en/kids/`, hinglish: `${NG}/hinglish/kids/`, bn: `${NG}/bn/kids/` };
+  const HOME_HREF = { hi: `${NG}/`, en: `${NG}/en/`, hinglish: `${NG}/hinglish/`, bn: `${NG}/bn/` };
+  const renderAbout = () => {
+    const a = ABOUT[lang];
+    document.getElementById('about').innerHTML = `<h2>${esc(a.h)}</h2>${a.p.map((x) => `<p>${esc(x)}</p>`).join('')}
+      <h3>${esc(a.fh)}</h3><ul>${a.f.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(a.now)}</p>
+      <h3>🛡️ ${esc(a.sh)}</h3><p>${esc(a.s)}</p><h3>📲 ${esc(a.ih)}</h3><p>${esc(a.i)}</p>
+      <h3>❓ FAQ</h3>${a.faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}
+      <p class="foot">${esc(a.more)} <a href="${KIDS_HREF[lang]}">${esc(a.l1)}</a> · <a href="${HOME_HREF[lang]}">${esc(a.l2)}</a> · © NextGrade</p>`;
+  };
+
+  // ---- router
+  const ROUTES = ['welcome', 'ghar', 'mummy-papa', ...SCREENS.map((s) => s.id)];
+  const route = () => { const h = location.hash.slice(1); return ROUTES.includes(h) ? h : 'ghar'; };
+  let fromHome = false;
+
+  function render() {
+    document.documentElement.lang = HTML_LANG[lang];
+    document.title = t('title');
+    let r = route();
+    if (r !== 'welcome' && !(profile() || {}).done) r = 'welcome';
+    if (r !== 'mummy-papa') { unlocked = false; lockQ = null; }
+    if (r === 'ghar') fromHome = false;
+    document.getElementById('about').parentElement.hidden = r !== 'ghar';
+    if (r === 'welcome') renderWelcome();
+    else if (r === 'ghar') renderGhar();
+    else if (r === 'mummy-papa') renderParents();
+    else renderSection(SCREENS.find((s) => s.id === r));
+    renderAbout();
+    window.scrollTo(0, 0);
+  }
+
+  const go = (id) => { fromHome = route() === 'ghar'; location.hash = id; };
+  const goHome = () => { if (fromHome) { fromHome = false; history.back(); } else location.replace('#ghar'); };
+  const setLang = (l) => { lang = l; store.set('nt-lang', l); const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(history.state, '', u); };
+
+  $app.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const d = b.dataset; const r = route();
+    pop();
+    if (d.go) { const s = SCREENS.find((x) => x.id === d.go); if (s) say(speakText(s.n)); go(d.go); return; }
+    if (d.item != null) { const s = SCREENS.find((x) => x.id === r); const n = s.items[+d.item][1]; say(`${speakText(n)}. ${speakText(T.soonSay)}`); toast(`${pick(n)} — ${t('soon')}`); return; }
+    if (d.act === 'home') { goHome(); return; }
+    if (d.act === 'speak') { const s = SCREENS.find((x) => x.id === r); say(s ? `${speakText(s.n)}. ${speakText(s.s)}` : speakText(T.lockTitle)); return; }
+    if (d.act === 'taara') { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); chime(); say(speakText(T.taaraHi)); return; }
+    // welcome
+    if (d.lang) { setLang(d.lang); say(LNAME[d.lang]); render(); return; }
+    if (d.av) { wDraft.av = d.av; const nm = document.getElementById('nm'); if (nm) wDraft.name = nm.value; render(); return; }
+    if (d.age) { wDraft.age = d.age; render(); return; }
+    if (d.w === 'next') { const nm = document.getElementById('nm'); if (nm) wDraft.name = nm.value; wStep = Math.min(2, wStep + 1); render(); return; }
+    if (d.w === 'back') { const nm = document.getElementById('nm'); if (nm) wDraft.name = nm.value; wStep = Math.max(0, wStep - 1); render(); return; }
+    if (d.w === 'done' || d.w === 'skip') { finishWelcome(); return; }
+    // parents
+    if (d.ans) { if (+d.ans === lockQ.ans) { unlocked = true; chime(); } else { toast(t('wrong')); newLock(); } render(); return; }
+    if (d.plang) { setLang(d.plang); render(); return; }
+    if (d.snd) { store.set('nt-settings', Object.assign(settings(), { sound: d.snd === '1' })); render(); return; }
+    if (d.act === 'edit') { wDraft = null; wStep = 0; location.hash = 'welcome'; return; }
+    if (d.act === 'install' && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); return; }
+    if (d.act === 'reset') { if (confirm(t('pResetQ'))) { ['nt-profile', 'nt-stars', 'nt-settings'].forEach(store.del); wDraft = null; wStep = 0; location.replace('#welcome'); } }
+  });
+  $app.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.id === 'nm') { ev.target.blur(); wDraft.name = ev.target.value; wStep = 2; render(); } });
+
+  window.addEventListener('hashchange', render);
+  render();
+
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {}));
+})();

@@ -1,14 +1,37 @@
 {
-  "name": "Nanhe Taare — नन्हे तारे",
+  "name": "Nanhe Taare · NextGrade Kids",
   "short_name": "Nanhe Taare",
+  "description": "छोटे बच्चों का फ़्री ऐप: सीखो, खेलो, लिखो, रंग भरो — हिंदी, English, বাংলা। बिना लॉग-इन, बिना विज्ञापन।",
+  "lang": "hi",
   "start_url": "/?source=pwa",
   "scope": "/",
+  "id": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FFF7E6",
   "theme_color": "#FF922B",
+  "categories": [
+    "education",
+    "kids"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

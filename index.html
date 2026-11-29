@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nanhe Taare — नन्हे तारे · जल्द आ रहा है</title>
+<title>नन्हे तारे — छोटे बच्चों का फ़्री ऐप: सीखो, खेलो, लिखो, रंग भरो | NextGrade Kids</title>
+<meta name="description" content="नन्हे तारे (Nanhe Taare): 2 से 7 साल के बच्चों का फ़्री ऐप — ABC, अ आ, गिनती, रंग भरो, खेल, लिखना, कविताएँ और कहानियाँ; हिंदी, English, Hinglish, বাংলা। बिना लॉग-इन, बिना विज्ञापन।">
+<!-- P1 skeleton: not indexed until real content is in (plan: my-plans kids-app/KIDS-APP-PLAN.md §P1.7; robots.txt also blocks) -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FF922B">
+<link rel="canonical" href="https://nanhe-taare.nextgrade.in/">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FFF7E6;color:#3B2A1A;font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;text-align:center;padding:24px}
-.s{font-size:110px;line-height:1;animation:b 2.4s ease-in-out infinite}@keyframes b{50%{transform:translateY(-10px) rotate(-6deg)}}
-h1{font-size:40px;margin:12px 0 4px}p{font-size:18px;color:#7a6650;margin:4px 0}
-</style>
+<link rel="icon" href="icons/taara.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nanhe Taare">
+<!-- fonts: NextGrade's self-hosted copy (no Google Fonts request) -->
+<link rel="stylesheet" href="https://nextgrade.in/fonts/css/6a45250a9a38.css">
+<link rel="stylesheet" href="app.css?v=1">
 </head>
 <body>
-<main><div class="s">⭐</div><h1>नन्हे तारे · Nanhe Taare</h1><p>छोटे बच्चों का खेल-खेल में सीखने वाला ऐप — जल्द आ रहा है 🌱</p><p>Little Stars — a learning-through-play app for kids, coming soon.</p><p><a href="https://nextgrade.in/kids/">nextgrade.in/kids</a></p></main>
+<main class="app" id="app" aria-live="polite">
+  <div class="bar"><span class="brand"><img src="icons/taara.svg" alt="" width="44" height="44">नन्हे तारे</span></div>
+  <p class="hello">नमस्ते! 👋</p>
+  <noscript><p class="sub">यह ऐप चलाने के लिए JavaScript चालू करें।</p></noscript>
+</main>
+<section class="app" style="padding-top:0"><div class="about" id="about"></div></section>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js?v=1"></script>
 </body>
 </html>
