@@ -535,8 +535,7 @@
     $top.innerHTML = `<span class="brand"><img src="icons/taara.svg" alt="" width="40" height="40"><span><b>${esc(t('app'))}</b><small>by NextGrade</small></span></span>
       <button class="hpill" data-h="stars" aria-label="${esc(t('sToday'))}">⭐ ${todayStars()}</button>
       <button class="hpill round-h" data-h="snd" aria-label="${esc(t('pSound'))}">${snd ? '🔊' : '🔇'}</button>
-      <button class="hpill" data-h="lang" aria-label="${esc(LNAME[lang])}">🌐 ${esc({ hi: 'हिं', en: 'EN', hinglish: 'Hing', bn: 'বাং' }[lang])}</button>
-      <div class="langmenu" id="langmenu" hidden>${LANGS.map((l) => `<button class="${l === lang ? 'on' : ''}" data-hl="${l}">${esc(LNAME[l])}</button>`).join('')}</div>`;
+`; // language is changed only in Mummy-Papa (behind the parental gate), so a child can't switch it by accident
   };
   $top.addEventListener('click', (ev) => {
     const b = ev.target.closest('button'); if (!b) return; const d = b.dataset; pop();
