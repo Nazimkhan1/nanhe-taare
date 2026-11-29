@@ -10,7 +10,7 @@
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: works for this visit only */ } if (window.NTCloud && /^nt-(profile|stars|seen|rdone|settings)$/.test(k)) window.NTCloud.changed(); },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: works for this visit only */ } if (window.NTCloud && /^nt-(profile|stars|seen|rdone|settings|hindi)$/.test(k)) window.NTCloud.changed(); },
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
   };
 
@@ -114,6 +114,16 @@
     todaySay: ['चलो, आज यह करें!', "Let's do this today!", 'चलो, आज यह करें!', 'চলো, আজ এটা করি!'],
     foot1: ['नन्हे तारों के लिए खेल-खेल में सीखना ⭐', 'Learning through play for little stars ⭐', 'Nanhe taaron ke liye khel-khel mein seekhna ⭐', 'ছোট্ট তারাদের জন্য খেলতে খেলতে শেখা ⭐'],
     foot2: ['फ़्री · लॉग-इन ज़रूरी नहीं · बिना विज्ञापन · ऑफ़लाइन भी', 'Free · no login needed · no ads · works offline', 'Free · login zaroori nahi · bina ad · offline bhi', 'ফ্রি · লগ-ইন লাগে না · বিজ্ঞাপন নেই · অফলাইনেও'],
+    hTitle: ['हिंदी सीखो', 'Learn Hindi', 'Hindi seekho', 'হিন্দি শেখো'],
+    hBanner: ['अक्षर से शब्द तक, एक-एक कदम', 'Letters to words, one step at a time', 'Akshar se shabd tak, ek-ek kadam', 'অক্ষর থেকে শব্দ, এক পা এক পা করে'],
+    hPick: ['एक पाठ चुनो', 'Pick a lesson', 'Ek paath chuno', 'একটা পাঠ বাছো'],
+    hNextUp: ['अगला', 'Next', 'Agla', 'পরের'],
+    hQuiz: ['🎯 खेलो: सुनो और चुनो', '🎯 Play: listen and pick', '🎯 Khelo: suno aur chuno', '🎯 খেলো: শোনো আর বাছো'],
+    hQuizQ: ['सुनो… कौन-सा है?', 'Listen… which one is it?', 'Suno… kaun-sa hai?', 'শোনো… কোনটা?'],
+    hRight: ['शाबाश!', 'Well done!', 'Shabash!', 'শাবাশ!'], hTry: ['फिर से सुनो', 'Listen again', 'Phir se suno', 'আবার শোনো'],
+    hScore: ['{n} में से {k} सही', '{k} of {n} right', '{n} mein se {k} sahi', '{n}-এর মধ্যে {k} ঠিক'],
+    hCards: ['कार्ड', 'cards', 'card', 'কার্ড'],
+    hLessons: ['हिंदी पाठ', 'Hindi lessons', 'Hindi paath', 'হিন্দি পাঠ'],
     pBack: ['🧒 बच्चों वाले हिस्से पर लौटें', "🧒 Back to the children's part", '🧒 Bachchon wale hisse par lautein', '🧒 ছোটদের অংশে ফিরুন'],
   };
   const t = (k) => pick(T[k]);
@@ -257,6 +267,7 @@
     $app.innerHTML = `<button class="taara" data-act="taara" aria-label="Taara"><img src="icons/taara.svg" alt=""></button>
       <p class="hello">${esc(t('hello'))}${esc(name)}! ${p.av || '👋'}</p>
       <p class="sub">${esc(t('helloSub'))}</p>
+      <button class="hbanner" data-go="hindi"><span class="hb-l" aria-hidden="true">अ आ</span><span class="hb-t"><b>${esc(t('hTitle'))}</b><small>${esc(t('hBanner'))}</small></span><span class="hb-p">${hindiDone()}/9 ✓</span></button>
       <div class="tiles">${SCREENS.map((s) => tile(s.e, pick(s.n), pick(s.s), `c${s.c}`, `data-go="${s.id}"`, false)).join('')}</div>
       <button class="parentlink" data-go="mummy-papa">🔒 ${esc(t('parents'))}</button>${footNote()}`;
   };
@@ -334,7 +345,7 @@
     const name = (slug) => { const it = SCREENS[0].items.find((x) => x[3] === slug || x[2] === slug); return it ? pick(it[1]) : slug; };
     return `<div class="panel"><h3>${esc(t('pProg'))}</h3><div class="row pstats">
       <span class="chip">⭐ ${st.total || 0} ${esc(t('pStars'))}</span><span class="chip">🔥 ${streakNow()} ${esc(t('pStreak'))}</span>
-      <span class="chip">📚 ${Object.keys(seenMap).length} ${esc(t('pSets'))}</span><span class="chip">🎨 ${pics} ${esc(t('pPics'))}</span></div>
+      <span class="chip">📚 ${Object.keys(seenMap).length} ${esc(t('pSets'))}</span><span class="chip">अ ${hindiDone()}/9 ${esc(t('hLessons'))}</span><span class="chip">🎨 ${pics} ${esc(t('pPics'))}</span></div>
       ${recent.length ? `<p>${esc(t('pRecent'))}: ${recent.map((k) => esc(name(k))).join(' · ')}</p>` : ''}</div>`;
   };
   const cloudPanel = () => {
@@ -345,7 +356,7 @@
       <div class="row"><button class="choice on" data-act="sync"${cloudBusy ? ' disabled' : ''}>☁️ ${esc(t('pSync'))}</button><button class="choice" data-act="export">⬇️ ${esc(t('pExport'))}</button><button class="choice" data-act="logout">${esc(t('pLogout'))}</button></div>
       <div class="row" style="margin-top:8px"><button class="choice danger" data-act="delcloud">🗑️ ${esc(t('pDelCloud'))}</button></div></div>`;
   };
-  const loadCloud = () => (window.NTCloud ? Promise.resolve() : import('./cloud.js?v=2'));
+  const loadCloud = () => (window.NTCloud ? Promise.resolve() : import('./cloud.js?v=3'));
   const cloudDo = async (fn, okMsg) => {
     cloudBusy = true; render();
     try { await loadCloud(); await fn(); if (okMsg) toast(okMsg); } catch (e) { if (!(e && e.code === 'auth/popup-closed-by-user')) toast(t('pErr')); console.warn('[cloud]', e && (e.code || e.message)); }
@@ -434,7 +445,90 @@
   // swipe left / right on the card
   let sx = null;
   $app.addEventListener('touchstart', (e) => { sx = e.target.closest('.fcard') ? e.touches[0].clientX : null; }, { passive: true });
-  $app.addEventListener('touchend', (e) => { if (sx == null || !card) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { pop(); cardAct(dx < 0 ? 'next' : 'prev'); } }, { passive: true });
+  $app.addEventListener('touchend', (e) => { if (sx == null || !les || les.quiz || !e.target.closest('.hcard')) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) { pop(); hAct(dx < 0 ? 'next' : 'prev'); } }, { passive: true });
+  $app.addEventListener('touchend', (e) => { if (sx == null || !card) { if (!les) sx = null; return; } const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { pop(); cardAct(dx < 0 ? 'next' : 'prev'); } }, { passive: true });
+
+  // ---- Learn Hindi track (data/hindi.json, recorded Hindi voice in audio/hi): lesson cards → "listen and pick" quiz
+  let HINDI = null; let les = null; let hclip = null;
+  const hprog = () => store.get('nt-hindi', {});
+  const hindiDone = () => Object.keys(hprog()).length;
+  const loadHindi = () => HINDI ? Promise.resolve(HINDI) : fetch('data/hindi.json').then((r) => r.json()).then((j) => (HINDI = j));
+  const stopLesson = () => { les = null; if (hclip) { hclip.pause(); hclip = null; } };
+  const hplay = (c) => { if (!settings().sound || !c) return; if (hclip) hclip.pause(); try { speechSynthesis.cancel(); } catch (e) { /* none */ } hclip = new Audio(c.a); hclip.play().catch(() => say(c.s)); };
+  const mean = (c) => (lang === 'bn' ? c.m.bn : c.m.en);
+  const renderHindiHub = () => {
+    $app.innerHTML = `${secHead(t('hTitle'))}<p class="sub">${esc(t('hPick'))}</p><div class="lessons" id="lessons"><p class="sub">⏳</p></div>${footNote()}`;
+    loadHindi().then((all) => {
+      if (route() !== 'hindi' || subRoute()) return;
+      const pr = hprog(); const nextI = all.findIndex((l) => !pr[l.id]);
+      document.getElementById('lessons').innerHTML = all.map((l, i) => `<button class="lesson c${i % 6}${pr[l.id] ? ' done' : ''}${i === nextI ? ' next' : ''}" data-hl="${l.id}">
+        <span class="ln">${i + 1}</span><span class="le${isEmoji(l.e) ? '' : ' txt'}" aria-hidden="true">${esc(l.e)}</span><span class="lt"><b>${esc(l.name[lang])}</b><small>${l.cards.length} ${esc(t('hCards'))}${pr[l.id] || i === nextI ? ' · ' : ''}${pr[l.id] ? `${'⭐'.repeat(Math.max(1, Math.round(pr[l.id].best / 2)))}` : i === nextI ? `▶ ${esc(t('hNextUp'))}` : ''}</small></span>${pr[l.id] ? '<span class="lok" aria-hidden="true">✓</span>' : ''}</button>`).join('');
+    }).catch(() => { document.getElementById('lessons').innerHTML = `<p class="sub">📶 ${esc(t('offline'))}</p>`; });
+  };
+  const renderLesson = (id) => {
+    $app.innerHTML = `${bar(t('hTitle'), true)}<div id="hbox"><p class="sub" style="margin-top:40px">⏳</p></div><div id="hnav"></div><div class="done" id="done" hidden></div>`;
+    loadHindi().then((all) => {
+      const k = all.findIndex((l) => l.id === id);
+      if (k < 0) { location.replace('#hindi'); return; }
+      if (route() !== 'hindi' || subRoute() !== id) return;
+      les = { l: all[k], k, i: 0, quiz: null }; drawH('');
+    });
+  };
+  const drawH = (dir) => {
+    const { l, i, k } = les; const c = l.cards[i];
+    const pic = c.img ? `<img src="${esc(c.img)}" alt="" width="150" height="150">` : `<span class="${isEmoji(c.e) ? '' : 'txt'}">${esc(c.e)}</span>`;
+    const word = c.w ? `<span class="hw"><b>${esc(c.w)}</b> · ${esc(c.wr)} · ${esc(mean(c))}</span>` : (c.m && c.m.en ? `<span class="hw">${esc(mean(c))}</span>` : '');
+    document.getElementById('hbox').innerHTML = `<p class="hstep">${esc(l.name[lang])} · ${i + 1}/${l.cards.length}</p>
+      <button class="fcard hcard c${k % 6}b ${dir ? `in-${dir}` : ''}" data-hc="tap" aria-label="${esc(c.d)}"><span class="hd">${esc(c.d)}</span><span class="hr">${esc(c.r)}</span>${c.h && lang !== 'hi' ? `<span class="hh">${esc(c.h)}</span>` : ''}<span class="pic sm">${pic}</span>${word}</button>
+      <p class="hint">👆 ${esc(t('tapHear'))}</p>`;
+    document.getElementById('hnav').innerHTML = `<div class="cnav"><button class="navb" data-hc="prev" aria-label="${esc(t('back'))}">◀</button><button class="navb mid" data-hc="tap" aria-label="${esc(t('listen'))}">🔊</button><button class="navb go" data-hc="next" aria-label="${esc(t('next'))}">▶</button></div>`;
+    hplay(c);
+  };
+  // quiz: 5 rounds, hear one card, pick it from 3
+  const startQuiz = () => {
+    const cs = les.l.cards.filter((c) => c.d); const order = cs.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(5, cs.length));
+    les.quiz = { order, n: 0, right: 0, miss: false }; drawQ();
+  };
+  const drawQ = () => {
+    const q = les.quiz; const c = q.order[q.n];
+    const others = les.l.cards.filter((x) => x.d !== c.d).sort(() => Math.random() - 0.5).slice(0, 2);
+    const opts = [c, ...others].sort(() => Math.random() - 0.5);
+    q.miss = false;
+    document.getElementById('hbox').innerHTML = `<p class="hstep">${esc(t('hQuiz'))} · ${q.n + 1}/${q.order.length}</p>
+      <button class="qhear" data-hc="qplay">🔊 ${esc(t('hQuizQ'))}</button>
+      <div class="qopts">${opts.map((o) => `<button class="qopt" data-hq="${esc(o.d)}">${esc(o.d)}</button>`).join('')}</div>`;
+    document.getElementById('hnav').innerHTML = '';
+    hplay(c);
+  };
+  const answerQ = (b, d) => {
+    const q = les.quiz; const c = q.order[q.n];
+    if (d !== c.d) { q.miss = true; b.classList.add('no'); tone([[220, 0.18]]); toast(t('hTry')); setTimeout(() => hplay(c), 400); return; }
+    if (!q.miss) q.right++;
+    b.classList.add('yes'); chime(); toast(t('hRight'));
+    setTimeout(() => { if (!les || !les.quiz) return; q.n++; if (q.n < q.order.length) drawQ(); else finishLesson(); }, 900);
+  };
+  const finishLesson = () => {
+    const { l, quiz } = les; const pr = hprog(); const old = pr[l.id];
+    const score = Math.round((quiz.right / quiz.order.length) * 10);
+    const firstToday = !old || old.d !== today();
+    pr[l.id] = { d: today(), best: Math.max(score, old ? old.best : 0) }; store.set('nt-hindi', pr);
+    const plus = firstToday ? (quiz.right === quiz.order.length ? 2 : 1) : 0; if (plus) addStar(plus);
+    say(speakText(T.setDoneSay));
+    const p = profile() || {}; const box = document.getElementById('done'); box.hidden = false;
+    box.innerHTML = `<div class="donebox"><div class="burst" aria-hidden="true">${'⭐🌟✨🎉⭐🌟✨🎈'.match(/\p{Extended_Pictographic}/gu).map((x, j) => `<i style="--a:${j * 45}deg">${x}</i>`).join('')}</div>
+      <img class="doneTaara" src="icons/taara.svg" alt=""><h2>${esc(t('setDone'))}</h2>${p.name ? `<p class="sub">${esc(p.name)} ${p.av || ''}</p>` : ''}
+      <p class="sub">${esc(t('hScore').replace('{k}', quiz.right).replace('{n}', quiz.order.length))}</p>${plus ? `<p class="plus">+${plus} ⭐</p>` : ''}
+      <div class="wnav"><button class="btn ghost" data-hc="again">${esc(t('again'))}</button><button class="btn" data-hc="hub">📚 ${esc(t('hTitle'))}</button></div></div>`;
+  };
+  const hAct = (a) => {
+    if (!les) return;
+    if (a === 'tap') { const el = document.querySelector('.hcard'); if (el) { el.classList.remove('boing', 'in-l', 'in-r'); void el.offsetWidth; el.classList.add('boing'); } hplay(les.l.cards[les.i]); }
+    else if (a === 'next') { if (les.i < les.l.cards.length - 1) { les.i++; drawH('r'); } else startQuiz(); }
+    else if (a === 'prev') { if (les.i > 0) { les.i--; drawH('l'); } }
+    else if (a === 'qplay' && les.quiz) hplay(les.quiz.order[les.quiz.n]);
+    else if (a === 'again') { document.getElementById('done').hidden = true; les.i = 0; les.quiz = null; drawH('r'); }
+    else if (a === 'hub') up('hindi');
+  };
 
   // ---- Rang Bharo: tap an area to fill it; every picture remembers its colours on this phone
   const PICS = () => window.NT_PICS || [];
@@ -566,7 +660,7 @@
   });
 
   // ---- router
-  const ROUTES = ['welcome', 'ghar', 'mummy-papa', ...SCREENS.map((s) => s.id)];
+  const ROUTES = ['welcome', 'ghar', 'mummy-papa', 'hindi', ...SCREENS.map((s) => s.id)];
   const route = () => { const h = location.hash.slice(1).split('/')[0]; return ROUTES.includes(h) ? h : 'ghar'; };
   const subRoute = () => location.hash.slice(1).split('/')[1] || '';
   const curHash = () => location.hash || '#ghar';
@@ -580,10 +674,12 @@
     if (r !== 'mummy-papa') { unlocked = false; lockQ = null; }
     if (navStack.length && navStack[navStack.length - 1] === curHash()) navStack.pop();
     if (r !== 'seekho' || !subRoute()) stopCard();
+    if (r !== 'hindi' || !subRoute()) stopLesson();
     if (r === 'welcome') renderWelcome();
     else if (r === 'ghar') renderGhar();
     else if (r === 'mummy-papa') renderParents();
     else if (r === 'seekho' && subRoute()) renderCards(subRoute());
+    else if (r === 'hindi') { if (subRoute()) renderLesson(subRoute()); else renderHindiHub(); }
     else if (r === 'rang') { if (subRoute()) renderBoard(subRoute()); else renderRangHub(); }
     else renderSection(SCREENS.find((s) => s.id === r));
     renderAbout();
@@ -609,7 +705,11 @@
     if (d.rt) { rangTool(d.rt); return; }
     if (d.set) { const it = SCREENS[0].items[+d.k]; say(speakText(it[1])); go(`seekho/${d.set}`); return; }
     if (d.card) { cardAct(d.card); return; }
+    if (d.hl) { pop(); go(`hindi/${d.hl}`); return; }
+    if (d.hc) { hAct(d.hc); return; }
+    if (d.hq != null) { answerQ(b, d.hq); return; }
     if (d.act === 'speak' && card) { playCard(); return; }
+    if (d.act === 'speak' && r === 'hindi') { if (les) hAct(les.quiz ? 'qplay' : 'tap'); else say(speakText(T.hTitle)); return; }
     if (d.act === 'speak' && r === 'rang') { const pc = subRoute() && PICS().find((x) => x[0] === subRoute()); say(pc ? speakText(pc[1]) : speakText(T.rangPick)); return; }
     if (d.act === 'speak') { const s = SCREENS.find((x) => x.id === r); say(s ? `${speakText(s.n)}. ${speakText(s.s)}` : speakText(T.lockTitle)); return; }
     if (d.act === 'taara') { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); chime(); say(speakText(T.taaraHi)); return; }

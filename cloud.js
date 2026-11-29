@@ -33,7 +33,7 @@ const localSnapshot = () => {
   const child = {
     avatar: p.av || '⭐', ageBand: p.age || '', lang: LS.get('nt-lang', 'en') || 'en',
     stars: +s.total || 0, streak: +s.streak || 0, stickers: [],
-    done: { seen: LS.get('nt-seen', {}), rang: LS.get('nt-rdone', {}) },
+    done: { seen: LS.get('nt-seen', {}), rang: LS.get('nt-rdone', {}), hindi: LS.get('nt-hindi', {}) },
   };
   // The child's name is never sent to the cloud (COPPA: no personal information from children); it stays on this phone.
   return { child, settings: LS.get('nt-settings', { sound: true }) };
@@ -49,6 +49,8 @@ const mergeIntoLocal = (cloud) => {
   LS.set('nt-stars', s);
   const seen = LS.get('nt-seen', {}); const cs = (cloud.done && cloud.done.seen) || {};
   Object.keys(cs).forEach((k) => { seen[k] = later(seen[k], cs[k]); }); LS.set('nt-seen', seen);
+  const hl = LS.get('nt-hindi', {}); const ch = (cloud.done && cloud.done.hindi) || {};
+  Object.keys(ch).forEach((k) => { const a = hl[k], c = ch[k]; hl[k] = !a ? c : { d: later(a.d, c.d), best: Math.max(+a.best || 0, +c.best || 0) }; }); LS.set('nt-hindi', hl);
   const rd = LS.get('nt-rdone', {}); const cr = (cloud.done && cloud.done.rang) || {};
   if (Array.isArray(rd) || Array.isArray(cr)) LS.set('nt-rdone', [...new Set([...(Array.isArray(rd) ? rd : []), ...(Array.isArray(cr) ? cr : [])])]);
   else { Object.keys(cr).forEach((k) => { if (!(k in rd)) rd[k] = cr[k]; }); LS.set('nt-rdone', rd); }
