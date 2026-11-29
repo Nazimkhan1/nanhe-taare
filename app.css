@@ -99,4 +99,40 @@ button { border: 0; cursor: pointer; background: none; }
 .about a { color: #D9480F; }
 .about .foot { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
 
+/* Seekho flashcards */
+.prog { height: 12px; border-radius: 99px; background: rgba(59,42,26,.08); overflow: hidden; margin: 6px 4px 0; }
+.prog i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #FFD43B, var(--orange)); transition: width .35s ease; }
+.count { text-align: center; font-weight: 800; color: var(--muted); margin: 6px 0 8px; font-size: 18px; }
+.fcard { --cc: var(--sky); --ct: #E7F5FF; display: flex; flex-direction: column; align-items: center; width: 100%; background: #fff; border-radius: 34px; padding: 22px 14px 24px; border: 6px solid var(--cc); box-shadow: 0 8px 0 var(--cc), 0 18px 34px rgba(0,0,0,.1); min-height: 380px; justify-content: center; gap: 6px; }
+.fcard .pic { width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff 0%, var(--ct) 70%); display: grid; place-items: center; margin-bottom: 8px; }
+.fcard .pic span { font-size: 120px; line-height: 1; filter: drop-shadow(0 6px 6px rgba(0,0,0,.15)); }
+.fcard .pic span.txt { font-size: 96px; font-weight: 800; color: var(--cc); filter: none; text-shadow: 0 4px 0 rgba(0,0,0,.08); }
+.fcard .pic img { width: 150px; height: 150px; object-fit: contain; }
+.fcard .big { font-size: clamp(34px, 10vw, 52px); line-height: 1.15; font-weight: 800; color: var(--ink); text-align: center; }
+.fcard .small { font-size: 22px; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.25; }
+.c0b { --cc: #FF6B6B; --ct: #FFE3E3; } .c1b { --cc: #4DABF7; --ct: #E7F5FF; } .c2b { --cc: #40C057; --ct: #EBFBEE; }
+.c3b { --cc: #FF922B; --ct: #FFF4E6; } .c4b { --cc: #9775FA; --ct: #F3F0FF; } .c5b { --cc: #F06595; --ct: #FFF0F6; }
+.fcard.in-r { animation: inR .35s cubic-bezier(.2,.9,.3,1.2); } .fcard.in-l { animation: inL .35s cubic-bezier(.2,.9,.3,1.2); }
+.fcard.in-r .pic, .fcard.in-l .pic { animation: popIn .5s .05s both cubic-bezier(.2,.9,.3,1.4); }
+.fcard.boing { animation: boing .45s ease; }
+@keyframes inR { from { transform: translateX(60%) rotate(6deg); opacity: 0; } }
+@keyframes inL { from { transform: translateX(-60%) rotate(-6deg); opacity: 0; } }
+@keyframes popIn { from { transform: scale(.4); } }
+@keyframes boing { 30% { transform: scale(1.05, .95); } 60% { transform: scale(.97, 1.03); } }
+.hint { text-align: center; color: var(--muted); font-weight: 700; font-size: 15px; margin: 18px 0 0; }
+.cnav { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 12px; margin: 16px 0 0; }
+.navb { min-height: 72px; border-radius: 24px; background: #fff; font-size: 30px; font-weight: 800; color: var(--muted); box-shadow: 0 5px 0 rgba(0,0,0,.1); }
+.navb:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.1); }
+.navb.go { background: var(--orange); color: #fff; box-shadow: 0 5px 0 #D9480F; font-size: 34px; }
+.done { position: fixed; inset: 0; background: rgba(59,42,26,.45); display: grid; place-items: center; z-index: 30; padding: 16px; }
+.done[hidden] { display: none; }
+.donebox { position: relative; background: #FFF9EC; border-radius: 34px; padding: 26px 18px 20px; text-align: center; width: min(420px, 100%); animation: popIn .45s cubic-bezier(.2,.9,.3,1.4); box-shadow: 0 18px 50px rgba(0,0,0,.25); }
+.donebox h2 { margin: 6px 0 0; font-size: 30px; line-height: 1.2; }
+.doneTaara { width: 130px; height: 130px; animation: wiggle 1s ease 2; }
+.plus { font-size: 34px; font-weight: 800; color: #E8590C; margin: 6px 0 0; animation: popIn .6s .3s both cubic-bezier(.2,.9,.3,1.6); }
+.burst { position: absolute; left: 50%; top: 90px; width: 0; height: 0; pointer-events: none; }
+.burst i { position: absolute; font-style: normal; font-size: 30px; transform: translate(-50%, -50%); animation: fly 1.1s ease-out both; }
+@keyframes fly { from { transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(.3); opacity: 1; } to { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-150px) scale(1.1); opacity: 0; } }
+.tile small:only-of-type { font-size: 16px; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

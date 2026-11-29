@@ -76,6 +76,13 @@
     pPrivacyP: ['कोई लॉग-इन नहीं, इस ऐप में कोई विज्ञापन नहीं। बच्चे का नाम, उम्र और तारे सिर्फ़ इसी फ़ोन में सेव रहते हैं — कहीं भेजे नहीं जाते। बच्चों वाले हिस्से में बाहर का कोई लिंक नहीं है।', "No login and no ads in this app. The child's name, age and stars are saved only on this phone — never sent anywhere. The children's part has no links that leave the app.", 'Koi login nahi, is app mein koi ad nahi. Bachche ka naam, umar aur taare sirf isi phone mein save rehte hain — kahin bheje nahi jaate. Bachchon wale hisse mein bahar ka koi link nahi hai.', 'কোনো লগ-ইন নেই, এই অ্যাপে কোনো বিজ্ঞাপন নেই। শিশুর নাম, বয়স আর তারা শুধু এই ফোনেই থাকে — কোথাও পাঠানো হয় না। ছোটদের অংশে বাইরের কোনো লিংক নেই।'],
     pReset: ['सब मिटाएँ (नाम + तारे)', 'Reset everything (name + stars)', 'Sab mitayein (naam + taare)', 'সব মুছে দিন (নাম + তারা)'],
     pResetQ: ['सच में सब मिटाना है? नाम, उम्र और सारे तारे हट जाएँगे।', 'Really reset? Name, age and all stars will be removed.', 'Sach mein sab mitana hai? Naam, umar aur saare taare hat jayenge.', 'সত্যিই সব মুছবেন? নাম, বয়স আর সব তারা মুছে যাবে।'],
+    tapHear: ['कार्ड छूकर फिर सुनो', 'Tap the card to hear it again', 'Card chhoo kar phir suno', 'কার্ড ছুঁয়ে আবার শোনো'],
+    setDone: ['शाबाश! पूरा सेट हो गया!', 'Well done! You finished the set!', 'Shabaash! Poora set ho gaya!', 'দারুণ! পুরো সেট শেষ!'],
+    setDoneSay: ['शाबाश! पूरा सेट हो गया! यह लो एक तारा', 'Well done! You finished the set! Here is a star', 'शाबाश! पूरा सेट हो गया! यह लो एक तारा', 'দারুণ! পুরো সেট শেষ! এই নাও একটা তারা'],
+    again: ['🔁 फिर से', '🔁 Again', '🔁 Phir se', '🔁 আবার'],
+    otherSet: ['📚 दूसरा सेट', '📚 Another set', '📚 Doosra set', '📚 অন্য সেট'],
+    pickSet: ['क्या सीखें? एक चुनो', 'What shall we learn? Pick one', 'Kya seekhein? Ek chuno', 'কী শিখবে? একটা বাছো'],
+    offline: ['इंटरनेट चालू करके फिर खोलो', 'Turn on the internet and open again', 'Internet chalu karke phir kholo', 'ইন্টারনেট চালু করে আবার খোলো'],
     pBack: ['🧒 बच्चों वाले हिस्से पर लौटें', "🧒 Back to the children's part", '🧒 Bachchon wale hisse par lautein', '🧒 ছোটদের অংশে ফিরুন'],
   };
   const t = (k) => pick(T[k]);
@@ -83,12 +90,12 @@
   // ---- screens and what will come in them (plan §2) — placeholders in P1
   const N = (hi, en, hinglish, bn) => [hi, en, hinglish, bn];
   const SCREENS = [
-    { id: 'seekho', e: '📚', c: 1, n: N('सीखो', 'Learn', 'Seekho', 'শেখো'), s: N('ABC · अ आ · 123', 'ABC · अ आ · 123', 'ABC · अ आ · 123', 'ABC · অ আ · ১২৩'), items: [
-      ['ABC', N('ए बी सी', 'A B C', 'A B C', 'এ বি সি')], ['अ आ', N('अ आ इ ई', 'Hindi letters', 'Hindi akshar', 'হিন্দি অক্ষর')], ['অ আ', N('बांग्ला अक्षर', 'Bangla letters', 'Bangla akshar', 'অ আ ক খ')],
-      ['123', N('गिनती', 'Counting', 'Ginti', 'গোনা')], ['🎨', N('रंग', 'Colours', 'Rang', 'রং')], ['🔺', N('आकार', 'Shapes', 'Aakaar', 'আকার')],
-      ['🍎', N('फल', 'Fruits', 'Phal', 'ফল')], ['🥕', N('सब्ज़ियाँ', 'Vegetables', 'Sabziyan', 'সবজি')], ['🐘', N('जानवर', 'Animals', 'Janwar', 'পশু')],
-      ['🦜', N('पक्षी', 'Birds', 'Pakshi', 'পাখি')], ['👀', N('शरीर के अंग', 'Body parts', 'Sharir ke ang', 'শরীরের অঙ্গ')], ['🚗', N('गाड़ियाँ', 'Vehicles', 'Gaadiyan', 'গাড়ি')],
-      ['📅', N('दिन और महीने', 'Days and months', 'Din aur mahine', 'দিন আর মাস')]] },
+    { id: 'seekho', e: '📚', c: 1, n: N('सीखो', 'Learn', 'Seekho', 'শেখো'), s: N('ABC · अ आ · 123', 'ABC · अ आ · 123', 'ABC · अ आ · 123', 'ABC · অ আ · ১২৩'), live: true, items: [ // [picture, name, kids set slug in data/seekho.json]
+      ['ABC', N('ए बी सी', 'A B C', 'A B C', 'এ বি সি'), 'abc'], ['अ आ', N('अ आ इ ई', 'Hindi letters', 'Hindi akshar', 'হিন্দি অক্ষর'), 'hindi-varnamala'], ['অ আ', N('बांग्ला अक्षर', 'Bangla letters', 'Bangla akshar', 'অ আ ক খ'), 'bangla-bornomala'],
+      ['123', N('गिनती 1–20', 'Numbers 1–20', 'Ginti 1–20', 'গোনা ১–২০'), 'ginti'], ['🎨', N('रंग', 'Colours', 'Rang', 'রং'), 'colours'], ['🔺', N('आकार', 'Shapes', 'Aakaar', 'আকার'), 'shapes'],
+      ['🍎', N('फल', 'Fruits', 'Phal', 'ফল'), 'fruits'], ['🥕', N('सब्ज़ियाँ', 'Vegetables', 'Sabziyan', 'সবজি'), 'vegetables'], ['🐘', N('जानवर', 'Animals', 'Janwar', 'পশু'), 'animals'],
+      ['🦜', N('पक्षी', 'Birds', 'Pakshi', 'পাখি'), 'birds'], ['🌸', N('फूल', 'Flowers', 'Phool', 'ফুল'), 'flowers'], ['👀', N('शरीर के अंग', 'Body parts', 'Sharir ke ang', 'শরীরের অঙ্গ'), 'body-parts'],
+      ['🚗', N('गाड़ियाँ', 'Vehicles', 'Gaadiyan', 'গাড়ি'), 'vehicles'], ['📅', N('हफ़्ते के दिन', 'Days of the week', 'Hafte ke din', 'সপ্তাহের দিন'), 'week-days'], ['🗓️', N('महीने', 'Months', 'Mahine', 'মাস'), 'months']] },
     { id: 'khelo', e: '🧩', c: 2, n: N('खेलो', 'Play', 'Khelo', 'খেলো'), s: N('सुनो-चुनो · जोड़ी', 'Listen · Match', 'Suno-chuno · Jodi', 'শোনো · জোড়া'), items: [
       ['👂', N('सुनो और चुनो', 'Listen and pick', 'Suno aur chuno', 'শোনো আর বাছো')], ['🃏', N('जोड़ी मिलाओ', 'Match the pairs', 'Jodi milao', 'জোড়া মেলাও')], ['🏃', N('अक्षर दौड़', 'Letter run', 'Akshar daud', 'অক্ষর দৌড়')],
       ['🔢', N('गिनो और चुनो', 'Count and pick', 'Gino aur chuno', 'গোনো আর বাছো')], ['🔷', N('आकार मिलाओ', 'Match the shapes', 'Aakaar milao', 'আকার মেলাও')], ['🐭', N('छोटा-बड़ा', 'Big and small', 'Chhota-bada', 'ছোট-বড়')],
@@ -171,10 +178,11 @@
     setTimeout(() => { toast(t('dailyStar')); chime(); say(speakText(T.dailyStarSay)); }, 500);
   };
   const streakNow = () => { const s = stars(); const y = new Date(); y.setDate(y.getDate() - 1); return s.last === today() || s.last === `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}` ? s.streak : 0; };
+  const addStar = (n = 1) => { const s = stars(); if (s.date !== today()) { s.date = today(); s.today = 0; } s.today += n; s.total += n; store.set('nt-stars', s); };
   const todayStars = () => { const s = stars(); return s.date === today() ? s.today : 0; };
 
   // ---- pieces
-  const bar = (title) => `<div class="bar"><button class="round" data-act="home" aria-label="${esc(t('home'))}">🏠</button><h1>${esc(title)}</h1><button class="round" data-act="speak" aria-label="${esc(t('listen'))}">🔊</button></div>`;
+  const bar = (title, up) => `<div class="bar"><button class="round" data-act="${up ? 'up' : 'home'}" aria-label="${esc(up ? t('back') : t('home'))}">${up ? '⬅️' : '🏠'}</button><h1>${esc(title)}</h1><button class="round" data-act="speak" aria-label="${esc(t('listen'))}">🔊</button></div>`;
   const tile = (e, name, sub, cls, attrs, soon) => `<button class="tile ${cls}" ${attrs}>${soon ? '<span class="soon" aria-hidden="true">🌱</span>' : ''}<span class="e${isEmoji(e) ? '' : ' txt'}" aria-hidden="true">${esc(e)}</span><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
 
   // ---- screens
@@ -227,8 +235,8 @@
       const st = stars();
       extra = `<div class="stats"><div class="stat"><b>${todayStars()}</b><span>${esc(t('sToday'))}</span></div><div class="stat"><b>${st.total}</b><span>${esc(t('sTotal'))}</span></div><div class="stat"><b>${streakNow()}</b><span>${esc(t('sStreak'))}</span></div></div>`;
     }
-    $app.innerHTML = `${bar(pick(s.n))}${extra}<p class="sub">${esc(t('soon'))}</p>
-      <div class="tiles">${s.items.map(([e, n], k) => tile(e, pick(n), '', `c${(s.c + k) % 6}`, `data-item="${k}"`, true)).join('')}</div>`;
+    $app.innerHTML = `${bar(pick(s.n))}${extra}<p class="sub">${esc(s.live ? t('pickSet') : t('soon'))}</p>
+      <div class="tiles">${s.items.map(([e, n, slug], k) => tile(e, pick(n), s.live && seen()[slug] ? '⭐' : '', `c${(s.c + k) % 6}`, s.live ? `data-set="${slug}" data-k="${k}"` : `data-item="${k}"`, !s.live)).join('')}</div>`;
   };
 
   // parents: behind a small sum
@@ -280,10 +288,73 @@
       <p class="foot">${esc(a.more)} <a href="${KIDS_HREF[lang]}">${esc(a.l1)}</a> · <a href="${HOME_HREF[lang]}">${esc(a.l2)}</a> · © NextGrade</p>`;
   };
 
+  // ---- Seekho: big flashcards with the recorded voice from nextgrade.in (same clips as nextgrade.in/kids/)
+  let SEEKHO = null; let card = null; let clip = null;
+  const seen = () => store.get('nt-seen', {});
+  const loadSeekho = () => SEEKHO ? Promise.resolve(SEEKHO) : fetch('data/seekho.json').then((r) => r.json()).then((j) => (SEEKHO = j));
+  const stopCard = () => { card = null; if (clip) { clip.pause(); clip = null; } };
+  const cardText = (it) => it[lang];
+  const playCard = () => {
+    if (!card || !settings().sound) return;
+    const c = cardText(card.set.items[card.i]);
+    if (clip) clip.pause();
+    try { speechSynthesis.cancel(); } catch (e) { /* none */ }
+    clip = new Audio(c.audio);
+    clip.play().catch(() => say(c.say));
+    clip.onerror = () => say(c.say);
+    const nx = card.set.items[card.i + 1]; if (nx) { const pre = new Audio(); pre.preload = 'auto'; pre.src = cardText(nx).audio; }
+  };
+  const drawCard = (dir) => {
+    const { set, i, k } = card; const it = set.items[i]; const c = cardText(it);
+    const pic = it.img ? `<img src="${esc(it.img)}" alt="" width="150" height="150">` : `<span class="${isEmoji(c.e || it.e) ? '' : 'txt'}">${esc(c.e || it.e)}</span>`;
+    const pct = Math.round(((i + 1) / set.items.length) * 100);
+    document.getElementById('cardbox').innerHTML = `<div class="prog"><i style="width:${pct}%"></i></div><p class="count">${i + 1} / ${set.items.length}</p>
+      <button class="fcard c${k % 6}b ${dir ? `in-${dir}` : ''}" data-card="tap" aria-label="${esc(c.big)}"><span class="pic">${pic}</span><b class="big">${esc(c.big)}</b>${c.sub && c.sub !== c.big ? `<span class="small">${esc(c.sub)}</span>` : ''}</button>
+      <p class="hint">👆 ${esc(t('tapHear'))}</p>`;
+    playCard();
+  };
+  const renderCards = (slug) => {
+    const k = SCREENS[0].items.findIndex((x) => x[2] === slug);
+    if (k < 0) { location.replace('#seekho'); return; }
+    const name = pick(SCREENS[0].items[k][1]);
+    $app.innerHTML = `${bar(name, true)}<div id="cardbox"><p class="sub" style="margin-top:40px">⏳</p></div>
+      <div class="cnav"><button class="navb" data-card="prev" aria-label="${esc(t('back'))}">◀</button><button class="navb mid" data-card="tap" aria-label="${esc(t('listen'))}">🔊</button><button class="navb go" data-card="next" aria-label="${esc(t('next'))}">▶</button></div>
+      <div class="done" id="done" hidden></div>`;
+    loadSeekho().then((all) => {
+      const set = all.find((x) => x.slug === slug);
+      if (!set || route() !== 'seekho' || subRoute() !== slug) return;
+      card = { set, i: 0, k, slug }; drawCard('');
+    }).catch(() => { document.getElementById('cardbox').innerHTML = `<p class="sub" style="margin-top:40px">📶 ${esc(t('offline'))}</p>`; });
+  };
+  const finishSet = () => {
+    const p = profile() || {}; const sn = seen(); const firstToday = sn[card.slug] !== today();
+    sn[card.slug] = today(); store.set('nt-seen', sn);
+    if (firstToday) addStar(1);
+    chime(); say(speakText(T.setDoneSay));
+    const box = document.getElementById('done'); box.hidden = false;
+    box.innerHTML = `<div class="donebox"><div class="burst" aria-hidden="true">${'⭐🌟✨🎉⭐🌟✨🎈'.match(/\p{Extended_Pictographic}/gu).map((x, j) => `<i style="--a:${j * 45}deg">${x}</i>`).join('')}</div>
+      <img class="doneTaara" src="icons/taara.svg" alt=""><h2>${esc(t('setDone'))}</h2>${p.name ? `<p class="sub">${esc(p.name)} ${p.av || ''}</p>` : ''}
+      ${firstToday ? '<p class="plus">+1 ⭐</p>' : ''}<div class="wnav"><button class="btn ghost" data-card="again">${esc(t('again'))}</button><button class="btn" data-card="other">${esc(t('otherSet'))}</button></div></div>`;
+  };
+  const cardAct = (a) => {
+    if (!card && a !== 'other') return;
+    if (a === 'tap') { const el = document.querySelector('.fcard'); if (el) { el.classList.remove('boing', 'in-l', 'in-r'); void el.offsetWidth; el.classList.add('boing'); } playCard(); }
+    else if (a === 'next') { if (card.i < card.set.items.length - 1) { card.i++; drawCard('r'); } else finishSet(); }
+    else if (a === 'prev') { if (card.i > 0) { card.i--; drawCard('l'); } }
+    else if (a === 'again') { document.getElementById('done').hidden = true; card.i = 0; drawCard('r'); }
+    else if (a === 'other') up('seekho');
+  };
+  // swipe left / right on the card
+  let sx = null;
+  $app.addEventListener('touchstart', (e) => { sx = e.target.closest('.fcard') ? e.touches[0].clientX : null; }, { passive: true });
+  $app.addEventListener('touchend', (e) => { if (sx == null || !card) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { pop(); cardAct(dx < 0 ? 'next' : 'prev'); } }, { passive: true });
+
   // ---- router
   const ROUTES = ['welcome', 'ghar', 'mummy-papa', ...SCREENS.map((s) => s.id)];
-  const route = () => { const h = location.hash.slice(1); return ROUTES.includes(h) ? h : 'ghar'; };
-  let fromHome = false;
+  const route = () => { const h = location.hash.slice(1).split('/')[0]; return ROUTES.includes(h) ? h : 'ghar'; };
+  const subRoute = () => location.hash.slice(1).split('/')[1] || '';
+  const curHash = () => location.hash || '#ghar';
+  const navStack = []; // hashes we came from inside the app, so 🏠 / ⬅️ can use the real Back (Android back button stays in step)
 
   function render() {
     document.documentElement.lang = HTML_LANG[lang];
@@ -291,18 +362,21 @@
     let r = route();
     if (r !== 'welcome' && !(profile() || {}).done) r = 'welcome';
     if (r !== 'mummy-papa') { unlocked = false; lockQ = null; }
-    if (r === 'ghar') fromHome = false;
+    if (navStack.length && navStack[navStack.length - 1] === curHash()) navStack.pop();
+    if (r !== 'seekho' || !subRoute()) stopCard();
     document.getElementById('about').parentElement.hidden = r !== 'ghar';
     if (r === 'welcome') renderWelcome();
     else if (r === 'ghar') renderGhar();
     else if (r === 'mummy-papa') renderParents();
+    else if (r === 'seekho' && subRoute()) renderCards(subRoute());
     else renderSection(SCREENS.find((s) => s.id === r));
     renderAbout();
     window.scrollTo(0, 0);
   }
 
-  const go = (id) => { fromHome = route() === 'ghar'; location.hash = id; };
-  const goHome = () => { if (fromHome) { fromHome = false; history.back(); } else location.replace('#ghar'); };
+  const go = (id) => { navStack.push(curHash()); location.hash = id; };
+  const up = (to) => { const h = `#${to}`; if (navStack.length && navStack[navStack.length - 1] === h) history.back(); else location.replace(h); };
+  const goHome = () => up('ghar');
   const setLang = (l) => { lang = l; store.set('nt-lang', l); const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(history.state, '', u); };
 
   $app.addEventListener('click', (ev) => {
@@ -312,6 +386,10 @@
     if (d.go) { const s = SCREENS.find((x) => x.id === d.go); if (s) say(speakText(s.n)); go(d.go); return; }
     if (d.item != null) { const s = SCREENS.find((x) => x.id === r); const n = s.items[+d.item][1]; say(`${speakText(n)}. ${speakText(T.soonSay)}`); toast(`${pick(n)} — ${t('soon')}`); return; }
     if (d.act === 'home') { goHome(); return; }
+    if (d.act === 'up') { up('seekho'); return; }
+    if (d.set) { const it = SCREENS[0].items[+d.k]; say(speakText(it[1])); go(`seekho/${d.set}`); return; }
+    if (d.card) { cardAct(d.card); return; }
+    if (d.act === 'speak' && card) { playCard(); return; }
     if (d.act === 'speak') { const s = SCREENS.find((x) => x.id === r); say(s ? `${speakText(s.n)}. ${speakText(s.s)}` : speakText(T.lockTitle)); return; }
     if (d.act === 'taara') { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); chime(); say(speakText(T.taaraHi)); return; }
     // welcome
