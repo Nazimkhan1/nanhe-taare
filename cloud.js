@@ -2,7 +2,7 @@
    Loaded only when a parent taps "Login with Google" (or when this phone was logged in before), so guests never
    download Firebase. Login is never required: without it everything stays in localStorage as before.
    Saved (rules allow only these fields): families/{uid} { settings, updatedAt }
-   families/{uid}/children/c1 { nick?, avatar, ageBand, lang, stars, streak, stickers, done{seen, rang}, createdAt, updatedAt }
+   families/{uid}/children/c1 { avatar, ageBand, lang, stars, streak, stickers, done{seen, rang}, createdAt, updatedAt }
    Sync = read once after login/app start, then a debounced write ~5 s after a change. No live listeners. */
 const V = '13.4.0';
 const CDN = `https://www.gstatic.com/firebasejs/${V}`;
@@ -13,6 +13,7 @@ const LS = {
   del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
 };
 const CHILD = 'c1';
+const RETAIN_MS = 730 * 24 * 3600 * 1000; // 24 months
 
 async function load() {
   if (fb) return fb;
@@ -34,15 +35,14 @@ const localSnapshot = () => {
     stars: +s.total || 0, streak: +s.streak || 0, stickers: [],
     done: { seen: LS.get('nt-seen', {}), rang: LS.get('nt-rdone', {}) },
   };
-  const nick = String(p.name || '').trim().slice(0, 12);
-  if (nick) child.nick = nick;
+  // The child's name is never sent to the cloud (COPPA: no personal information from children); it stays on this phone.
   return { child, settings: LS.get('nt-settings', { sound: true }) };
 };
 const later = (a, b) => (String(a || '') > String(b || '') ? a : b);
 const mergeIntoLocal = (cloud) => {
   if (!cloud) return;
   const p = LS.get('nt-profile', null);
-  if (!p || !p.done) LS.set('nt-profile', { name: cloud.nick || '', av: cloud.avatar || '⭐', age: cloud.ageBand || '', done: true });
+  if (!p || !p.done) LS.set('nt-profile', { name: '', av: cloud.avatar || '⭐', age: cloud.ageBand || '', done: true });
   const s = LS.get('nt-stars', { date: '', today: 0, total: 0, streak: 0, last: '' });
   s.total = Math.max(+s.total || 0, +cloud.stars || 0);
   s.streak = Math.max(+s.streak || 0, +cloud.streak || 0);
@@ -65,9 +65,11 @@ async function push() {
   const { child, settings } = localSnapshot();
   const ref = F.doc(db, 'families', user.uid, 'children', CHILD);
   const now = F.serverTimestamp();
-  await F.setDoc(F.doc(db, 'families', user.uid), { settings, updatedAt: now }, { merge: true });
+  // Retention (privacy policy): a Firestore TTL policy on `expireAt` deletes data 24 months after the last use.
+  const expireAt = F.Timestamp.fromMillis(Date.now() + RETAIN_MS);
+  await F.setDoc(F.doc(db, 'families', user.uid), { settings, updatedAt: now, expireAt }, { merge: false });
   const had = await F.getDoc(ref);
-  await F.setDoc(ref, Object.assign(child, { updatedAt: now }, had.exists() ? {} : { createdAt: now }), { merge: false });
+  await F.setDoc(ref, Object.assign(child, { updatedAt: now, expireAt }, had.exists() ? { createdAt: had.data().createdAt || now } : { createdAt: now }), { merge: false });
   LS.set('nt-cloud-at', new Date().toISOString());
 }
 let tm = 0;
