@@ -482,7 +482,7 @@
       <h3>${esc(a.fh)}</h3><ul>${a.f.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(a.now)}</p>
       <h3>🛡️ ${esc(a.sh)}</h3><p>${esc(a.s)}</p><h3>📲 ${esc(a.ih)}</h3><p>${esc(a.i)}</p>
       <h3>❓ FAQ</h3>${a.faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}
-      <p class="foot"><a href="privacy.html">🛡️ ${esc(t('pPolicyLink'))}</a></p>
+      <p class="foot"><a href="privacy.html">🛡️ ${esc(t('pPolicyLink'))}</a> · <a href="pricing.html">${esc(pick(['कीमत', 'Pricing', 'Keemat', 'দাম']))}</a> · <a href="terms.html">${esc(pick(['शर्तें', 'Terms', 'Sharten', 'শর্তাবলি']))}</a> · <a href="refund.html">${esc(pick(['रिफ़ंड', 'Refunds', 'Refund', 'রিফান্ড']))}</a></p>
       <p class="foot">${esc(a.more)} <a href="${KIDS_HREF[lang]}">${esc(a.l1)}</a> · <a href="${HOME_HREF[lang]}">${esc(a.l2)}</a> · © NextGrade</p>`;
   };
 
