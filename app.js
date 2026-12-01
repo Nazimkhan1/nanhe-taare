@@ -1,4 +1,4 @@
-/* Nanhe Taare (नन्हे तारे · ছোট্ট তারা) — P1 clickable skeleton.
+/* Nanhe Taare (नन्हे तारे · ছোট্ট তারা) — kids learning app for every child in the world (plan: MY-PLANS/kids-app).
    One page, hash routes: #welcome #ghar #seekho #khelo #likho #rang #gaao #kahani #inaam #mummy-papa.
    Everything stays on the phone (localStorage: nt-lang, nt-profile, nt-stars, nt-settings). No login, no ads. */
 (() => {
@@ -68,7 +68,7 @@
     off: ['बंद', 'Off', 'Off', 'বন্ধ'],
     wLearn: ['बच्चा कौन-सी भाषा सीखे?', 'Which language should your child learn?', 'Bachcha kaun-si bhasha seekhe?', 'শিশু কোন ভাষা শিখবে?'],
     wLearnSub: ['1 या 2 चुनें — पहली मुख्य भाषा, दूसरी साथ में (जैसे "गाय · cow")', 'Pick 1 or 2 — the first is the main one, the second comes along (like "cow · गाय")', '1 ya 2 chunein — pehli mukhya bhasha, doosri saath mein (jaise "गाय · cow")', '১ বা ২টি বাছুন — প্রথমটি মূল, দ্বিতীয়টি সঙ্গে (যেমন "গরু · cow")'],
-    wLearnMore: ['उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम जल्द 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam coming soon 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam jald 🌱', 'উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম শিগগির 🌱'],
+    wLearnMore: ['उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम, स्पेनिश, फ़्रेंच, अरबी, चीनी जल्द 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam, Spanish, French, Arabic, Chinese coming soon 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam, Spanish, French, Arabi, Chinese jald 🌱', 'উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম, স্প্যানিশ, ফরাসি, আরবি, চীনা শিগগির 🌱'],
     pLearn: ['बच्चा क्या सीखे', 'What your child learns', 'Bachcha kya seekhe', 'শিশু কী শিখবে'],
     seeAll: ['सब कुछ देखो', 'See everything', 'Sab kuch dekho', 'সব দেখো'],
     ageUp: ['एक साल हो गया! क्या बच्चा अब {A} साल का है?', 'It has been a year! Is your child {A} now?', 'Ek saal ho gaya! Kya bachcha ab {A} saal ka hai?', 'এক বছর হয়ে গেল! শিশুর বয়স কি এখন {A}?'],
@@ -172,10 +172,12 @@
       ['🏡', N('गाँव की सैर', 'Village visit', 'Gaon ki sair', 'গ্রামে বেড়ানো')], ['🎡', N('मेला', 'The fair', 'Mela', 'মেলা')], ['🚂', N('रेल का सफ़र', 'Train journey', 'Rail ka safar', 'রেলগাড়িতে যাত্রা')],
       ['🌧️', N('बारिश का दिन', 'Rainy day', 'Baarish ka din', 'বৃষ্টির দিন')], ['❄️', N('बर्फ़ में दिवाली', 'Diwali in the snow', 'Barf mein Diwali', 'বরফে দিওয়ালি')], ['👵', N('नानी का घर', 'Nani’s house', 'Nani ka ghar', 'মামাবাড়ি')],
       ['🌊', N('समुद्र किनारे', 'At the seaside', 'Samundar kinare', 'সমুদ্রের ধারে')], ['🌳', N('जंगल सफ़ारी', 'Jungle safari', 'Jungle safari', 'জঙ্গল সাফারি')]] },
-    { id: 'bhasha', e: '🗣️', c: 4, n: N('भाषाएँ', 'Languages', 'Bhashayein', 'ভাষা'), s: N('अपनी भाषा सीखो', 'Learn your home language', 'Apni bhasha seekho', 'নিজের ভাষা শেখো'), items: [ // 4th field = live route
+    { id: 'bhasha', e: '🗣️', c: 4, n: N('भाषाएँ', 'Languages', 'Bhashayein', 'ভাষা'), s: N('अपनी और नई भाषाएँ', 'Home and new languages', 'Apni aur nayi bhashayein', 'নিজের আর নতুন ভাষা'), items: [ // 4th field = live route
       ['अ', N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), '', 'hindi'], ['অ', N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা')], ['ا ب', N('उर्दू', 'Urdu', 'Urdu', 'উর্দু')],
       ['ਪ', N('पंजाबी', 'Punjabi', 'Punjabi', 'পাঞ্জাবি')], ['த', N('तमिल', 'Tamil', 'Tamil', 'তামিল')], ['ગ', N('गुजराती', 'Gujarati', 'Gujarati', 'গুজরাটি')],
-      ['తె', N('तेलुगु', 'Telugu', 'Telugu', 'তেলুগু')], ['മ', N('मलयालम', 'Malayalam', 'Malayalam', 'মালয়ালম')], ['Ab', N('अंग्रेज़ी ध्वनियाँ', 'English phonics', 'English phonics', 'ইংরেজি ফোনিক্স')]] },
+      ['తె', N('तेलुगु', 'Telugu', 'Telugu', 'তেলুগু')], ['മ', N('मलयालम', 'Malayalam', 'Malayalam', 'মালয়ালম')], ['Ab', N('अंग्रेज़ी ध्वनियाँ', 'English phonics', 'English phonics', 'ইংরেজি ফোনিক্স')],
+      ['Ñ', N('स्पेनिश', 'Spanish', 'Spanish', 'স্প্যানিশ')], ['Ç', N('फ़्रेंच', 'French', 'French', 'ফরাসি')], ['ع', N('अरबी', 'Arabic', 'Arabi', 'আরবি')],
+      ['中', N('चीनी', 'Chinese', 'Chinese', 'চীনা')], ['🤟', N('इशारों की भाषा', 'Sign language', 'Isharon ki bhasha', 'ইশারা ভাষা')]] },
     { id: 'ganit', e: '➕', c: 0, n: N('गणित', 'Maths', 'Ganit', 'অঙ্ক'), s: N('जोड़ो · पैटर्न · घड़ी', 'Add · patterns · clock', 'Jodo · pattern · ghadi', 'যোগ · নকশা · ঘড়ি'), items: [
       ['➕', N('जोड़ना', 'Adding', 'Jodna', 'যোগ')], ['➖', N('घटाना', 'Taking away', 'Ghatana', 'বিয়োগ')], ['🔁', N('पैटर्न', 'Patterns', 'Pattern', 'নকশা মেলাও')],
       ['🧺', N('छाँटो', 'Sorting', 'Chhanto', 'বাছাই করো')], ['📏', N('नाप-तौल', 'Measuring', 'Naap-taul', 'মাপজোখ')], ['🕐', N('घड़ी देखो', 'Tell the time', 'Ghadi dekho', 'ঘড়ি দেখো')],
@@ -197,18 +199,34 @@
       ['😊', N('मेरी भावनाएँ', 'My feelings', 'Meri bhavnayein', 'আমার অনুভূতি')], ['🪥', N('ब्रश करो', 'Brush your teeth', 'Brush karo', 'দাঁত মাজো')], ['🧼', N('हाथ धोओ', 'Wash your hands', 'Haath dho', 'হাত ধোও')],
       ['🤝', N('बाँटना', 'Sharing', 'Baantna', 'ভাগ করে নেওয়া')], ['🙏', N('धन्यवाद और सॉरी', 'Thank you and sorry', 'Dhanyavaad aur sorry', 'ধন্যবাদ আর দুঃখিত')],
       ['😴', N('सोने का समय', 'Bedtime routine', 'Sone ka samay', 'ঘুমের সময়')], ['🚦', N('सड़क पर सुरक्षा', 'Road safety', 'Sadak par suraksha', 'রাস্তায় নিরাপত্তা')]] },
+    // For every child in the world (KIDS-APP-PLAN §14): thinking, music, movement, science, coding.
+    { id: 'dimaag', e: '🧠', c: 2, n: N('दिमाग़ी खेल', 'Puzzles', 'Dimaagi khel', 'ধাঁধা'), s: N('पहेली · भूलभुलैया', 'Puzzles · mazes · logic', 'Paheli · bhool-bhulaiya', 'ধাঁধা · গোলকধাঁধা'), items: [
+      ['🧩', N('जिगसॉ पहेली', 'Jigsaw', 'Jigsaw paheli', 'জিগস ধাঁধা')], ['🌀', N('भूलभुलैया', 'Mazes', 'Bhool-bhulaiya', 'গোলকধাঁধা')], ['🔍', N('अलग कौन?', 'Odd one out', 'Alag kaun?', 'কোনটা আলাদা?')],
+      ['🧱', N('आगे क्या आएगा?', 'What comes next?', 'Aage kya aayega?', 'এরপর কী?')], ['👤', N('परछाईं मिलाओ', 'Match the shadow', 'Parchhai milao', 'ছায়া মেলাও')], ['🃏', N('याद रखो', 'Memory cards', 'Yaad rakho', 'মনে রাখো')]] },
+    { id: 'sangeet', e: '🎹', c: 5, n: N('संगीत', 'Music', 'Sangeet', 'গান-বাজনা'), s: N('बजाओ और बनाओ', 'Play and make music', 'Bajao aur banao', 'বাজাও আর বানাও'), items: [
+      ['🎹', N('पियानो', 'Piano', 'Piano', 'পিয়ানো')], ['🥁', N('ढोल और तबला', 'Drums and tabla', 'Dhol aur tabla', 'ঢোল আর তবলা')], ['🪈', N('बाँसुरी', 'Flute', 'Bansuri', 'বাঁশি')],
+      ['🐮', N('जानवरों का बैंड', 'Animal band', 'Janwaron ka band', 'পশুদের ব্যান্ড')], ['🎼', N('अपनी धुन बनाओ', 'Make your own tune', 'Apni dhun banao', 'নিজের সুর বানাও')]] },
+    { id: 'yoga', e: '🤸', c: 2, n: N('योग और खेल-कूद', 'Move & yoga', 'Yoga aur khel-kood', 'যোগ আর খেলাধুলা'), s: N('तारा के साथ हिलो-डुलो', 'Move with Taara', 'Taara ke saath hilo-dulo', 'তারার সঙ্গে নড়াচড়া'), items: [
+      ['🧘', N('बच्चों का योग', 'Kids yoga', 'Bachchon ka yoga', 'ছোটদের যোগ')], ['🦁', N('जानवर की तरह चलो', 'Move like animals', 'Janwar ki tarah chalo', 'পশুর মতো হাঁটো')], ['💃', N('नाचो', 'Dance', 'Naacho', 'নাচো')],
+      ['🌬️', N('साँस का खेल', 'Breathing game', 'Saans ka khel', 'শ্বাসের খেলা')], ['🙌', N('तारा कहता है', 'Taara says', 'Taara kehta hai', 'তারা বলে')]] },
+    { id: 'vigyan', e: '🔬', c: 1, n: N('विज्ञान', 'Science', 'Vigyan', 'বিজ্ঞান'), s: N('छोटे प्रयोग', 'Little experiments', 'Chhote prayog', 'ছোট পরীক্ষা'), items: [
+      ['🧲', N('चुंबक', 'Magnets', 'Chumbak', 'চুম্বক')], ['🛶', N('डूबे या तैरे?', 'Sink or float?', 'Doobe ya taire?', 'ডোবে না ভাসে?')], ['🌈', N('इंद्रधनुष', 'Rainbow', 'Indradhanush', 'রামধনু')],
+      ['🦋', N('तितली कैसे बनती है', 'How a butterfly grows', 'Titli kaise banti hai', 'প্রজাপতি কীভাবে হয়')], ['🦖', N('डायनासोर', 'Dinosaurs', 'Dinosaur', 'ডাইনোসর')], ['🚀', N('अंतरिक्ष', 'Space', 'Antariksh', 'মহাকাশ')]] },
+    { id: 'coding', e: '🤖', c: 0, n: N('कोडिंग', 'Coding', 'Coding', 'কোডিং'), s: N('रोबोट को रास्ता दिखाओ', 'Guide the robot', 'Robot ko raasta dikhao', 'রোবটকে পথ দেখাও'), items: [
+      ['➡️', N('तीर से चलाओ', 'Arrow steps', 'Teer se chalao', 'তীর দিয়ে চালাও')], ['🔁', N('दोहराओ (लूप)', 'Repeat (loops)', 'Dohrao (loop)', 'আবার করো (লুপ)')],
+      ['🧭', N('रास्ता ढूँढो', 'Find the path', 'Raasta dhoondho', 'পথ খোঁজো')], ['🐛', N('गलती ढूँढो', 'Fix the mistake', 'Galti dhoondho', 'ভুল খোঁজো')]] },
   ];
   // Order of the home tiles (SCREENS[0] must stay 'seekho': the flashcard code reads it by index).
-  const HOME = ['yatra', 'seekho', 'bhasha', 'khelo', 'likho', 'rang', 'ganit', 'gaao', 'kahani', 'tyohaar', 'parivaar', 'duniya', 'mann', 'inaam'];
+  const HOME = ['yatra', 'seekho', 'bhasha', 'khelo', 'likho', 'rang', 'ganit', 'dimaag', 'gaao', 'sangeet', 'kahani', 'yoga', 'tyohaar', 'parivaar', 'duniya', 'vigyan', 'coding', 'mann', 'inaam'];
   // What the child learns (separate from the app language): 1 or 2 languages, the first is the main one.
   const LEARN = ['en', 'hi', 'bn'];
   const LEARN_N = { en: N('अंग्रेज़ी', 'English', 'English', 'ইংরেজি'), hi: N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), bn: N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা') };
   const LETTER_SET = { abc: 'en', 'hindi-varnamala': 'hi', 'bangla-bornomala': 'bn' }; // alphabet sets show only for that learning language
   // Home by age (KIDS-APP-PLAN §11): these tiles first, the rest behind "See everything".
   const AGE_HOME = {
-    '2–3': ['seekho', 'rang', 'gaao', 'kahani', 'khelo', 'parivaar', 'inaam'],
-    '4–5': ['yatra', 'seekho', 'bhasha', 'khelo', 'likho', 'rang', 'ganit', 'kahani', 'inaam'],
-    '6–7': ['yatra', 'bhasha', 'likho', 'ganit', 'kahani', 'khelo', 'duniya', 'mann', 'tyohaar', 'inaam'],
+    '2–3': ['seekho', 'rang', 'gaao', 'kahani', 'khelo', 'sangeet', 'yoga', 'parivaar', 'inaam'],
+    '4–5': ['yatra', 'seekho', 'bhasha', 'khelo', 'dimaag', 'likho', 'rang', 'ganit', 'kahani', 'inaam'],
+    '6–7': ['yatra', 'bhasha', 'likho', 'ganit', 'dimaag', 'vigyan', 'coding', 'kahani', 'duniya', 'mann', 'inaam'],
   };
   const AVATARS = ['🐯', '🐰', '🐼', '🦁', '🐵', '🐘', '🦋', '🐥'];
   const AGES = ['2–3', '4–5', '6–7'];
@@ -325,9 +343,10 @@
     if (location.hash === '#ghar') render(); else location.replace('#ghar');
   };
 
+  const seekhoSub = () => { const l = learnLangs(); return [l.includes('en') && 'ABC', l.includes('hi') && 'अ आ', l.includes('bn') && 'অ আ', '123'].filter(Boolean).join(' · '); };
   const homeTiles = (age) => {
     const first = AGE_HOME[age] || HOME; const rest = HOME.filter((id) => !first.includes(id));
-    const grid = (ids) => `<div class="tiles">${ids.map((id) => SCREENS.find((x) => x.id === id)).map((s) => tile(s.e, pick(s.n), pick(s.s), `c${s.c}`, `data-go="${s.id}"`, false)).join('')}</div>`;
+    const grid = (ids) => `<div class="tiles">${ids.map((id) => SCREENS.find((x) => x.id === id)).map((s) => tile(s.e, pick(s.n), s.id === 'seekho' ? seekhoSub() : pick(s.s), `c${s.c}`, `data-go="${s.id}"`, false)).join('')}</div>`;
     return grid(first) + (!rest.length ? '' : showAll ? `<div style="height:14px"></div>${grid(rest)}` : `<button class="parentlink seeall" data-act="all">➕ ${esc(t('seeAll'))}</button>`);
   };
   const renderGhar = () => {
