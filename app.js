@@ -66,12 +66,19 @@
     pSound: ['आवाज़ और बोलना', 'Sounds and voice', 'Awaaz aur bolna', 'শব্দ আর কথা'],
     on: ['चालू', 'On', 'On', 'চালু'],
     off: ['बंद', 'Off', 'Off', 'বন্ধ'],
+    wLearn: ['बच्चा कौन-सी भाषा सीखे?', 'Which language should your child learn?', 'Bachcha kaun-si bhasha seekhe?', 'শিশু কোন ভাষা শিখবে?'],
+    wLearnSub: ['1 या 2 चुनें — पहली मुख्य भाषा, दूसरी साथ में (जैसे "गाय · cow")', 'Pick 1 or 2 — the first is the main one, the second comes along (like "cow · गाय")', '1 ya 2 chunein — pehli mukhya bhasha, doosri saath mein (jaise "गाय · cow")', '১ বা ২টি বাছুন — প্রথমটি মূল, দ্বিতীয়টি সঙ্গে (যেমন "গরু · cow")'],
+    wLearnMore: ['उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम जल्द 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam coming soon 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam jald 🌱', 'উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম শিগগির 🌱'],
+    pLearn: ['बच्चा क्या सीखे', 'What your child learns', 'Bachcha kya seekhe', 'শিশু কী শিখবে'],
+    seeAll: ['सब कुछ देखो', 'See everything', 'Sab kuch dekho', 'সব দেখো'],
+    ageUp: ['एक साल हो गया! क्या बच्चा अब {A} साल का है?', 'It has been a year! Is your child {A} now?', 'Ek saal ho gaya! Kya bachcha ab {A} saal ka hai?', 'এক বছর হয়ে গেল! শিশুর বয়স কি এখন {A}?'],
+    ageUpBtn: ['हाँ, {A} कर दें', 'Yes, move to {A}', 'Haan, {A} kar dein', 'হ্যাঁ, {A} করে দিন'],
     pSoonH: ['मम्मी-पापा के लिए जल्द', 'Coming for parents', 'Mummy-Papa ke liye jald', 'মা-বাবার জন্য শিগগির'],
     pSoonL: [['👶 गोदी मोड (18 महीने+, आपके साथ): छूकर देखो, जानवरों की आवाज़, लोरी', '👶 Lap mode (18 months+, with you): touch and see, animal sounds, lullabies', '👶 Godi mode (18 mahine+, aapke saath): chhoo kar dekho, janwaron ki awaaz, lori', '👶 কোলের মোড (১৮ মাস+, আপনার সঙ্গে): ছুঁয়ে দেখো, পশুর ডাক, ঘুমপাড়ানি গান'],
       ['🏡 घर पर करो: फ़ोन के बिना 2 मिनट के खेल', '🏡 Do it at home: 2-minute games without the phone', '🏡 Ghar par karo: phone ke bina 2 minute ke khel', '🏡 বাড়িতে করো: ফোন ছাড়া ২ মিনিটের খেলা'],
       ['📈 हर हफ़्ते बच्चे की प्रगति', '📈 Weekly progress report', '📈 Har hafte bachche ki pragati', '📈 প্রতি সপ্তাহের অগ্রগতি'],
       ['👧👦 4 बच्चों तक की अलग प्रोफ़ाइल', '👧👦 Separate profiles for up to 4 children', '👧👦 4 bachchon tak ki alag profile', '👧👦 ৪ জন শিশু পর্যন্ত আলাদা প্রোফাইল'],
-      ['🎂 उम्र के हिसाब से होम', '🎂 Home that fits your child’s age', '🎂 Umar ke hisaab se home', '🎂 বয়স অনুযায়ী হোম']],
+      ['🗣️ उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम सीखना', '🗣️ Learn Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam', '🗣️ Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam seekhna', '🗣️ উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম শেখা']],
     pTime: ['रोज़ का समय (जल्द)', 'Daily time limit (soon)', 'Roz ka samay (jald)', 'রোজের সময়সীমা (শিগগির)'],
     pTimeP: ['15 / 30 / 45 मिनट चुन पाएँगे; समय पूरा होने पर तारा कहेगा "आराम का समय 😴"।', 'You will pick 15 / 30 / 45 minutes; when time is up, Taara says "rest time 😴".', '15 / 30 / 45 minute chun payenge; samay poora hone par Taara kahega "aaram ka time 😴".', '১৫ / ৩০ / ৪৫ মিনিট বাছা যাবে; সময় শেষ হলে তারা বলবে "বিশ্রামের সময় 😴"।'],
     pInstall: ['फ़ोन पर ऐप की तरह लगाएँ', 'Install on the phone', 'Phone par app ki tarah lagayein', 'ফোনে অ্যাপের মতো বসান'],
@@ -193,6 +200,16 @@
   ];
   // Order of the home tiles (SCREENS[0] must stay 'seekho': the flashcard code reads it by index).
   const HOME = ['yatra', 'seekho', 'bhasha', 'khelo', 'likho', 'rang', 'ganit', 'gaao', 'kahani', 'tyohaar', 'parivaar', 'duniya', 'mann', 'inaam'];
+  // What the child learns (separate from the app language): 1 or 2 languages, the first is the main one.
+  const LEARN = ['en', 'hi', 'bn'];
+  const LEARN_N = { en: N('अंग्रेज़ी', 'English', 'English', 'ইংরেজি'), hi: N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), bn: N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা') };
+  const LETTER_SET = { abc: 'en', 'hindi-varnamala': 'hi', 'bangla-bornomala': 'bn' }; // alphabet sets show only for that learning language
+  // Home by age (KIDS-APP-PLAN §11): these tiles first, the rest behind "See everything".
+  const AGE_HOME = {
+    '2–3': ['seekho', 'rang', 'gaao', 'kahani', 'khelo', 'parivaar', 'inaam'],
+    '4–5': ['yatra', 'seekho', 'bhasha', 'khelo', 'likho', 'rang', 'ganit', 'kahani', 'inaam'],
+    '6–7': ['yatra', 'bhasha', 'likho', 'ganit', 'kahani', 'khelo', 'duniya', 'mann', 'tyohaar', 'inaam'],
+  };
   const AVATARS = ['🐯', '🐰', '🐼', '🦁', '🐵', '🐘', '🦋', '🐥'];
   const AGES = ['2–3', '4–5', '6–7'];
 
@@ -268,16 +285,24 @@
 
   // ---- screens
   const profile = () => store.get('nt-profile', null);
+  const learnLangs = () => { const p = profile() || {}; const l = Array.isArray(p.learn) ? p.learn.filter((x) => LEARN.includes(x)) : []; return l.length ? l : (lang === 'bn' ? ['bn', 'en'] : ['hi', 'en']); };
+  const setVisible = (slug) => !LETTER_SET[slug] || learnLangs().includes(LETTER_SET[slug]);
+  const toggleLearn = (arr, l) => (arr.includes(l) ? (arr.length > 1 ? arr.filter((x) => x !== l) : arr) : [...arr, l].slice(-2));
+  const learnRow = (arr, attr) => `<div class="row">${LEARN.map((l) => { const i = arr.indexOf(l); return `<button class="choice${i >= 0 ? ' on' : ''}" ${attr}="${l}">${i >= 0 ? `${i + 1}. ` : ''}${esc(pick(LEARN_N[l]))}</button>`; }).join('')}</div>`;
+  let showAll = false;
   let wStep = 0; let wDraft = null;
 
   const renderWelcome = () => {
-    const p = wDraft || (wDraft = Object.assign({ name: '', av: AVATARS[0], age: '' }, profile() || {}));
-    const dots = `<div class="dots">${[0, 1, 2].map((i) => `<i class="${i === wStep ? 'on' : ''}"></i>`).join('')}</div>`;
+    const p = wDraft || (wDraft = Object.assign({ name: '', av: AVATARS[0], age: '' }, profile() || {}, { learn: learnLangs() }));
+    const dots = `<div class="dots">${[0, 1, 2, 3].map((i) => `<i class="${i === wStep ? 'on' : ''}"></i>`).join('')}</div>`;
     let body = '';
     if (wStep === 0) {
       body = `<h2>🌐 ${esc(t('wLang'))}</h2><div class="choices">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-lang="${l}">${esc(LNAME[l])}</button>`).join('')}</div>
         <div class="wnav"><button class="btn" data-w="next">${esc(t('next'))}</button></div>`;
     } else if (wStep === 1) {
+      body = `<h2>🗣️ ${esc(t('wLearn'))}</h2><p class="sub">${esc(t('wLearnSub'))}</p>${learnRow(p.learn, 'data-wlearn')}<p class="sub" style="margin-top:10px">${esc(t('wLearnMore'))}</p>
+        <div class="wnav"><button class="btn ghost" data-w="back">${esc(t('back'))}</button><button class="btn" data-w="next">${esc(t('next'))}</button></div>`;
+    } else if (wStep === 2) {
       body = `<h2>${esc(t('wName'))}</h2><input class="namein" id="nm" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="${esc(t('wNamePh'))}" value="${esc(p.name)}">
         <h2 style="margin-top:18px">${esc(t('wAvatar'))}</h2><div class="avatars">${AVATARS.map((a) => `<button class="choice${a === p.av ? ' on' : ''}" data-av="${a}">${a}</button>`).join('')}</div>
         <div class="wnav"><button class="btn ghost" data-w="back">${esc(t('back'))}</button><button class="btn" data-w="next">${esc(t('next'))}</button></div>`;
@@ -293,11 +318,18 @@
   const finishWelcome = () => {
     const nm = document.getElementById('nm');
     if (nm) wDraft.name = nm.value.trim().slice(0, 20);
-    store.set('nt-profile', { name: wDraft.name || '', av: wDraft.av || AVATARS[0], age: wDraft.age || '', done: true });
+    const old = profile() || {};
+    const d = new Date(); const ageSetAt = wDraft.age && wDraft.age !== old.age ? `${d.getFullYear()}-${d.getMonth() + 1}` : (old.ageSetAt || '');
+    store.set('nt-profile', { name: wDraft.name || '', av: wDraft.av || AVATARS[0], age: wDraft.age || '', learn: wDraft.learn || learnLangs(), ageSetAt, done: true });
     wDraft = null; wStep = 0;
     if (location.hash === '#ghar') render(); else location.replace('#ghar');
   };
 
+  const homeTiles = (age) => {
+    const first = AGE_HOME[age] || HOME; const rest = HOME.filter((id) => !first.includes(id));
+    const grid = (ids) => `<div class="tiles">${ids.map((id) => SCREENS.find((x) => x.id === id)).map((s) => tile(s.e, pick(s.n), pick(s.s), `c${s.c}`, `data-go="${s.id}"`, false)).join('')}</div>`;
+    return grid(first) + (!rest.length ? '' : showAll ? `<div style="height:14px"></div>${grid(rest)}` : `<button class="parentlink seeall" data-act="all">➕ ${esc(t('seeAll'))}</button>`);
+  };
   const renderGhar = () => {
     dailyStar();
     const p = profile() || {};
@@ -305,8 +337,8 @@
     $app.innerHTML = `<button class="taara" data-act="taara" aria-label="Taara"><img src="icons/taara.svg" alt=""></button>
       <p class="hello">${esc(t('hello'))}${esc(name)}! ${p.av || '👋'}</p>
       <p class="sub">${esc(t('helloSub'))}</p>
-      <button class="hbanner" data-go="hindi"><span class="hb-l" aria-hidden="true">अ आ</span><span class="hb-t"><b>${esc(t('hTitle'))}</b><small>${esc(t('hBanner'))}</small></span><span class="hb-p">${hindiDone()}/9 ✓</span></button>
-      <div class="tiles">${HOME.map((id) => SCREENS.find((x) => x.id === id)).map((s) => tile(s.e, pick(s.n), pick(s.s), `c${s.c}`, `data-go="${s.id}"`, false)).join('')}</div>
+      ${learnLangs().includes('hi') && p.age !== '2–3' ? `<button class="hbanner" data-go="hindi"><span class="hb-l" aria-hidden="true">अ आ</span><span class="hb-t"><b>${esc(t('hTitle'))}</b><small>${esc(t('hBanner'))}</small></span><span class="hb-p">${hindiDone()}/9 ✓</span></button>` : ''}
+      ${homeTiles(p.age)}
       <button class="parentlink" data-go="mummy-papa">🔒 ${esc(t('parents'))}</button>${footNote()}`;
   };
 
@@ -317,7 +349,7 @@
       extra = `<div class="stats"><div class="stat"><b>${todayStars()}</b><span>${esc(t('sToday'))}</span></div><div class="stat"><b>${st.total}</b><span>${esc(t('sTotal'))}</span></div><div class="stat"><b>${streakNow()}</b><span>${esc(t('sStreak'))}</span></div></div>`;
     }
     $app.innerHTML = `${secHead(pick(s.n))}${extra}<p class="sub">${esc(s.live ? t('pickSet') : t('soon'))}</p>
-      <div class="tiles">${s.items.map(([e, n, slug, to], k) => tile(e, pick(n), s.live && seen()[slug] ? '⭐' : '', `c${(s.c + k) % 6}`, s.live ? `data-set="${slug}" data-k="${k}"` : to ? `data-go="${to}"` : `data-item="${k}"`, !s.live && !to)).join('')}</div>${footNote()}`;
+      <div class="tiles">${s.items.map(([e, n, slug, to], k) => (s.live && !setVisible(slug) ? '' : tile(e, pick(n), s.live && seen()[slug] ? '⭐' : '', `c${(s.c + k) % 6}`, s.live ? `data-set="${slug}" data-k="${k}"` : to ? `data-go="${to}"` : `data-item="${k}"`, !s.live && !to))).join('')}</div>${footNote()}`;
   };
 
   // Parental gate (Apple Kids / Google Families / COPPA): a multiplication question with 4 choices that a 2–7-year-old
@@ -354,6 +386,14 @@
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (location.hash === '#mummy-papa' && unlocked) render(); });
   const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 
+  // a year after the age band was set, offer the next one (the parent decides; the app never moves on its own)
+  const ageUpPanel = (p) => {
+    const i = AGES.indexOf(p.age); if (i < 0 || i >= AGES.length - 1 || !p.ageSetAt) return '';
+    const [y, m] = p.ageSetAt.split('-').map(Number); const d = new Date();
+    if ((d.getFullYear() - y) * 12 + (d.getMonth() + 1 - m) < 12) return '';
+    const A = AGES[i + 1];
+    return `<div class="panel"><h3>🎂 ${esc(t('ageUp').replace('{A}', A))}</h3><div class="row"><button class="choice on" data-ageup="${A}">${esc(t('ageUpBtn').replace('{A}', A))}</button></div></div>`;
+  };
   const renderParents = () => {
     if (!unlocked) {
       if (!lockQ) newLock();
@@ -365,6 +405,8 @@
       ${cloudPanel()}
       <div class="panel"><h3>🌐 ${esc(t('pLang'))}</h3><div class="row">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-plang="${l}">${esc(LNAME[l])}</button>`).join('')}</div></div>
       <div class="panel"><h3>🧒 ${esc(t('pChild'))}</h3><p style="font-size:20px">${p.av || ''} ${esc(p.name || '—')} ${p.age ? `· ${esc(p.age)} ${esc(t('years'))}` : ''}</p><div class="row"><button class="choice" data-act="edit">✏️ ${esc(t('pEdit'))}</button></div></div>
+      <div class="panel"><h3>🗣️ ${esc(t('pLearn'))}</h3><p>${esc(t('wLearnSub'))}</p>${learnRow(learnLangs(), 'data-plearn')}</div>
+      ${ageUpPanel(p)}
       <div class="panel"><h3>🔊 ${esc(t('pSound'))}</h3><div class="row"><button class="choice${snd ? ' on' : ''}" data-snd="1">${esc(t('on'))}</button><button class="choice${snd ? '' : ' on'}" data-snd="0">${esc(t('off'))}</button></div></div>
       <div class="panel"><h3>⏰ ${esc(t('pTime'))}</h3><p>${esc(t('pTimeP'))}</p></div>
       <div class="panel"><h3>🌱 ${esc(t('pSoonH'))}</h3><ul class="soonlist">${T.pSoonL.map((x) => `<li>${esc(pick(x))}</li>`).join('')}</ul></div>
@@ -429,17 +471,26 @@
   let SEEKHO = null; let card = null; let clip = null;
   const seen = () => store.get('nt-seen', {});
   const loadSeekho = () => SEEKHO ? Promise.resolve(SEEKHO) : fetch('data/seekho.json').then((r) => r.json()).then((j) => (SEEKHO = j));
-  const stopCard = () => { card = null; if (clip) { clip.pause(); clip = null; } };
-  const cardText = (it) => it[lang];
+  const stopCard = () => { card = null; clipTok++; if (clip) { clip.pause(); clip = null; } };
+  // Word cards follow the learning languages: big word in the main one, the second one below ("गाय · cow"), both spoken.
+  // Alphabet sets (ABC, अ आ, অ আ) stay as they are.
+  const cardText = (it) => {
+    if (!card || LETTER_SET[card.slug]) return it[lang];
+    const [a, b] = learnLangs(); const A = it[a] || it[lang]; const B = b && it[b];
+    return Object.assign({}, A, { sub: B ? B.big : '', audio2: B ? B.audio : '', say2: B ? B.say : '', vl2: b });
+  };
+  let clipTok = 0;
   const playCard = () => {
     if (!card || !settings().sound) return;
-    const c = cardText(card.set.items[card.i]);
+    const c = cardText(card.set.items[card.i]); const tok = ++clipTok;
     if (clip) clip.pause();
     try { speechSynthesis.cancel(); } catch (e) { /* none */ }
+    const second = () => { if (tok !== clipTok || !c.audio2 || !card) return; setTimeout(() => { if (tok !== clipTok) return; clip = new Audio(c.audio2); clip.play().catch(() => {}); }, 350); };
     clip = new Audio(c.audio);
+    clip.onended = second;
     clip.play().catch(() => say(c.say));
     clip.onerror = () => say(c.say);
-    const nx = card.set.items[card.i + 1]; if (nx) { const pre = new Audio(); pre.preload = 'auto'; pre.src = cardText(nx).audio; }
+    const nx = card.set.items[card.i + 1]; if (nx) { const n = cardText(nx); [n.audio, n.audio2].filter(Boolean).forEach((u) => { const pre = new Audio(); pre.preload = 'auto'; pre.src = u; }); }
   };
   const drawCard = (dir) => {
     const { set, i, k } = card; const it = set.items[i]; const c = cardText(it);
@@ -689,7 +740,7 @@
     const b = ev.target.closest('[data-nav]'); if (!b) return;
     const id = b.dataset.nav; const r = route(); pop();
     if (id === 'today') { // Taara picks something to do: a flashcard set or a picture to colour
-      const sets = SCREENS[0].items.map((x) => `seekho/${x[2]}`); const pics = PICS().map((p) => `rang/${p[0]}`);
+      const sets = SCREENS[0].items.filter((x) => setVisible(x[2])).map((x) => `seekho/${x[2]}`); const pics = PICS().map((p) => `rang/${p[0]}`);
       const all = [...sets, ...pics]; const to = all[Math.floor(Math.random() * all.length)];
       chime(); say(speakText(T.todaySay)); go(to); return;
     }
@@ -756,7 +807,11 @@
     if (d.lang) { setLang(d.lang); say(LNAME[d.lang]); render(); return; }
     if (d.av) { wDraft.av = d.av; const nm = document.getElementById('nm'); if (nm) wDraft.name = nm.value; render(); return; }
     if (d.age) { wDraft.age = d.age; render(); return; }
-    if (d.w === 'next') { const nm = document.getElementById('nm'); if (nm) wDraft.name = nm.value; wStep = Math.min(2, wStep + 1); render(); return; }
+    if (d.wlearn) { wDraft.learn = toggleLearn(wDraft.learn, d.wlearn); say(speakText(LEARN_N[d.wlearn])); render(); return; }
+    if (d.plearn) { const p = profile() || {}; p.learn = toggleLearn(learnLangs(), d.plearn); store.set('nt-profile', p); render(); return; }
+    if (d.ageup) { const p = profile() || {}; const dt = new Date(); p.age = d.ageup; p.ageSetAt = `${dt.getFullYear()}-${dt.getMonth() + 1}`; store.set('nt-profile', p); render(); return; }
+    if (d.act === 'all') { showAll = true; render(); return; }
+    if (d.w === 'next') { const nm = document.getElementById('nm'); if (nm) wDraft.name = nm.value; wStep = Math.min(3, wStep + 1); render(); return; }
     if (d.w === 'back') { const nm = document.getElementById('nm'); if (nm) wDraft.name = nm.value; wStep = Math.max(0, wStep - 1); render(); return; }
     if (d.w === 'done' || d.w === 'skip') { finishWelcome(); return; }
     // parents
@@ -773,7 +828,7 @@
     if (d.act === 'delcloud') { if (confirm(t('pDelCloudQ'))) cloudDo(() => window.NTCloud.deleteAll(), t('pDone')); return; }
     if (d.act === 'reset') { if (confirm(t('pResetQ'))) { ['nt-profile', 'nt-stars', 'nt-settings'].forEach(store.del); wDraft = null; wStep = 0; location.replace('#welcome'); } }
   });
-  $app.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.id === 'nm') { ev.target.blur(); wDraft.name = ev.target.value; wStep = 2; render(); } });
+  $app.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.id === 'nm') { ev.target.blur(); wDraft.name = ev.target.value; wStep = 3; render(); } });
 
   window.addEventListener('hashchange', render);
   render();
