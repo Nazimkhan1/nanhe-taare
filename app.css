@@ -227,3 +227,5 @@ body.hasnav .app { padding-top: 6px; }
 .qopts { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .qopt { min-height: 96px; border-radius: 26px; background: #fff; border: 4px solid #FFE3BF; font-size: 56px; font-weight: 800; color: var(--ink); }
 .qopt.yes { background: #D3F9D8; border-color: #51CF66; animation: boing .45s ease; } .qopt.no { background: #FFE3E3; border-color: #FF8787; opacity: .6; }
+.soonlist { margin: 0; padding-left: 4px; list-style: none; font-family: "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; font-size: 15px; line-height: 1.6; color: #4A3826; }
+.soonlist li { margin: 0 0 6px; }

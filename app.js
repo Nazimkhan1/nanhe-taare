@@ -66,6 +66,12 @@
     pSound: ['आवाज़ और बोलना', 'Sounds and voice', 'Awaaz aur bolna', 'শব্দ আর কথা'],
     on: ['चालू', 'On', 'On', 'চালু'],
     off: ['बंद', 'Off', 'Off', 'বন্ধ'],
+    pSoonH: ['मम्मी-पापा के लिए जल्द', 'Coming for parents', 'Mummy-Papa ke liye jald', 'মা-বাবার জন্য শিগগির'],
+    pSoonL: [['👶 गोदी मोड (18 महीने+, आपके साथ): छूकर देखो, जानवरों की आवाज़, लोरी', '👶 Lap mode (18 months+, with you): touch and see, animal sounds, lullabies', '👶 Godi mode (18 mahine+, aapke saath): chhoo kar dekho, janwaron ki awaaz, lori', '👶 কোলের মোড (১৮ মাস+, আপনার সঙ্গে): ছুঁয়ে দেখো, পশুর ডাক, ঘুমপাড়ানি গান'],
+      ['🏡 घर पर करो: फ़ोन के बिना 2 मिनट के खेल', '🏡 Do it at home: 2-minute games without the phone', '🏡 Ghar par karo: phone ke bina 2 minute ke khel', '🏡 বাড়িতে করো: ফোন ছাড়া ২ মিনিটের খেলা'],
+      ['📈 हर हफ़्ते बच्चे की प्रगति', '📈 Weekly progress report', '📈 Har hafte bachche ki pragati', '📈 প্রতি সপ্তাহের অগ্রগতি'],
+      ['👧👦 4 बच्चों तक की अलग प्रोफ़ाइल', '👧👦 Separate profiles for up to 4 children', '👧👦 4 bachchon tak ki alag profile', '👧👦 ৪ জন শিশু পর্যন্ত আলাদা প্রোফাইল'],
+      ['🎂 उम्र के हिसाब से होम', '🎂 Home that fits your child’s age', '🎂 Umar ke hisaab se home', '🎂 বয়স অনুযায়ী হোম']],
     pTime: ['रोज़ का समय (जल्द)', 'Daily time limit (soon)', 'Roz ka samay (jald)', 'রোজের সময়সীমা (শিগগির)'],
     pTimeP: ['15 / 30 / 45 मिनट चुन पाएँगे; समय पूरा होने पर तारा कहेगा "आराम का समय 😴"।', 'You will pick 15 / 30 / 45 minutes; when time is up, Taara says "rest time 😴".', '15 / 30 / 45 minute chun payenge; samay poora hone par Taara kahega "aaram ka time 😴".', '১৫ / ৩০ / ৪৫ মিনিট বাছা যাবে; সময় শেষ হলে তারা বলবে "বিশ্রামের সময় 😴"।'],
     pInstall: ['फ़ोन पर ऐप की तरह लगाएँ', 'Install on the phone', 'Phone par app ki tarah lagayein', 'ফোনে অ্যাপের মতো বসান'],
@@ -154,14 +160,46 @@
       ['📖', N('चित्र कहानियाँ', 'Picture stories', 'Chitra kahaniyan', 'ছবির গল্প')], ['🔊', N('सुनो कहानी', 'Listen to a story', 'Suno kahani', 'গল্প শোনো')], ['🌙', N('सोने से पहले की कहानी', 'Bedtime stories', 'Sone se pehle ki kahani', 'ঘুমের আগের গল্প')]] },
     { id: 'inaam', e: '🏆', c: 3, n: N('इनाम', 'Prizes', 'Inaam', 'পুরস্কার'), s: N('तारे और स्टिकर', 'Stars and stickers', 'Taare aur sticker', 'তারা আর স্টিকার'), items: [
       ['🌟', N('स्टिकर एल्बम', 'Sticker album', 'Sticker album', 'স্টিকার অ্যালবাম')], ['📜', N('सर्टिफ़िकेट', 'Certificate', 'Certificate', 'সার্টিফিকেট')]] },
+    // World-wide plan (KIDS-APP-PLAN §10–§12, 2 Dec 2026): new sections, placeholders (🌱) until each is built.
+    { id: 'yatra', e: '🧳', c: 1, n: N('तारा की यात्रा', 'Taara’s Trips', 'Taara ki Yatra', 'তারার ভ্রমণ'), s: N('हर महीने नई सैर', 'A new trip every month', 'Har mahine nayi sair', 'প্রতি মাসে নতুন ভ্রমণ'), items: [
+      ['🏡', N('गाँव की सैर', 'Village visit', 'Gaon ki sair', 'গ্রামে বেড়ানো')], ['🎡', N('मेला', 'The fair', 'Mela', 'মেলা')], ['🚂', N('रेल का सफ़र', 'Train journey', 'Rail ka safar', 'রেলগাড়িতে যাত্রা')],
+      ['🌧️', N('बारिश का दिन', 'Rainy day', 'Baarish ka din', 'বৃষ্টির দিন')], ['❄️', N('बर्फ़ में दिवाली', 'Diwali in the snow', 'Barf mein Diwali', 'বরফে দিওয়ালি')], ['👵', N('नानी का घर', 'Nani’s house', 'Nani ka ghar', 'মামাবাড়ি')],
+      ['🌊', N('समुद्र किनारे', 'At the seaside', 'Samundar kinare', 'সমুদ্রের ধারে')], ['🌳', N('जंगल सफ़ारी', 'Jungle safari', 'Jungle safari', 'জঙ্গল সাফারি')]] },
+    { id: 'bhasha', e: '🗣️', c: 4, n: N('भाषाएँ', 'Languages', 'Bhashayein', 'ভাষা'), s: N('अपनी भाषा सीखो', 'Learn your home language', 'Apni bhasha seekho', 'নিজের ভাষা শেখো'), items: [ // 4th field = live route
+      ['अ', N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), '', 'hindi'], ['অ', N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা')], ['ا ب', N('उर्दू', 'Urdu', 'Urdu', 'উর্দু')],
+      ['ਪ', N('पंजाबी', 'Punjabi', 'Punjabi', 'পাঞ্জাবি')], ['த', N('तमिल', 'Tamil', 'Tamil', 'তামিল')], ['ગ', N('गुजराती', 'Gujarati', 'Gujarati', 'গুজরাটি')],
+      ['తె', N('तेलुगु', 'Telugu', 'Telugu', 'তেলুগু')], ['മ', N('मलयालम', 'Malayalam', 'Malayalam', 'মালয়ালম')], ['Ab', N('अंग्रेज़ी ध्वनियाँ', 'English phonics', 'English phonics', 'ইংরেজি ফোনিক্স')]] },
+    { id: 'ganit', e: '➕', c: 0, n: N('गणित', 'Maths', 'Ganit', 'অঙ্ক'), s: N('जोड़ो · पैटर्न · घड़ी', 'Add · patterns · clock', 'Jodo · pattern · ghadi', 'যোগ · নকশা · ঘড়ি'), items: [
+      ['➕', N('जोड़ना', 'Adding', 'Jodna', 'যোগ')], ['➖', N('घटाना', 'Taking away', 'Ghatana', 'বিয়োগ')], ['🔁', N('पैटर्न', 'Patterns', 'Pattern', 'নকশা মেলাও')],
+      ['🧺', N('छाँटो', 'Sorting', 'Chhanto', 'বাছাই করো')], ['📏', N('नाप-तौल', 'Measuring', 'Naap-taul', 'মাপজোখ')], ['🕐', N('घड़ी देखो', 'Tell the time', 'Ghadi dekho', 'ঘড়ি দেখো')],
+      ['🪙', N('सिक्के और पैसे', 'Coins and money', 'Sikke aur paise', 'কয়েন আর টাকা')]] },
+    { id: 'tyohaar', e: '🪔', c: 3, n: N('त्योहार', 'Festivals', 'Tyohaar', 'উৎসব'), s: N('इस महीने का त्योहार', 'This month’s festival', 'Is mahine ka tyohaar', 'এই মাসের উৎসব'), items: [
+      ['🪔', N('दिवाली', 'Diwali', 'Diwali', 'দিওয়ালি')], ['🎨', N('होली', 'Holi', 'Holi', 'হোলি')], ['🌙', N('ईद', 'Eid', 'Eid', 'ইদ')], ['🎄', N('क्रिसमस', 'Christmas', 'Christmas', 'বড়দিন')],
+      ['🌾', N('बैसाखी', 'Vaisakhi', 'Baisakhi', 'বৈশাখী')], ['🌼', N('ओणम', 'Onam', 'Onam', 'ওনাম')], ['🍚', N('पोंगल', 'Pongal', 'Pongal', 'পোঙ্গল')],
+      ['🪷', N('दुर्गा पूजा', 'Durga Puja', 'Durga Puja', 'দুর্গাপুজো')], ['🧶', N('रक्षा बंधन', 'Raksha Bandhan', 'Raksha Bandhan', 'রাখিবন্ধন')], ['🐘', N('गणेश चतुर्थी', 'Ganesh Chaturthi', 'Ganesh Chaturthi', 'গণেশ চতুর্থী')]] },
+    { id: 'parivaar', e: '👨‍👩‍👧', c: 5, n: N('परिवार', 'Family', 'Parivaar', 'পরিবার'), s: N('नानी-दादी से बात', 'Talk with Nani and Dadi', 'Nani-Dadi se baat', 'দাদু-দিদার সঙ্গে কথা'), items: [
+      ['👵', N('नाना-नानी, दादा-दादी', 'Grandparents', 'Nana-Nani, Dada-Dadi', 'দাদু-দিদা, নানা-নানি')], ['👨‍👩‍👧', N('चाचा, मामा, बुआ, मौसी', 'Uncles and aunts', 'Chacha, Mama, Bua, Mausi', 'কাকা, মামা, পিসি, মাসি')],
+      ['🙏', N('नमस्ते, सलाम', 'Greetings', 'Namaste, Salaam', 'নমস্কার, সালাম')], ['📞', N('फ़ोन पर क्या बोलें', 'Phone talk with Nani', 'Phone par kya bolein', 'ফোনে কী বলবে')],
+      ['🍛', N('घर का खाना', 'Food at home', 'Ghar ka khana', 'বাড়ির খাবার')], ['🏠', N('घर की चीज़ें', 'Things at home', 'Ghar ki cheezein', 'বাড়ির জিনিস')]] },
+    { id: 'duniya', e: '🌏', c: 2, n: N('दुनिया', 'Our World', 'Duniya', 'পৃথিবী'), s: N('देश · आसमान · मौसम', 'Countries · sky · weather', 'Desh · aasmaan · mausam', 'দেশ · আকাশ · আবহাওয়া'), items: [
+      ['🗺️', N('देश और झंडे', 'Countries and flags', 'Desh aur jhande', 'দেশ আর পতাকা')], ['👋', N('दुनिया का "हैलो"', 'Hello around the world', 'Duniya ka "hello"', 'নানা ভাষায় "হ্যালো"')],
+      ['🌦️', N('मौसम', 'Weather and seasons', 'Mausam', 'আবহাওয়া আর ঋতু')], ['🪐', N('सूरज, चाँद, तारे', 'Sun, moon and stars', 'Sooraj, chaand, taare', 'সূর্য, চাঁদ, তারা')],
+      ['🌱', N('पौधे कैसे बढ़ते हैं', 'How plants grow', 'Paudhe kaise badhte hain', 'গাছ কীভাবে বড় হয়')], ['🐧', N('दुनिया के जानवर', 'Animals of the world', 'Duniya ke janwar', 'পৃথিবীর পশুপাখি')],
+      ['💧', N('पानी बचाओ', 'Save water', 'Paani bachao', 'জল বাঁচাও')]] },
+    { id: 'mann', e: '💛', c: 4, n: N('मन और आदतें', 'Feelings & habits', 'Mann aur aadatein', 'মন আর অভ্যাস'), s: N('खुश · दुखी · ब्रश', 'Happy · sad · brushing', 'Khush · dukhi · brush', 'খুশি · দুঃখ · ব্রাশ'), items: [
+      ['😊', N('मेरी भावनाएँ', 'My feelings', 'Meri bhavnayein', 'আমার অনুভূতি')], ['🪥', N('ब्रश करो', 'Brush your teeth', 'Brush karo', 'দাঁত মাজো')], ['🧼', N('हाथ धोओ', 'Wash your hands', 'Haath dho', 'হাত ধোও')],
+      ['🤝', N('बाँटना', 'Sharing', 'Baantna', 'ভাগ করে নেওয়া')], ['🙏', N('धन्यवाद और सॉरी', 'Thank you and sorry', 'Dhanyavaad aur sorry', 'ধন্যবাদ আর দুঃখিত')],
+      ['😴', N('सोने का समय', 'Bedtime routine', 'Sone ka samay', 'ঘুমের সময়')], ['🚦', N('सड़क पर सुरक्षा', 'Road safety', 'Sadak par suraksha', 'রাস্তায় নিরাপত্তা')]] },
   ];
+  // Order of the home tiles (SCREENS[0] must stay 'seekho': the flashcard code reads it by index).
+  const HOME = ['yatra', 'seekho', 'bhasha', 'khelo', 'likho', 'rang', 'ganit', 'gaao', 'kahani', 'tyohaar', 'parivaar', 'duniya', 'mann', 'inaam'];
   const AVATARS = ['🐯', '🐰', '🐼', '🦁', '🐵', '🐘', '🦋', '🐥'];
   const AGES = ['2–3', '4–5', '6–7'];
 
   // ---- small helpers
   const $app = document.getElementById('app');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const isEmoji = (s) => !/[ऀ-৿A-Za-z0-9]/.test(s);
+  const isEmoji = (s) => /\p{Extended_Pictographic}/u.test(s);
   const settings = () => store.get('nt-settings', { sound: true });
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 
@@ -268,7 +306,7 @@
       <p class="hello">${esc(t('hello'))}${esc(name)}! ${p.av || '👋'}</p>
       <p class="sub">${esc(t('helloSub'))}</p>
       <button class="hbanner" data-go="hindi"><span class="hb-l" aria-hidden="true">अ आ</span><span class="hb-t"><b>${esc(t('hTitle'))}</b><small>${esc(t('hBanner'))}</small></span><span class="hb-p">${hindiDone()}/9 ✓</span></button>
-      <div class="tiles">${SCREENS.map((s) => tile(s.e, pick(s.n), pick(s.s), `c${s.c}`, `data-go="${s.id}"`, false)).join('')}</div>
+      <div class="tiles">${HOME.map((id) => SCREENS.find((x) => x.id === id)).map((s) => tile(s.e, pick(s.n), pick(s.s), `c${s.c}`, `data-go="${s.id}"`, false)).join('')}</div>
       <button class="parentlink" data-go="mummy-papa">🔒 ${esc(t('parents'))}</button>${footNote()}`;
   };
 
@@ -279,7 +317,7 @@
       extra = `<div class="stats"><div class="stat"><b>${todayStars()}</b><span>${esc(t('sToday'))}</span></div><div class="stat"><b>${st.total}</b><span>${esc(t('sTotal'))}</span></div><div class="stat"><b>${streakNow()}</b><span>${esc(t('sStreak'))}</span></div></div>`;
     }
     $app.innerHTML = `${secHead(pick(s.n))}${extra}<p class="sub">${esc(s.live ? t('pickSet') : t('soon'))}</p>
-      <div class="tiles">${s.items.map(([e, n, slug], k) => tile(e, pick(n), s.live && seen()[slug] ? '⭐' : '', `c${(s.c + k) % 6}`, s.live ? `data-set="${slug}" data-k="${k}"` : `data-item="${k}"`, !s.live)).join('')}</div>${footNote()}`;
+      <div class="tiles">${s.items.map(([e, n, slug, to], k) => tile(e, pick(n), s.live && seen()[slug] ? '⭐' : '', `c${(s.c + k) % 6}`, s.live ? `data-set="${slug}" data-k="${k}"` : to ? `data-go="${to}"` : `data-item="${k}"`, !s.live && !to)).join('')}</div>${footNote()}`;
   };
 
   // Parental gate (Apple Kids / Google Families / COPPA): a multiplication question with 4 choices that a 2–7-year-old
@@ -329,6 +367,7 @@
       <div class="panel"><h3>🧒 ${esc(t('pChild'))}</h3><p style="font-size:20px">${p.av || ''} ${esc(p.name || '—')} ${p.age ? `· ${esc(p.age)} ${esc(t('years'))}` : ''}</p><div class="row"><button class="choice" data-act="edit">✏️ ${esc(t('pEdit'))}</button></div></div>
       <div class="panel"><h3>🔊 ${esc(t('pSound'))}</h3><div class="row"><button class="choice${snd ? ' on' : ''}" data-snd="1">${esc(t('on'))}</button><button class="choice${snd ? '' : ' on'}" data-snd="0">${esc(t('off'))}</button></div></div>
       <div class="panel"><h3>⏰ ${esc(t('pTime'))}</h3><p>${esc(t('pTimeP'))}</p></div>
+      <div class="panel"><h3>🌱 ${esc(t('pSoonH'))}</h3><ul class="soonlist">${T.pSoonL.map((x) => `<li>${esc(pick(x))}</li>`).join('')}</ul></div>
       <div class="panel"><h3>📲 ${esc(t('pInstall'))}</h3>${standalone() ? `<p>${esc(t('pInstalled'))}</p>` : `${installEvt ? `<div class="row" style="margin-bottom:10px"><button class="choice on" data-act="install">${esc(t('pInstallBtn'))}</button></div>` : ''}<p>${esc(t('pInstallP'))}</p>`}</div>
       ${progressPanel()}
       <div class="panel"><h3>🛡️ ${esc(t('pPrivacy'))}</h3><p>${esc(t('pPrivacyP'))}</p><div class="row"><button class="choice danger" data-act="reset">🗑️ ${esc(t('pReset'))}</button></div></div>
