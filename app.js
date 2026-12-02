@@ -76,6 +76,10 @@
     pSoonH: ['मम्मी-पापा के लिए जल्द', 'Coming for parents', 'Mummy-Papa ke liye jald', 'মা-বাবার জন্য শিগগির'],
     pSoonL: [['👶 गोदी मोड (18 महीने+, आपके साथ): छूकर देखो, जानवरों की आवाज़, लोरी', '👶 Lap mode (18 months+, with you): touch and see, animal sounds, lullabies', '👶 Godi mode (18 mahine+, aapke saath): chhoo kar dekho, janwaron ki awaaz, lori', '👶 কোলের মোড (১৮ মাস+, আপনার সঙ্গে): ছুঁয়ে দেখো, পশুর ডাক, ঘুমপাড়ানি গান'],
       ['🏡 घर पर करो: फ़ोन के बिना 2 मिनट के खेल', '🏡 Do it at home: 2-minute games without the phone', '🏡 Ghar par karo: phone ke bina 2 minute ke khel', '🏡 বাড়িতে করো: ফোন ছাড়া ২ মিনিটের খেলা'],
+      ['🎙️ नानी की आवाज़: नाना-नानी अपनी आवाज़ में शब्द, कहानी या लोरी रिकॉर्ड करें (सिर्फ़ इसी फ़ोन में)', '🎙️ Nani’s voice: grandparents record words, a story or a lullaby in their own voice (stays on this phone)', '🎙️ Nani ki awaaz: Nana-Nani apni awaaz mein shabd, kahani ya lori record karein (sirf isi phone mein)', '🎙️ দিদার গলা: দাদু-দিদা নিজের গলায় শব্দ, গল্প বা ঘুমপাড়ানি রেকর্ড করবেন (শুধু এই ফোনে)'],
+      ['📹 नानी से बात: वीडियो कॉल पर खेलने के कार्ड', '📹 Nani call game: cards to play on a video call with grandparents', '📹 Nani se baat: video call par khelne ke card', '📹 দিদার সঙ্গে কথা: ভিডিও কলে খেলার কার্ড'],
+      ['🎁 तोहफ़े में Plus: नाना-नानी या रिश्तेदार बच्चे को साल भर का Plus दे सकें', '🎁 Gift Plus: grandparents or relatives can give a child a year of Plus', '🎁 Gift Plus: Nana-Nani ya rishtedaar bachche ko saal bhar ka Plus de sakein', '🎁 উপহারে Plus: দাদু-দিদা বা আত্মীয়রা শিশুকে এক বছরের Plus দিতে পারবেন'],
+      ['🖨️ हर हफ़्ते घर पर करने वाले कार्ड (A4 प्रिंट)', '🖨️ Weekly do-it-together cards (A4 print)', '🖨️ Har hafte ghar par karne wale card (A4 print)', '🖨️ প্রতি সপ্তাহে একসঙ্গে করার কার্ড (A4 প্রিন্ট)'],
       ['📈 हर हफ़्ते बच्चे की प्रगति', '📈 Weekly progress report', '📈 Har hafte bachche ki pragati', '📈 প্রতি সপ্তাহের অগ্রগতি'],
       ['👧👦 4 बच्चों तक की अलग प्रोफ़ाइल', '👧👦 Separate profiles for up to 4 children', '👧👦 4 bachchon tak ki alag profile', '👧👦 ৪ জন শিশু পর্যন্ত আলাদা প্রোফাইল'],
       ['🗣️ उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम सीखना', '🗣️ Learn Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam', '🗣️ Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam seekhna', '🗣️ উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম শেখা']],
@@ -164,7 +168,7 @@
     { id: 'gaao', e: '🎵', c: 4, n: N('गाओ', 'Sing', 'Gaao', 'গান গাও'), s: N('कविताएँ · बालगीत', 'Rhymes · songs', 'Kavitayein · baalgeet', 'ছড়া · গান'), items: [
       ['🎵', N('कविताएँ', 'Rhymes', 'Kavitayein', 'ছড়া')], ['🥁', N('बालगीत', "Children's songs", 'Baalgeet', 'ছোটদের গান')], ['🔢', N('गिनती गीत', 'Counting songs', 'Ginti geet', 'গোনার গান')]] },
     { id: 'kahani', e: '📖', c: 5, n: N('कहानी', 'Stories', 'Kahani', 'গল্প'), s: N('तस्वीरों वाली कहानियाँ', 'Picture stories', 'Tasveeron wali kahaniyan', 'ছবির গল্প'), items: [
-      ['📖', N('चित्र कहानियाँ', 'Picture stories', 'Chitra kahaniyan', 'ছবির গল্প')], ['🔊', N('सुनो कहानी', 'Listen to a story', 'Suno kahani', 'গল্প শোনো')], ['🌙', N('सोने से पहले की कहानी', 'Bedtime stories', 'Sone se pehle ki kahani', 'ঘুমের আগের গল্প')]] },
+      ['📖', N('चित्र कहानियाँ', 'Picture stories', 'Chitra kahaniyan', 'ছবির গল্প')], ['🔊', N('सुनो कहानी', 'Listen to a story', 'Suno kahani', 'গল্প শোনো')], ['🌙', N('सोने से पहले की कहानी', 'Bedtime stories', 'Sone se pehle ki kahani', 'ঘুমের আগের গল্প')], ['🧒', N('मेरे नाम वाली कहानी', 'A story with my name', 'Mere naam wali kahani', 'আমার নামের গল্প')]] },
     { id: 'inaam', e: '🏆', c: 3, n: N('इनाम', 'Prizes', 'Inaam', 'পুরস্কার'), s: N('तारे और स्टिकर', 'Stars and stickers', 'Taare aur sticker', 'তারা আর স্টিকার'), items: [
       ['🌟', N('स्टिकर एल्बम', 'Sticker album', 'Sticker album', 'স্টিকার অ্যালবাম')], ['📜', N('सर्टिफ़िकेट', 'Certificate', 'Certificate', 'সার্টিফিকেট')]] },
     // World-wide plan (KIDS-APP-PLAN §10–§12, 2 Dec 2026): new sections, placeholders (🌱) until each is built.
@@ -185,11 +189,11 @@
     { id: 'tyohaar', e: '🪔', c: 3, n: N('त्योहार', 'Festivals', 'Tyohaar', 'উৎসব'), s: N('इस महीने का त्योहार', 'This month’s festival', 'Is mahine ka tyohaar', 'এই মাসের উৎসব'), items: [
       ['🪔', N('दिवाली', 'Diwali', 'Diwali', 'দিওয়ালি')], ['🎨', N('होली', 'Holi', 'Holi', 'হোলি')], ['🌙', N('ईद', 'Eid', 'Eid', 'ইদ')], ['🎄', N('क्रिसमस', 'Christmas', 'Christmas', 'বড়দিন')],
       ['🌾', N('बैसाखी', 'Vaisakhi', 'Baisakhi', 'বৈশাখী')], ['🌼', N('ओणम', 'Onam', 'Onam', 'ওনাম')], ['🍚', N('पोंगल', 'Pongal', 'Pongal', 'পোঙ্গল')],
-      ['🪷', N('दुर्गा पूजा', 'Durga Puja', 'Durga Puja', 'দুর্গাপুজো')], ['🧶', N('रक्षा बंधन', 'Raksha Bandhan', 'Raksha Bandhan', 'রাখিবন্ধন')], ['🐘', N('गणेश चतुर्थी', 'Ganesh Chaturthi', 'Ganesh Chaturthi', 'গণেশ চতুর্থী')]] },
+      ['🪷', N('दुर्गा पूजा', 'Durga Puja', 'Durga Puja', 'দুর্গাপুজো')], ['🧶', N('रक्षा बंधन', 'Raksha Bandhan', 'Raksha Bandhan', 'রাখিবন্ধন')], ['🐘', N('गणेश चतुर्थी', 'Ganesh Chaturthi', 'Ganesh Chaturthi', 'গণেশ চতুর্থী')], ['⏳', N('त्योहार की उलटी गिनती', 'Festival countdown', 'Tyohaar ki ulti ginti', 'উৎসবের কাউন্টডাউন')]] },
     { id: 'parivaar', e: '👨‍👩‍👧', c: 5, n: N('परिवार', 'Family', 'Parivaar', 'পরিবার'), s: N('नानी-दादी से बात', 'Talk with Nani and Dadi', 'Nani-Dadi se baat', 'দাদু-দিদার সঙ্গে কথা'), items: [
       ['👵', N('नाना-नानी, दादा-दादी', 'Grandparents', 'Nana-Nani, Dada-Dadi', 'দাদু-দিদা, নানা-নানি')], ['👨‍👩‍👧', N('चाचा, मामा, बुआ, मौसी', 'Uncles and aunts', 'Chacha, Mama, Bua, Mausi', 'কাকা, মামা, পিসি, মাসি')],
       ['🙏', N('नमस्ते, सलाम', 'Greetings', 'Namaste, Salaam', 'নমস্কার, সালাম')], ['📞', N('फ़ोन पर क्या बोलें', 'Phone talk with Nani', 'Phone par kya bolein', 'ফোনে কী বলবে')],
-      ['🍛', N('घर का खाना', 'Food at home', 'Ghar ka khana', 'বাড়ির খাবার')], ['🏠', N('घर की चीज़ें', 'Things at home', 'Ghar ki cheezein', 'বাড়ির জিনিস')]] },
+      ['🍛', N('घर का खाना', 'Food at home', 'Ghar ka khana', 'বাড়ির খাবার')], ['🏠', N('घर की चीज़ें', 'Things at home', 'Ghar ki cheezein', 'বাড়ির জিনিস')], ['🎙️', N('नानी की आवाज़', 'Nani’s voice', 'Nani ki awaaz', 'দিদার গলা')], ['📹', N('नानी से बात (वीडियो कॉल खेल)', 'Nani call game', 'Nani se baat (video call khel)', 'দিদার সঙ্গে কথা (ভিডিও কল খেলা)')]] },
     { id: 'duniya', e: '🌏', c: 2, n: N('दुनिया', 'Our World', 'Duniya', 'পৃথিবী'), s: N('देश · आसमान · मौसम', 'Countries · sky · weather', 'Desh · aasmaan · mausam', 'দেশ · আকাশ · আবহাওয়া'), items: [
       ['🗺️', N('देश और झंडे', 'Countries and flags', 'Desh aur jhande', 'দেশ আর পতাকা')], ['👋', N('दुनिया का "हैलो"', 'Hello around the world', 'Duniya ka "hello"', 'নানা ভাষায় "হ্যালো"')],
       ['🌦️', N('मौसम', 'Weather and seasons', 'Mausam', 'আবহাওয়া আর ঋতু')], ['🪐', N('सूरज, चाँद, तारे', 'Sun, moon and stars', 'Sooraj, chaand, taare', 'সূর্য, চাঁদ, তারা')],
@@ -215,18 +219,28 @@
     { id: 'coding', e: '🤖', c: 0, n: N('कोडिंग', 'Coding', 'Coding', 'কোডিং'), s: N('रोबोट को रास्ता दिखाओ', 'Guide the robot', 'Robot ko raasta dikhao', 'রোবটকে পথ দেখাও'), items: [
       ['➡️', N('तीर से चलाओ', 'Arrow steps', 'Teer se chalao', 'তীর দিয়ে চালাও')], ['🔁', N('दोहराओ (लूप)', 'Repeat (loops)', 'Dohrao (loop)', 'আবার করো (লুপ)')],
       ['🧭', N('रास्ता ढूँढो', 'Find the path', 'Raasta dhoondho', 'পথ খোঁজো')], ['🐛', N('गलती ढूँढो', 'Fix the mistake', 'Galti dhoondho', 'ভুল খোঁজো')]] },
+    // Plan §16–§17 (2 Dec 2026, user: "sirf plan and card laga sakte ho"): cards only, built later.
+    { id: 'sitara', e: '⭐', c: 3, n: N('आज का सितारा', 'Today’s Star', 'Aaj ka Sitara', 'আজকের তারা'), s: N('रोज़ 5 मिनट', '5 minutes a day', 'Roz 5 minute', 'রোজ ৫ মিনিট'), items: [
+      ['🆕', N('आज का नया', 'Something new today', 'Aaj ka naya', 'আজকের নতুন')], ['🔁', N('फिर से याद करो', 'Remember again', 'Phir se yaad karo', 'আবার মনে করো')], ['🎲', N('आज का खेल', 'Today’s game', 'Aaj ka khel', 'আজকের খেলা')],
+      ['🏡', N('घर पर करो', 'Do it at home', 'Ghar par karo', 'বাড়িতে করো')], ['🌌', N('तारा का आसमान', 'Taara’s sky', 'Taara ka aasmaan', 'তারার আকাশ')]] },
+    { id: 'khelghar', e: '🏠', c: 0, n: N('तारा का घर', 'Taara’s House', 'Taara ka Ghar', 'তারার বাড়ি'), s: N('खुला खेल, कोई नंबर नहीं', 'Free play, no scores', 'Khula khel, koi number nahi', 'খোলা খেলা, কোনো নম্বর নেই'), items: [
+      ['🧸', N('दोस्तों के साथ खेलो', 'Play with friends', 'Doston ke saath khelo', 'বন্ধুদের সঙ্গে খেলো')], ['🍳', N('रसोई', 'Kitchen', 'Rasoi', 'রান্নাঘর')], ['🛋️', N('कमरा सजाओ', 'Decorate the room', 'Kamra sajao', 'ঘর সাজাও')],
+      ['🌻', N('बगीचा', 'Garden', 'Bagicha', 'বাগান')], ['👗', N('कपड़े पहनाओ', 'Dress up', 'Kapde pehnao', 'জামা পরাও')]] },
+    { id: 'sona', e: '🌙', c: 1, n: N('सोने का समय', 'Bedtime', 'Sone ka Time', 'ঘুমের সময়'), s: N('कहानी, लोरी, शुभ रात्रि', 'Story, lullaby, good night', 'Kahani, lori, shubh ratri', 'গল্প, ঘুমপাড়ানি, শুভরাত্রি'), items: [
+      ['📖', N('सोने की कहानी', 'Bedtime story', 'Sone ki kahani', 'ঘুমের গল্প')], ['🎶', N('लोरी', 'Lullaby', 'Lori', 'ঘুমপাড়ানি গান')], ['⏲️', N('नींद का टाइमर', 'Sleep timer', 'Neend ka timer', 'ঘুমের টাইমার')],
+      ['🥱', N('तारा को भी नींद आई', 'Taara is sleepy too', 'Taara ko bhi neend aayi', 'তারারও ঘুম পেয়েছে')]] },
   ];
   // Order of the home tiles (SCREENS[0] must stay 'seekho': the flashcard code reads it by index).
-  const HOME = ['yatra', 'seekho', 'bhasha', 'khelo', 'likho', 'rang', 'ganit', 'dimaag', 'gaao', 'sangeet', 'kahani', 'yoga', 'tyohaar', 'parivaar', 'duniya', 'vigyan', 'coding', 'mann', 'inaam'];
+  const HOME = ['sitara', 'yatra', 'seekho', 'bhasha', 'khelo', 'likho', 'rang', 'ganit', 'dimaag', 'gaao', 'sangeet', 'kahani', 'yoga', 'tyohaar', 'parivaar', 'duniya', 'vigyan', 'coding', 'mann', 'khelghar', 'sona', 'inaam'];
   // What the child learns (separate from the app language): 1 or 2 languages, the first is the main one.
   const LEARN = ['en', 'hi', 'bn'];
   const LEARN_N = { en: N('अंग्रेज़ी', 'English', 'English', 'ইংরেজি'), hi: N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), bn: N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা') };
   const LETTER_SET = { abc: 'en', 'hindi-varnamala': 'hi', 'bangla-bornomala': 'bn' }; // alphabet sets show only for that learning language
   // Home by age (KIDS-APP-PLAN §11): these tiles first, the rest behind "See everything".
   const AGE_HOME = {
-    '2–3': ['seekho', 'rang', 'gaao', 'kahani', 'khelo', 'sangeet', 'yoga', 'parivaar', 'inaam'],
-    '4–5': ['yatra', 'seekho', 'bhasha', 'khelo', 'dimaag', 'likho', 'rang', 'ganit', 'kahani', 'inaam'],
-    '6–7': ['yatra', 'bhasha', 'likho', 'ganit', 'dimaag', 'vigyan', 'coding', 'kahani', 'duniya', 'mann', 'inaam'],
+    '2–3': ['seekho', 'rang', 'gaao', 'kahani', 'khelo', 'sangeet', 'khelghar', 'yoga', 'parivaar', 'sona', 'inaam'],
+    '4–5': ['sitara', 'yatra', 'seekho', 'bhasha', 'khelo', 'dimaag', 'likho', 'rang', 'ganit', 'kahani', 'sona', 'inaam'],
+    '6–7': ['sitara', 'yatra', 'bhasha', 'likho', 'ganit', 'dimaag', 'vigyan', 'coding', 'kahani', 'duniya', 'mann', 'inaam'],
   };
   const AVATARS = ['🐯', '🐰', '🐼', '🦁', '🐵', '🐘', '🦋', '🐥'];
   const AGES = ['2–3', '4–5', '6–7'];
