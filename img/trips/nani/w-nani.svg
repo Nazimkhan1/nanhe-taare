@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Nani"><title>Nani</title><svg x="0" y="0" width="120" height="120" viewBox="40 10 120 120" overflow="hidden"><path d="M60 150 Q100 128 140 150 L160 318 L40 318 Z" fill="#FF922B"/>
+<path d="M52 300 L148 300 L152 318 L48 318 Z" fill="#C2255C"/>
+<path d="M64 150 Q104 170 146 300 L126 304 Q96 196 60 168 Z" fill="#C2255C"/>
+<ellipse cx="78" cy="322" rx="15" ry="6" fill="#8A5426"/><ellipse cx="122" cy="322" rx="15" ry="6" fill="#8A5426"/>
+<path d="M66 150 Q50 190 56 228" fill="none" stroke="#E8590C" stroke-width="17" stroke-linecap="round"/><circle cx="56" cy="232" r="9" fill="#C98E62"/><path d="M134 150 Q150 190 144 228" fill="none" stroke="#E8590C" stroke-width="17" stroke-linecap="round"/><circle cx="144" cy="232" r="9" fill="#C98E62"/>
+<circle cx="100" cy="36" r="20" fill="#D9D9D9" stroke="#BDBDBD" stroke-width="2"/>
+<circle cx="56" cy="86" r="8" fill="#C98E62" stroke="#A9714A" stroke-width="2"/><circle cx="144" cy="86" r="8" fill="#C98E62" stroke="#A9714A" stroke-width="2"/>
+<circle cx="100" cy="80" r="44" fill="#C98E62" stroke="#A9714A" stroke-width="2"/>
+<path d="M56 82 Q54 38 100 38 Q146 38 144 82 Q134 56 100 56 Q66 56 56 82 Z" fill="#E6E6E6" stroke="#C7C7C7" stroke-width="2"/>
+<path d="M98 40 L102 40 L101 58 L99 58 Z" fill="#C7C7C7"/>
+<g transform="translate(0 -18)"><ellipse cx="86" cy="102" rx="4.5" ry="6" fill="#3B2A1A"/><circle cx="87.5" cy="99.5" r="1.6" fill="#FFFFFF"/><ellipse cx="114" cy="102" rx="4.5" ry="6" fill="#3B2A1A"/><circle cx="115.5" cy="99.5" r="1.6" fill="#FFFFFF"/><ellipse cx="76" cy="116" rx="7" ry="4" fill="#FF8FA3" opacity=".6"/><ellipse cx="124" cy="116" rx="7" ry="4" fill="#FF8FA3" opacity=".6"/><path d="M91 119 Q100 127 109 119" fill="none" stroke="#3B2A1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="100" cy="64" r="4" fill="#E03131"/><g fill="none" stroke="#3B2A1A" stroke-width="3"><circle cx="86" cy="84" r="11"/><circle cx="114" cy="84" r="11"/><path d="M97 83 Q100 80 103 83"/></g>
+<path d="M54 120 Q60 72 74 52 Q58 60 48 90 Q44 112 54 120 Z" fill="#C2255C" opacity=".95"/></svg></svg>
