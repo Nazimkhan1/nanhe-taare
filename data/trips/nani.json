@@ -1,0 +1,508 @@
+{
+  "id": "nani",
+  "v": 1,
+  "note": "Trip 1. Story + song text approved by the user 4 Dec 2026 (MY-PLANS/kids-app/content/trip-01-taara-chali-nani-ke-ghar.md). Short lines (2–3 yrs), parent questions, Hinglish and the find/quiz prompts are Claude's, for the user to read. Bangla story text: later, checked by a native speaker; until then bn shows English + Hindi.",
+  "title": {
+    "hi": "तारा चली नानी के घर",
+    "en": "Taara Goes to Nani’s House",
+    "hinglish": "Taara chali Nani ke ghar",
+    "bn": "তারা চলল নানির বাড়ি"
+  },
+  "dir": "img/trips/nani/",
+  "cover": "p2.svg",
+  "sticker": "sticker.svg",
+  "value": {
+    "hi": "बाँटना (आरु ने लड्डू बाँटा)",
+    "en": "Sharing (Aaru shares his laddoo)",
+    "hinglish": "Baantna (Aaru ne laddoo baanta)"
+  },
+  "pages": [
+    {
+      "img": "p1.svg",
+      "face": "laugh",
+      "text": {
+        "hi": "आसमान में एक छोटा-सा तारा था — तारा। आज तारा, आरु के साथ नानी के घर जा रही है! हवाई जहाज़ उड़ा — ज़ूँऽऽऽ!",
+        "en": "Up in the sky lived a little star called Taara. Today Taara is going to Nani’s house with Aaru! The plane took off — zoooom!",
+        "hinglish": "Aasmaan mein ek chhota-sa taara tha — Taara. Aaj Taara, Aaru ke saath Nani ke ghar ja rahi hai! Hawai jahaaz uda — zoooom!"
+      },
+      "short": {
+        "hi": "तारा और आरु हवाई जहाज़ से नानी के घर चले। ज़ूँऽऽ!",
+        "en": "Taara and Aaru fly to Nani’s house. Zoooom!",
+        "hinglish": "Taara aur Aaru hawai jahaaz se Nani ke ghar chale. Zoooom!"
+      },
+      "ask": {
+        "hi": "हवाई जहाज़ में बैठकर तुम कहाँ जाना चाहोगे?",
+        "en": "If you could fly in a plane, where would you go?",
+        "hinglish": "Hawai jahaaz mein baithkar tum kahaan jaana chahoge?"
+      }
+    },
+    {
+      "img": "p2.svg",
+      "face": "laugh",
+      "text": {
+        "hi": "दरवाज़े पर खड़े थे नानी और नाना। नानी ने आरु को गले लगाया — “आ गया मेरा चाँद!” तारा हँसी — “और मैं? मैं भी तो चमकती हूँ!”",
+        "en": "Nani and Nana were waiting at the door. Nani hugged Aaru — “My little moon is here!” Taara giggled — “And me? I shine too!”",
+        "hinglish": "Darwaaze par khade the Nani aur Nana. Nani ne Aaru ko gale lagaaya — “Aa gaya mera chaand!” Taara hansi — “Aur main? Main bhi to chamakti hoon!”"
+      },
+      "short": {
+        "hi": "नानी ने आरु को गले लगाया।",
+        "en": "Nani gave Aaru a big hug.",
+        "hinglish": "Nani ne Aaru ko gale lagaaya."
+      },
+      "ask": {
+        "hi": "नानी ने आरु को क्या कहकर बुलाया? तुम्हें नानी या दादी प्यार से क्या कहती हैं?",
+        "en": "What did Nani call Aaru? What does your Nani or Dadi call you?",
+        "hinglish": "Nani ne Aaru ko kya kehkar bulaaya? Tumhe Nani ya Dadi pyaar se kya kehti hain?"
+      }
+    },
+    {
+      "img": "p3.svg",
+      "face": "happy",
+      "text": {
+        "hi": "आँगन में एक गाय थी। गाय बोली — “अम्बाऽऽ!” नाना ने कहा — “आरु, गाय को रोटी खिलाओ।” आरु ने धीरे से रोटी दी। गाय ने पूँछ हिलाई — थैंक यू!",
+        "en": "In the courtyard stood a cow. “Mooo!” said the cow. Nana said, “Aaru, give the cow a roti.” Aaru held it out gently. The cow swished her tail — thank you!",
+        "hinglish": "Aangan mein ek gaay thi. Gaay boli — “Ambaaa!” Nana ne kaha — “Aaru, gaay ko roti khilaao.” Aaru ne dheere se roti di. Gaay ne poonchh hilaayi — thank you!"
+      },
+      "short": {
+        "hi": "आरु ने गाय को रोटी दी। अम्बाऽऽ!",
+        "en": "Aaru gave the cow a roti. Mooo!",
+        "hinglish": "Aaru ne gaay ko roti di. Ambaaa!"
+      },
+      "ask": {
+        "hi": "गाय क्या बोलती है? चलो साथ में बोलें — अम्बा!",
+        "en": "What does a cow say? Let’s say it together — mooo!",
+        "hinglish": "Gaay kya bolti hai? Chalo saath mein bolein — ambaa!"
+      }
+    },
+    {
+      "img": "p4.svg",
+      "face": "happy",
+      "text": {
+        "hi": "नानी लाईं गोल-गोल, मीठे-मीठे लड्डू। आरु के हाथ में दो लड्डू, पर छोटी गुड़िया के हाथ ख़ाली। आरु ने सोचा… और एक लड्डू गुड़िया को दे दिया। गुड़िया मुस्कुराई। आरु भी मुस्कुराया।",
+        "en": "Nani brought round, sweet laddoos. Aaru had two, but little Gudiya had none. Aaru thought… and gave one to Gudiya. Gudiya smiled. Aaru smiled too.",
+        "hinglish": "Nani laayin gol-gol, meethe-meethe laddoo. Aaru ke haath mein do laddoo, par chhoti Gudiya ke haath khaali. Aaru ne socha… aur ek laddoo Gudiya ko de diya. Gudiya muskuraayi. Aaru bhi muskuraaya."
+      },
+      "short": {
+        "hi": "आरु ने गुड़िया को एक लड्डू दिया।",
+        "en": "Aaru gave Gudiya a laddoo.",
+        "hinglish": "Aaru ne Gudiya ko ek laddoo diya."
+      },
+      "ask": {
+        "hi": "आरु ने गुड़िया को लड्डू क्यों दिया? तुम अपनी चीज़ किसके साथ बाँटते हो?",
+        "en": "Why did Aaru give Gudiya a laddoo? Who do you share your things with?",
+        "hinglish": "Aaru ne Gudiya ko laddoo kyun diya? Tum apni cheez kiske saath baant-te ho?"
+      }
+    },
+    {
+      "img": "p5.svg",
+      "face": "happy",
+      "text": {
+        "hi": "छत पर नाना ने पतंग निकाली — लाल-पीली पतंग! गुड़िया ने चरखी पकड़ी, आरु ने डोर। पतंग उड़ी — ऊपर, ऊपर, और ऊपर! तारा ने पतंग को हाथ हिलाया — “नमस्ते, पतंग!”",
+        "en": "On the roof, Nana brought out a kite — a red-and-yellow kite! Gudiya held the spool, Aaru held the string. Up went the kite — up, up and up! Taara waved at it — “Hello, kite!”",
+        "hinglish": "Chhat par Nana ne patang nikaali — laal-peeli patang! Gudiya ne charkhi pakdi, Aaru ne dor. Patang udi — upar, upar, aur upar! Taara ne patang ko haath hilaaya — “Namaste, patang!”"
+      },
+      "short": {
+        "hi": "पतंग उड़ी — ऊपर, ऊपर, और ऊपर!",
+        "en": "Up went the kite — up, up and up!",
+        "hinglish": "Patang udi — upar, upar, aur upar!"
+      },
+      "ask": {
+        "hi": "पतंग किस-किस रंग की है? “ऊपर-ऊपर” बोलते हुए हाथ ऊपर करो!",
+        "en": "What colours is the kite? Say “up, up!” and stretch your hands high!",
+        "hinglish": "Patang kis-kis rang ki hai? “Upar-upar” bolte hue haath upar karo!"
+      }
+    },
+    {
+      "img": "p6.svg",
+      "face": "laugh",
+      "text": {
+        "hi": "रात हुई। नानी ने कहानी सुनाई, और आसमान में चाँद निकला। तारा चाँद के पीछे छिप गई… “झा!” आरु खिलखिलाकर हँस पड़ा।",
+        "en": "Night came. Nani told a story, and the moon came out. Taara hid behind the moon… “Peekaboo!” Aaru burst out laughing.",
+        "hinglish": "Raat hui. Nani ne kahani sunaayi, aur aasmaan mein chaand nikla. Taara chaand ke peechhe chhip gayi… “Jhaa!” Aaru khilkhilaakar hans pada."
+      },
+      "short": {
+        "hi": "तारा चाँद के पीछे छिपी — झा!",
+        "en": "Taara hid behind the moon — peekaboo!",
+        "hinglish": "Taara chaand ke peechhe chhipi — jhaa!"
+      },
+      "ask": {
+        "hi": "तारा कहाँ छिपी? चलो, आँखें ढककर “झा” खेलें!",
+        "en": "Where did Taara hide? Let’s cover our eyes and play peekaboo!",
+        "hinglish": "Taara kahaan chhipi? Chalo, aankhein dhak kar “jhaa” khelein!"
+      }
+    },
+    {
+      "img": "p7.svg",
+      "face": "happy",
+      "text": {
+        "hi": "जाने का दिन आया। नानी ने आरु के सिर पर हाथ रखा — “ख़ुश रहो, बेटा।” आरु बोला — “नानी, मैं रोज़ फ़ोन करूँगा। और फिर आऊँगा!”",
+        "en": "The day to go home came. Nani put her hand on Aaru’s head — “Stay happy, my child.” Aaru said, “Nani, I’ll call you every day. And I’ll come back!”",
+        "hinglish": "Jaane ka din aaya. Nani ne Aaru ke sir par haath rakha — “Khush raho, beta.” Aaru bola — “Nani, main roz phone karoonga. Aur phir aaoonga!”"
+      },
+      "short": {
+        "hi": "नानी बोलीं — “ख़ुश रहो!” आरु बोला — “फिर आऊँगा!”",
+        "en": "Nani said, “Stay happy!” Aaru said, “I’ll come back!”",
+        "hinglish": "Nani boli — “Khush raho!” Aaru bola — “Phir aaoonga!”"
+      },
+      "ask": {
+        "hi": "जाते समय तुम नानी को क्या बोलोगे?",
+        "en": "What would you say to Nani when it is time to go?",
+        "hinglish": "Jaate samay tum Nani ko kya bologe?"
+      }
+    },
+    {
+      "img": "p8.svg",
+      "face": "sleepy",
+      "text": {
+        "hi": "हवाई जहाज़ में तारा ने बड़ी-सी जम्हाई ली — “हाऽऽ… नानी का घर सबसे प्यारा।” आरु भी सो गया, लड्डू के सपने देखते हुए।",
+        "en": "On the plane, Taara gave a big yawn — “Haaah… Nani’s house is the best.” Aaru fell asleep too, dreaming of laddoos.",
+        "hinglish": "Hawai jahaaz mein Taara ne badi-si jamhaai li — “Haaa… Nani ka ghar sabse pyaara.” Aaru bhi so gaya, laddoo ke sapne dekhte hue."
+      },
+      "short": {
+        "hi": "तारा और आरु सो गए। शुभ रात्रि!",
+        "en": "Taara and Aaru fell asleep. Good night!",
+        "hinglish": "Taara aur Aaru so gaye. Shubh raatri!"
+      },
+      "ask": {
+        "hi": "तुम्हें सपने में क्या खाना है?",
+        "en": "What would you like to eat in your dreams?",
+        "hinglish": "Tumhe sapne mein kya khaana hai?"
+      }
+    }
+  ],
+  "words": {
+    "nani": {
+      "hi": "नानी",
+      "en": "Nani (Mum’s mum)",
+      "hinglish": "Nani",
+      "img": "w-nani.svg"
+    },
+    "nana": {
+      "hi": "नाना",
+      "en": "Nana (Mum’s dad)",
+      "hinglish": "Nana",
+      "img": "w-nana.svg"
+    },
+    "ghar": {
+      "hi": "घर",
+      "en": "home",
+      "hinglish": "ghar",
+      "img": "w-ghar.svg"
+    },
+    "gaay": {
+      "hi": "गाय",
+      "en": "cow",
+      "hinglish": "gaay",
+      "img": "w-gaay.svg",
+      "sound": {
+        "hi": "अम्बाऽऽ!",
+        "en": "Mooo!",
+        "hinglish": "Ambaaa!"
+      }
+    },
+    "roti": {
+      "hi": "रोटी",
+      "en": "roti",
+      "hinglish": "roti",
+      "img": "w-roti.svg"
+    },
+    "laddoo": {
+      "hi": "लड्डू",
+      "en": "laddoo",
+      "hinglish": "laddoo",
+      "img": "w-laddoo.svg"
+    },
+    "patang": {
+      "hi": "पतंग",
+      "en": "kite",
+      "hinglish": "patang",
+      "img": "w-patang.svg"
+    },
+    "chaand": {
+      "hi": "चाँद",
+      "en": "moon",
+      "hinglish": "chaand",
+      "img": "w-chaand.svg"
+    },
+    "taara": {
+      "hi": "तारा",
+      "en": "star",
+      "hinglish": "taara",
+      "img": "w-taara.svg"
+    },
+    "hug": {
+      "hi": "गले लगाना",
+      "en": "hug",
+      "hinglish": "gale lagaana",
+      "img": "w-hug.svg"
+    },
+    "gudiya": {
+      "hi": "गुड़िया",
+      "en": "Gudiya",
+      "hinglish": "Gudiya",
+      "img": "w-gudiya.svg"
+    },
+    "aaru": {
+      "hi": "आरु",
+      "en": "Aaru",
+      "hinglish": "Aaru"
+    },
+    "plane": {
+      "hi": "हवाई जहाज़",
+      "en": "aeroplane",
+      "hinglish": "hawai jahaaz"
+    },
+    "charpai": {
+      "hi": "चारपाई",
+      "en": "bed",
+      "hinglish": "chaarpaai",
+      "img": "w-charpai.svg"
+    }
+  },
+  "learn": [
+    "nani",
+    "nana",
+    "ghar",
+    "gaay",
+    "roti",
+    "laddoo",
+    "patang",
+    "chaand",
+    "taara",
+    "hug"
+  ],
+  "learnSmall": [
+    "nani",
+    "gaay",
+    "roti",
+    "laddoo",
+    "patang",
+    "chaand"
+  ],
+  "quiz": [
+    {
+      "q": {
+        "hi": "गाय ने क्या खाया?",
+        "en": "What did the cow eat?",
+        "hinglish": "Gaay ne kya khaaya?"
+      },
+      "opts": [
+        "roti",
+        "laddoo",
+        "patang"
+      ],
+      "ok": "roti"
+    },
+    {
+      "q": {
+        "hi": "आरु ने लड्डू किसे दिया?",
+        "en": "Who did Aaru give a laddoo to?",
+        "hinglish": "Aaru ne laddoo kise diya?"
+      },
+      "opts": [
+        "gudiya",
+        "gaay",
+        "taara"
+      ],
+      "ok": "gudiya"
+    },
+    {
+      "q": {
+        "hi": "तारा कहाँ छिपी?",
+        "en": "Where did Taara hide?",
+        "hinglish": "Taara kahaan chhipi?"
+      },
+      "opts": [
+        "chaand",
+        "patang",
+        "charpai"
+      ],
+      "ok": "chaand"
+    }
+  ],
+  "find": [
+    {
+      "page": "p3.svg",
+      "word": "gaay"
+    },
+    {
+      "page": "p4.svg",
+      "word": "laddoo"
+    },
+    {
+      "page": "p5.svg",
+      "word": "patang"
+    },
+    {
+      "page": "p2.svg",
+      "word": "nani"
+    },
+    {
+      "page": "p6.svg",
+      "word": "chaand"
+    }
+  ],
+  "song": {
+    "title": {
+      "hi": "तारा चली नानी के घर",
+      "en": "Taara Goes to Nani’s",
+      "hinglish": "Taara chali Nani ke ghar"
+    },
+    "beat": 0.34,
+    "parts": {
+      "C": [
+        {
+          "hi": "चलो-चलो, नानी के घर,",
+          "hinglish": "Chalo-chalo, Nani ke ghar,",
+          "en": "Let’s go, let’s go to Nani’s home,",
+          "notes": "G4 G4 E4 G4 A4 G4 E4 D4 C4:2",
+          "act": "🚶"
+        },
+        {
+          "hi": "दूर भले हो, छोटा सफ़र;",
+          "hinglish": "Door bhale ho, chhota safar;",
+          "en": "Far away, but not alone;",
+          "notes": "E4 E4 D4 E4 G4 A4 G4 E4 D4:2",
+          "act": "✈️"
+        },
+        {
+          "hi": "तारा चमके, राह दिखाए,",
+          "hinglish": "Taara chamke, raah dikhaaye,",
+          "en": "Taara shines to light the way,",
+          "notes": "G4 G4 A4 C5 A4 G4 E4 G4 A4:2",
+          "act": "✨"
+        },
+        {
+          "hi": "नानी हमको गले लगाए!",
+          "hinglish": "Nani humko gale lagaaye!",
+          "en": "Nani hugs us — hip hooray!",
+          "notes": "G4 E4 D4 E4 G4 E4 D4 D4 C4:2",
+          "act": "🤗"
+        }
+      ],
+      "V1": [
+        {
+          "hi": "गाय बोली अम्बा-अम्बा,",
+          "hinglish": "Gaay boli amba-amba,",
+          "en": "The cow said “moo, moo”,",
+          "notes": "C4 E4 G4 E4 F4 A4 G4 G4:2",
+          "act": "🐄"
+        },
+        {
+          "hi": "मुर्गा बोला कुकड़ूँ-कूँ;",
+          "hinglish": "Murga bola kukdoon-koon;",
+          "en": "The rooster crowed “cock-a-doodle-doo”;",
+          "notes": "G4 F4 E4 D4 E4 F4 E4 E4:2",
+          "act": "🐓"
+        },
+        {
+          "hi": "नाना बोले, “आओ बेटा,",
+          "hinglish": "Nana bole, “Aao beta,",
+          "en": "Nana said, “Come here, my dear,",
+          "notes": "C4 E4 G4 A4 C5 B4 A4 G4:2",
+          "act": "👋"
+        },
+        {
+          "hi": "कितना बड़ा हो गया तू!”",
+          "hinglish": "Kitna bada ho gaya tu!”",
+          "en": "Look how big you’ve grown!”",
+          "notes": "A4 G4 F4 E4 D4 E4 C4 C4:2",
+          "act": "🙌"
+        }
+      ],
+      "V2": [
+        {
+          "hi": "गोल-गोल लड्डू मीठे-मीठे,",
+          "hinglish": "Gol-gol laddoo meethe-meethe,",
+          "en": "Round, round laddoos, sweet, sweet laddoos,",
+          "notes": "C4 E4 G4 E4 F4 A4 G4 G4:2",
+          "act": "🟠"
+        },
+        {
+          "hi": "थाली भर के लाईं नानी;",
+          "hinglish": "Thaali bhar ke laayin Nani;",
+          "en": "Nani brought a whole plateful;",
+          "notes": "G4 F4 E4 D4 E4 F4 E4 E4:2",
+          "act": "🍽️"
+        },
+        {
+          "hi": "एक मेरा, एक गुड़िया का,",
+          "hinglish": "Ek mera, ek Gudiya ka,",
+          "en": "One for me, one for Gudiya,",
+          "notes": "C4 E4 G4 A4 C5 B4 A4 G4:2",
+          "act": "🤲"
+        },
+        {
+          "hi": "बाँट के खाना — यही कहानी!",
+          "hinglish": "Baant ke khaana — yahi kahani!",
+          "en": "Sharing — that’s the story!",
+          "notes": "A4 G4 F4 E4 D4 E4 C4 C4:2",
+          "act": "💛"
+        }
+      ],
+      "V3": [
+        {
+          "hi": "ऊपर-ऊपर पतंग उड़ी,",
+          "hinglish": "Upar-upar patang udi,",
+          "en": "Up, up flew the kite,",
+          "notes": "C4 E4 G4 E4 F4 A4 G4 G4:2",
+          "act": "🪁"
+        },
+        {
+          "hi": "नीला-नीला आसमान;",
+          "hinglish": "Neela-neela aasmaan;",
+          "en": "In the big blue sky;",
+          "notes": "G4 F4 E4 D4 E4 F4 E4 E4:2",
+          "act": "🙆"
+        },
+        {
+          "hi": "रात हुई तो चाँद ने झाँका,",
+          "hinglish": "Raat hui to chaand ne jhaanka,",
+          "en": "Night came and the moon peeped in,",
+          "notes": "C4 E4 G4 A4 C5 B4 A4 G4:2",
+          "act": "🌙"
+        },
+        {
+          "hi": "नानी की लोरी, मीठी तान।",
+          "hinglish": "Nani ki lori, meethi taan.",
+          "en": "Nani sang a sweet lullaby.",
+          "notes": "A4 G4 F4 E4 D4 E4 C4 C4:2",
+          "act": "😴"
+        }
+      ]
+    },
+    "order": [
+      "C",
+      "V1",
+      "C",
+      "V2",
+      "C",
+      "V3",
+      "C"
+    ]
+  },
+  "task": {
+    "hi": "आज नानी या दादी को फ़ोन करके बोलो — “नानी, मैं आपसे प्यार करता/करती हूँ!”",
+    "en": "Call Nani or Dadi today and say in Hindi: “Nani, main aapse pyaar karta/karti hoon!” (Nani, I love you!)",
+    "hinglish": "Aaj Nani ya Dadi ko phone karke bolo — “Nani, main aapse pyaar karta/karti hoon!”"
+  },
+  "parents": {
+    "ask": [
+      {
+        "hi": "कहानी में गाय ने क्या खाया?",
+        "en": "What did the cow eat in the story?",
+        "hinglish": "Kahani mein gaay ne kya khaaya?"
+      },
+      {
+        "hi": "आज तुमने किसके साथ कुछ बाँटा?",
+        "en": "Who did you share something with today?",
+        "hinglish": "Aaj tumne kiske saath kuch baanta?"
+      },
+      {
+        "hi": "नानी को फ़ोन पर कौन-से तीन नए शब्द बताओगे?",
+        "en": "Which three new words will you tell Nani on the phone?",
+        "hinglish": "Nani ko phone par kaun-se teen naye shabd bataoge?"
+      }
+    ]
+  }
+}

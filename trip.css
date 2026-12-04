@@ -1,0 +1,83 @@
+/* Taara's Trips player (trip.js). Same look as app.css: its colours, fonts, cards, buttons and motion. */
+
+/* map */
+.tcover { position: relative; border-radius: 28px; overflow: hidden; margin: 0 0 16px; box-shadow: 0 6px 0 rgba(0,0,0,.08), 0 12px 26px rgba(0,0,0,.08); background: #fff; }
+.tcover > img:first-child { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.tstops .lesson { width: 100%; }
+.tstops .lok.tgo { color: var(--orange); }
+.tmode { margin-top: 16px; text-align: center; }
+
+/* story */
+.tscene { position: relative; border-radius: 28px; overflow: hidden; background: #fff; aspect-ratio: 4 / 3; box-shadow: 0 6px 0 rgba(0,0,0,.08), 0 12px 26px rgba(0,0,0,.08); touch-action: pan-y; }
+.tscene > svg { display: block; width: 100%; height: 100%; }
+.tscene.in-r { animation: inR .35s cubic-bezier(.2,.9,.3,1.2); } .tscene.in-l { animation: inL .35s cubic-bezier(.2,.9,.3,1.2); }
+.tscene .hs { cursor: pointer; transform-box: fill-box; transform-origin: 50% 60%; }
+.tscene .hs.hit { animation: boing .45s ease; }
+.tscene .hs.hint { animation: hsHint 1s ease-in-out infinite; }
+.tscene .hs.found { animation: popIn .5s cubic-bezier(.2,.9,.3,1.6); filter: drop-shadow(0 0 6px #FFD43B) drop-shadow(0 0 3px #FFD43B); }
+@keyframes hsHint { 50% { transform: scale(1.08); filter: drop-shadow(0 0 8px #FFD43B); } }
+.tword { position: absolute; transform: translate(-50%, -100%); background: #fff; border: 3px solid var(--orange); border-radius: 20px; padding: 6px 14px; text-align: center; pointer-events: none; animation: popIn .3s cubic-bezier(.2,.9,.3,1.6); box-shadow: 0 4px 12px rgba(0,0,0,.15); white-space: nowrap; }
+.tword b { display: block; font-size: 22px; line-height: 1.2; } .tword small { display: block; color: var(--muted); font-weight: 700; font-size: 15px; }
+.tmiss { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,.35); pointer-events: none; animation: splash .6s ease-out both; }
+
+.ttext { display: flex; gap: 10px; align-items: flex-start; background: #fff; border-radius: 26px; padding: 14px 14px 12px; margin: 14px 0 0; border: 3px solid #FFE3BF; }
+.tt { flex: none; width: 58px; height: 58px; }
+.tlines { flex: 1; min-width: 0; }
+.tmain { margin: 0; font-size: clamp(20px, 5.4vw, 26px); font-weight: 700; line-height: 1.45; color: var(--ink); }
+.tmain .sent { border-radius: 10px; padding: 1px 2px; transition: background .25s; }
+.tmain .sent.on { background: #FFE8CC; box-shadow: 0 0 0 3px #FFE8CC; }
+.tsecond { display: block; width: 100%; text-align: left; margin: 8px 0 0; padding: 6px 0 0; border-top: 2px dashed #FFE3BF; color: var(--muted); font-weight: 600; font-size: 16px; line-height: 1.4; }
+.tparent { margin: 10px 0 0; padding: 12px 14px; border-radius: 20px; background: #F3F0FF; border: 2px solid #D0BFFF; font-family: "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+.tparent[hidden] { display: none; }
+.navb.mid { font-size: 28px; }
+
+/* questions (picture options) */
+.tqopts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.tqopts.two { grid-template-columns: 1fr 1fr; }
+.tqopt { display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 26px; background: #fff; border: 4px solid #FFE3BF; padding: 12px 6px; min-height: 150px; justify-content: center; box-shadow: 0 5px 0 rgba(0,0,0,.06); }
+.tqopt:active { transform: translateY(3px); }
+.tqopt img { width: 100%; max-width: 150px; aspect-ratio: 1; object-fit: contain; }
+.tqopt b { font-size: 18px; }
+.tqopt.yes { background: #D3F9D8; border-color: #51CF66; animation: boing .45s ease; }
+.tqopt.wig { animation: wig .4s ease; }
+.tqopt.hint { border-color: var(--orange); animation: hsHint 1s ease-in-out infinite; }
+@keyframes wig { 25% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-3deg); } }
+
+/* song */
+.tsong { display: flex; flex-direction: column; gap: 12px; margin: 0 0 16px; }
+.sline { display: flex; gap: 10px; align-items: center; margin: 0; padding: 10px 14px; border-radius: 20px; background: #fff; border: 3px solid transparent; transition: transform .2s, border-color .2s, background .2s; }
+.sline.on { border-color: var(--orange); background: #FFE8CC; transform: scale(1.03); }
+.sline.on .sact { animation: bob .6s ease-in-out infinite; }
+.sact { font-size: 28px; flex: none; width: 36px; text-align: center; }
+.stx { font-size: 19px; font-weight: 700; line-height: 1.35; }
+.stx small { display: block; color: var(--muted); font-weight: 600; font-size: 14px; }
+.tsongnav { display: flex; gap: 12px; margin: 0 0 16px; }
+.spart { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 26px; background: rgba(255,255,255,.5); }
+.spart.chorus { background: #FFF4E0; border: 2px dashed #FFD8A8; }
+.btn.ghost.on { background: #E7F5FF; color: #1C7ED6; }
+
+/* words */
+.twords { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 18px; }
+@media (min-width: 620px) { .twords { grid-template-columns: repeat(3, 1fr); } }
+.tw { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fff; border-radius: 26px; padding: 12px 8px 10px; border: 4px solid var(--cc); box-shadow: 0 5px 0 var(--cc); }
+.tw img { width: 88px; height: 88px; object-fit: contain; }
+.tw b { font-size: 22px; line-height: 1.2; } .tw small { color: var(--muted); font-weight: 700; font-size: 15px; }
+.tw i { position: absolute; top: 6px; right: 10px; font-style: normal; font-size: 18px; }
+.tw.boing { animation: boing .45s ease; }
+.tfindgo { width: 100%; }
+.tfq { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.tfT { width: 48px; height: 48px; flex: none; }
+
+/* end */
+.tsticker { text-align: center; margin: 0 0 14px; }
+.tstk { width: 170px; height: 170px; animation: popIn .6s cubic-bezier(.2,.9,.3,1.6); filter: drop-shadow(0 8px 10px rgba(0,0,0,.15)); }
+.tsticker .sub { margin: 4px 0 0; }
+.ttask .tok { color: #5C940D; font-weight: 800; }
+.ttask .btn { width: 100%; }
+.tparents summary { font-weight: 800; font-size: 20px; cursor: pointer; }
+.tparents h3 { margin: 14px 0 6px; font-size: 17px; }
+.tparents .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tparents ul { margin: 0; padding-left: 20px; font-family: "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif; font-size: 15px; line-height: 1.6; }
+.tbye { text-align: center; margin: 18px 0 0; }
+.tbyeT { width: 96px; height: 96px; animation: float 4s ease-in-out infinite; }
+.tbye p { margin: 4px 0 0; color: var(--muted); font-weight: 700; font-size: 17px; }

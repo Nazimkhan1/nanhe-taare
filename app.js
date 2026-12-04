@@ -173,8 +173,8 @@
       ['🌟', N('स्टिकर एल्बम', 'Sticker album', 'Sticker album', 'স্টিকার অ্যালবাম')], ['📜', N('सर्टिफ़िकेट', 'Certificate', 'Certificate', 'সার্টিফিকেট')]] },
     // World-wide plan (KIDS-APP-PLAN §10–§12, 2 Dec 2026): new sections, placeholders (🌱) until each is built.
     { id: 'yatra', e: '🧳', c: 1, n: N('तारा की यात्रा', 'Taara’s Trips', 'Taara ki Yatra', 'তারার ভ্রমণ'), s: N('हर महीने नई सैर', 'A new trip every month', 'Har mahine nayi sair', 'প্রতি মাসে নতুন ভ্রমণ'), items: [
-      ['🏡', N('गाँव की सैर', 'Village visit', 'Gaon ki sair', 'গ্রামে বেড়ানো')], ['🎡', N('मेला', 'The fair', 'Mela', 'মেলা')], ['🚂', N('रेल का सफ़र', 'Train journey', 'Rail ka safar', 'রেলগাড়িতে যাত্রা')],
-      ['🌧️', N('बारिश का दिन', 'Rainy day', 'Baarish ka din', 'বৃষ্টির দিন')], ['❄️', N('बर्फ़ में दिवाली', 'Diwali in the snow', 'Barf mein Diwali', 'বরফে দিওয়ালি')], ['👵', N('नानी का घर', 'Nani’s house', 'Nani ka ghar', 'মামাবাড়ি')],
+      ['👵', N('तारा चली नानी के घर', 'Taara goes to Nani’s', 'Taara chali Nani ke ghar', 'তারা চলল নানির বাড়ি'), '', 'yatra/nani'], ['🏡', N('गाँव की सैर', 'Village visit', 'Gaon ki sair', 'গ্রামে বেড়ানো')], ['🎡', N('मेला', 'The fair', 'Mela', 'মেলা')], ['🚂', N('रेल का सफ़र', 'Train journey', 'Rail ka safar', 'রেলগাড়িতে যাত্রা')],
+      ['🌧️', N('बारिश का दिन', 'Rainy day', 'Baarish ka din', 'বৃষ্টির দিন')], ['❄️', N('बर्फ़ में दिवाली', 'Diwali in the snow', 'Barf mein Diwali', 'বরফে দিওয়ালি')],
       ['🌊', N('समुद्र किनारे', 'At the seaside', 'Samundar kinare', 'সমুদ্রের ধারে')], ['🌳', N('जंगल सफ़ारी', 'Jungle safari', 'Jungle safari', 'জঙ্গল সাফারি')]] },
     { id: 'bhasha', e: '🗣️', c: 4, n: N('भाषाएँ', 'Languages', 'Bhashayein', 'ভাষা'), s: N('अपनी और नई भाषाएँ', 'Home and new languages', 'Apni aur nayi bhashayein', 'নিজের আর নতুন ভাষা'), items: [ // 4th field = live route
       ['अ', N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), '', 'hindi'], ['অ', N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা')], ['ا ب', N('उर्दू', 'Urdu', 'Urdu', 'উর্দু')],
@@ -279,18 +279,21 @@
 
   // voice (Web Speech; a female voice where the phone has one)
   const FEMALE = /lekha|piya|veena|tara|kalpana|swara|heera|neerja|google (हिन्दी|বাংলা)|female/i;
-  const say = (text) => {
-    if (!settings().sound || !('speechSynthesis' in window) || !text) return;
+  const say = (text, o = {}) => { // o.lang: 'hi' | 'en' | 'bn' to pick the voice; o.onend runs when it finishes (or at once with no voice)
+    const done = () => { if (o.onend) o.onend(); };
+    if (!settings().sound || !('speechSynthesis' in window) || !text) { if (o.onend) setTimeout(done, 600); return; }
     try {
-      const want = VOICE_LANG[lang];
+      const want = o.lang ? VOICE_LANG[o.lang] : VOICE_LANG[lang];
       const vs = speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(want.slice(0, 2)));
       const v = vs.find((x) => x.lang.replace('_', '-') === want && FEMALE.test(x.name)) || vs.find((x) => FEMALE.test(x.name)) || vs.find((x) => x.lang.replace('_', '-') === want) || vs[0];
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = v ? v.lang : want; if (v) u.voice = v; u.rate = 0.85; u.pitch = 1.1;
+      if (o.onend) { let fired = false; const once = () => { if (!fired) { fired = true; done(); } }; u.onend = once; u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') once(); }; }
       speechSynthesis.speak(u);
-    } catch (e) { /* no voice */ }
+    } catch (e) { done(); }
   };
+  const stopSay = () => { try { speechSynthesis.cancel(); } catch (e) { /* none */ } };
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
 
   // ---- stars: one for coming each day (real stars come with the games in later phases)
@@ -800,17 +803,29 @@
     if (navStack.length && navStack[navStack.length - 1] === curHash()) navStack.pop();
     if (r !== 'seekho' || !subRoute()) stopCard();
     if (r !== 'hindi' || !subRoute()) stopLesson();
+    if (r !== 'yatra' || !subRoute()) stopTrip();
     if (r === 'welcome') renderWelcome();
     else if (r === 'ghar') renderGhar();
     else if (r === 'mummy-papa') renderParents();
     else if (r === 'seekho' && subRoute()) renderCards(subRoute());
     else if (r === 'hindi') { if (subRoute()) renderLesson(subRoute()); else renderHindiHub(); }
     else if (r === 'rang') { if (subRoute()) renderBoard(subRoute()); else renderRangHub(); }
+    else if (r === 'yatra' && subRoute()) renderTrip();
     else renderSection(SCREENS.find((s) => s.id === r));
     renderAbout();
     renderNav(r);
     window.scrollTo(0, 0);
   }
+
+  // ---- Taara's Trips: trip.js is loaded only when a trip opens; it gets a small API and draws inside #trip
+  let tripMod = null;
+  const stopTrip = () => { if (tripMod) tripMod.unmount(); };
+  const TRIP_API = { say, stopSay, tone, pop, chime, toast, store, addStar, profile, settings, esc, taaraFace, lang: () => lang, up: (to) => up(to) };
+  const renderTrip = () => {
+    $app.innerHTML = '<div id="trip"></div>';
+    const el = document.getElementById('trip'); const parts = location.hash.slice(1).split('/');
+    import('./trip.js?v=1').then((m) => { tripMod = m; if (el.isConnected) m.mount(TRIP_API, el, parts[1], parts[2] || ''); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+  };
 
   const go = (id) => { navStack.push(curHash()); location.hash = id; };
   const up = (to) => { const h = `#${to}`; if (navStack.length && navStack[navStack.length - 1] === h) history.back(); else location.replace(h); };
@@ -818,6 +833,7 @@
   const setLang = (l) => { lang = l; store.set('nt-lang', l); const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(history.state, '', u); };
 
   $app.addEventListener('click', (ev) => {
+    if (ev.target.closest('#trip')) return; // the trip player handles its own taps
     const b = ev.target.closest('button'); if (!b) return;
     const d = b.dataset; const r = route();
     pop();
