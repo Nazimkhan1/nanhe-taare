@@ -343,7 +343,7 @@
         <div class="wnav"><button class="btn ghost" data-w="back">${esc(t('back'))}</button><button class="btn" data-w="done">${esc(t('start'))}</button></div>`;
     }
     $app.innerHTML = `<div class="bar"><span class="brand"><img src="icons/taara.svg" alt="" width="44" height="44">${esc(t('app'))}</span><button class="starpill" data-w="skip">${esc(t('skip'))} ⏭</button></div>
-      <button class="taara" data-act="taara" aria-label="Taara"><img src="icons/taara.svg" alt=""></button>
+      <button class="taara" data-act="taara" aria-label="Taara"><img src="img/taara/taara-happy.svg" alt=""></button>
       <div class="wbox">${body}${dots}</div>`;
   };
 
@@ -367,7 +367,7 @@
     dailyStar();
     const p = profile() || {};
     const name = p.name ? `, ${p.name}` : '';
-    $app.innerHTML = `<button class="taara" data-act="taara" aria-label="Taara"><img src="icons/taara.svg" alt=""></button>
+    $app.innerHTML = `<button class="taara" data-act="taara" aria-label="Taara"><img src="img/taara/taara-happy.svg" alt=""></button>
       <p class="hello">${esc(t('hello'))}${esc(name)}! ${p.av || '👋'}</p>
       <p class="sub">${esc(t('helloSub'))}</p>
       ${learnLangs().includes('hi') && p.age !== '2–3' ? `<button class="hbanner" data-go="hindi"><span class="hb-l" aria-hidden="true">अ आ</span><span class="hb-t"><b>${esc(t('hTitle'))}</b><small>${esc(t('hBanner'))}</small></span><span class="hb-p">${hindiDone()}/9 ✓</span></button>` : ''}
@@ -554,7 +554,7 @@
     chime(); say(speakText(T.setDoneSay));
     const box = document.getElementById('done'); box.hidden = false;
     box.innerHTML = `<div class="donebox"><div class="burst" aria-hidden="true">${'⭐🌟✨🎉⭐🌟✨🎈'.match(/\p{Extended_Pictographic}/gu).map((x, j) => `<i style="--a:${j * 45}deg">${x}</i>`).join('')}</div>
-      <img class="doneTaara" src="icons/taara.svg" alt=""><h2>${esc(t('setDone'))}</h2>${p.name ? `<p class="sub">${esc(p.name)} ${p.av || ''}</p>` : ''}
+      <img class="doneTaara" src="img/taara/taara-jump.svg" alt=""><h2>${esc(t('setDone'))}</h2>${p.name ? `<p class="sub">${esc(p.name)} ${p.av || ''}</p>` : ''}
       ${firstToday ? '<p class="plus">+1 ⭐</p>' : ''}<div class="wnav"><button class="btn ghost" data-card="again">${esc(t('again'))}</button><button class="btn" data-card="other">${esc(t('otherSet'))}</button></div></div>`;
   };
   const cardAct = (a) => {
@@ -571,6 +571,8 @@
   $app.addEventListener('touchend', (e) => { if (sx == null || !les || les.quiz || !e.target.closest('.hcard')) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) { pop(); hAct(dx < 0 ? 'next' : 'prev'); } }, { passive: true });
   $app.addEventListener('touchend', (e) => { if (sx == null || !card) { if (!les) sx = null; return; } const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { pop(); cardAct(dx < 0 ? 'next' : 'prev'); } }, { passive: true });
 
+  // Taara's faces (img/taara, scripts/gen-taara.mjs): show one for a moment, then back to happy. Errors get 'curious', never 'sad' (plan §17.3.5).
+  const taaraFace = (img, face, ms = 0) => { if (!img) return; img.src = `img/taara/taara-${face}.svg`; clearTimeout(img._t); if (ms) img._t = setTimeout(() => { img.src = 'img/taara/taara-happy.svg'; }, ms); };
   // ---- Learn Hindi track (data/hindi.json, recorded Hindi voice in audio/hi): lesson cards → "listen and pick" quiz
   let HINDI = null; let les = null; let hclip = null;
   const hprog = () => store.get('nt-hindi', {});
@@ -617,7 +619,7 @@
     const others = les.l.cards.filter((x) => x.d !== c.d).sort(() => Math.random() - 0.5).slice(0, 2);
     const opts = [c, ...others].sort(() => Math.random() - 0.5);
     q.miss = false;
-    document.getElementById('hbox').innerHTML = `<p class="hstep">${esc(t('hQuiz'))} · ${q.n + 1}/${q.order.length}</p>
+    document.getElementById('hbox').innerHTML = `<img class="qtaara" id="qtaara" src="img/taara/taara-happy.svg" alt=""><p class="hstep">${esc(t('hQuiz'))} · ${q.n + 1}/${q.order.length}</p>
       <button class="qhear" data-hc="qplay">🔊 ${esc(t('hQuizQ'))}</button>
       <div class="qopts">${opts.map((o) => `<button class="qopt" data-hq="${esc(o.d)}">${esc(o.d)}</button>`).join('')}</div>`;
     document.getElementById('hnav').innerHTML = '';
@@ -625,9 +627,9 @@
   };
   const answerQ = (b, d) => {
     const q = les.quiz; const c = q.order[q.n];
-    if (d !== c.d) { q.miss = true; b.classList.add('no'); tone([[220, 0.18]]); toast(t('hTry')); setTimeout(() => hplay(c), 400); return; }
+    if (d !== c.d) { q.miss = true; taaraFace(document.getElementById('qtaara'), 'curious', 1500); b.classList.add('no'); tone([[220, 0.18]]); toast(t('hTry')); setTimeout(() => hplay(c), 400); return; }
     if (!q.miss) q.right++;
-    b.classList.add('yes'); chime(); toast(t('hRight'));
+    b.classList.add('yes'); taaraFace(document.getElementById('qtaara'), 'laugh'); chime(); toast(t('hRight'));
     setTimeout(() => { if (!les || !les.quiz) return; q.n++; if (q.n < q.order.length) drawQ(); else finishLesson(); }, 900);
   };
   const finishLesson = () => {
@@ -639,7 +641,7 @@
     say(speakText(T.setDoneSay));
     const p = profile() || {}; const box = document.getElementById('done'); box.hidden = false;
     box.innerHTML = `<div class="donebox"><div class="burst" aria-hidden="true">${'⭐🌟✨🎉⭐🌟✨🎈'.match(/\p{Extended_Pictographic}/gu).map((x, j) => `<i style="--a:${j * 45}deg">${x}</i>`).join('')}</div>
-      <img class="doneTaara" src="icons/taara.svg" alt=""><h2>${esc(t('setDone'))}</h2>${p.name ? `<p class="sub">${esc(p.name)} ${p.av || ''}</p>` : ''}
+      <img class="doneTaara" src="img/taara/taara-jump.svg" alt=""><h2>${esc(t('setDone'))}</h2>${p.name ? `<p class="sub">${esc(p.name)} ${p.av || ''}</p>` : ''}
       <p class="sub">${esc(t('hScore').replace('{k}', quiz.right).replace('{n}', quiz.order.length))}</p>${plus ? `<p class="plus">+${plus} ⭐</p>` : ''}
       <div class="wnav"><button class="btn ghost" data-hc="again">${esc(t('again'))}</button><button class="btn" data-hc="hub">📚 ${esc(t('hTitle'))}</button></div></div>`;
   };
@@ -835,7 +837,7 @@
     if (d.act === 'speak' && r === 'hindi') { if (les) hAct(les.quiz ? 'qplay' : 'tap'); else say(speakText(T.hTitle)); return; }
     if (d.act === 'speak' && r === 'rang') { const pc = subRoute() && PICS().find((x) => x[0] === subRoute()); say(pc ? speakText(pc[1]) : speakText(T.rangPick)); return; }
     if (d.act === 'speak') { const s = SCREENS.find((x) => x.id === r); say(s ? `${speakText(s.n)}. ${speakText(s.s)}` : speakText(T.lockTitle)); return; }
-    if (d.act === 'taara') { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); chime(); say(speakText(T.taaraHi)); return; }
+    if (d.act === 'taara') { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); taaraFace(b.querySelector('img'), 'laugh', 1400); chime(); say(speakText(T.taaraHi)); return; }
     // welcome
     if (d.lang) { setLang(d.lang); say(LNAME[d.lang]); render(); return; }
     if (d.av) { wDraft.av = d.av; const nm = document.getElementById('nm'); if (nm) wDraft.name = nm.value; render(); return; }
