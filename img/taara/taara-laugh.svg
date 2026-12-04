@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Taara — Laughing"><title>Taara — Laughing</title><g>
+<polygon points="120.0,42.0 147.6,90.0 201.8,101.4 164.7,142.5 170.5,197.6 120.0,175.0 69.5,197.6 75.3,142.5 38.2,101.4 92.4,90.0" fill="#E89A0C" stroke="#E89A0C" stroke-width="24" stroke-linejoin="round"/>
+<polygon points="120.0,42.0 147.6,90.0 201.8,101.4 164.7,142.5 170.5,197.6 120.0,175.0 69.5,197.6 75.3,142.5 38.2,101.4 92.4,90.0" fill="#FFC93C" stroke="#FFC93C" stroke-width="15" stroke-linejoin="round"/>
+<ellipse cx="96" cy="98" rx="13" ry="8" fill="#FFE7A3" transform="rotate(-30 96 98)" opacity=".9"/>
+<path d="M96 132 Q104 120 112 132" fill="none" stroke="#3B2A1A" stroke-width="4" stroke-linecap="round"/><path d="M128 132 Q136 120 144 132" fill="none" stroke="#3B2A1A" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="148" rx="9" ry="5.5" fill="#FF8FA3" opacity=".75"/><ellipse cx="154" cy="148" rx="9" ry="5.5" fill="#FF8FA3" opacity=".75"/><path d="M104 145 Q120 147 136 145 Q134 170 120 170 Q106 170 104 145 Z" fill="#3B2A1A" stroke="#3B2A1A" stroke-width="2" stroke-linejoin="round"/><path d="M110 162 Q120 156 130 162 Q127 169 120 169 Q113 169 110 162 Z" fill="#FF6B6B"/>
+</g></svg>

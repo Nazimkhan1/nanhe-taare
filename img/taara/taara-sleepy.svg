@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Taara — Sleepy"><title>Taara — Sleepy</title><g>
+<polygon points="120.0,42.0 147.6,90.0 201.8,101.4 164.7,142.5 170.5,197.6 120.0,175.0 69.5,197.6 75.3,142.5 38.2,101.4 92.4,90.0" fill="#E89A0C" stroke="#E89A0C" stroke-width="24" stroke-linejoin="round"/>
+<polygon points="120.0,42.0 147.6,90.0 201.8,101.4 164.7,142.5 170.5,197.6 120.0,175.0 69.5,197.6 75.3,142.5 38.2,101.4 92.4,90.0" fill="#FFC93C" stroke="#FFC93C" stroke-width="15" stroke-linejoin="round"/>
+<ellipse cx="96" cy="98" rx="13" ry="8" fill="#FFE7A3" transform="rotate(-30 96 98)" opacity=".9"/>
+<path d="M96 128 Q104 136 112 128" fill="none" stroke="#3B2A1A" stroke-width="4" stroke-linecap="round"/><path d="M128 128 Q136 136 144 128" fill="none" stroke="#3B2A1A" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="148" rx="9" ry="5.5" fill="#FF8FA3" opacity=".75"/><ellipse cx="154" cy="148" rx="9" ry="5.5" fill="#FF8FA3" opacity=".75"/><ellipse cx="120" cy="155" rx="9" ry="11" fill="#3B2A1A"/><ellipse cx="120" cy="160" rx="5.5" ry="4.5" fill="#FF6B6B"/>
+</g></svg>
