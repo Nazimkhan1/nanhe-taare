@@ -384,7 +384,7 @@
       const st = stars();
       extra = `<div class="stats"><div class="stat"><b>${todayStars()}</b><span>${esc(t('sToday'))}</span></div><div class="stat"><b>${st.total}</b><span>${esc(t('sTotal'))}</span></div><div class="stat"><b>${streakNow()}</b><span>${esc(t('sStreak'))}</span></div></div>`;
     }
-    $app.innerHTML = `${secHead(pick(s.n))}${extra}<p class="sub">${esc(s.live ? t('pickSet') : t('soon'))}</p>
+    $app.innerHTML = `${secHead(pick(s.n))}${extra}<p class="sub">${esc(s.live || s.items.some((it) => it[3]) ? t('pickSet') : t('soon'))}</p>
       <div class="tiles">${s.items.map(([e, n, slug, to], k) => (s.live && !setVisible(slug) ? '' : tile(e, pick(n), s.live && seen()[slug] ? '⭐' : '', `c${(s.c + k) % 6}`, s.live ? `data-set="${slug}" data-k="${k}"` : to ? `data-go="${to}"` : `data-item="${k}"`, !s.live && !to))).join('')}</div>${footNote()}`;
   };
 
