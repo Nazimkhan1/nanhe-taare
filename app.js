@@ -89,8 +89,7 @@
     ageUp: ['एक साल हो गया! क्या बच्चा अब {A} साल का है?', 'It has been a year! Is your child {A} now?', 'Ek saal ho gaya! Kya bachcha ab {A} saal ka hai?', 'এক বছর হয়ে গেল! শিশুর বয়স কি এখন {A}?'],
     ageUpBtn: ['हाँ, {A} कर दें', 'Yes, move to {A}', 'Haan, {A} kar dein', 'হ্যাঁ, {A} করে দিন'],
     pSoonH: ['मम्मी-पापा के लिए जल्द', 'Coming for parents', 'Mummy-Papa ke liye jald', 'মা-বাবার জন্য শিগগির'],
-    pSoonL: [['👶 गोदी मोड (18 महीने+, आपके साथ): छूकर देखो, जानवरों की आवाज़, लोरी', '👶 Lap mode (18 months+, with you): touch and see, animal sounds, lullabies', '👶 Godi mode (18 mahine+, aapke saath): chhoo kar dekho, janwaron ki awaaz, lori', '👶 কোলের মোড (১৮ মাস+, আপনার সঙ্গে): ছুঁয়ে দেখো, পশুর ডাক, ঘুমপাড়ানি গান'],
-      ['🎁 तोहफ़े में Plus: नाना-नानी या रिश्तेदार बच्चे को साल भर का Plus दे सकें', '🎁 Gift Plus: grandparents or relatives can give a child a year of Plus', '🎁 Gift Plus: Nana-Nani ya rishtedaar bachche ko saal bhar ka Plus de sakein', '🎁 উপহারে Plus: দাদু-দিদা বা আত্মীয়রা শিশুকে এক বছরের Plus দিতে পারবেন'],
+    pSoonL: [['🎁 तोहफ़े में Plus: नाना-नानी या रिश्तेदार बच्चे को साल भर का Plus दे सकें', '🎁 Gift Plus: grandparents or relatives can give a child a year of Plus', '🎁 Gift Plus: Nana-Nani ya rishtedaar bachche ko saal bhar ka Plus de sakein', '🎁 উপহারে Plus: দাদু-দিদা বা আত্মীয়রা শিশুকে এক বছরের Plus দিতে পারবেন'],
       ['🗣️ उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम सीखना', '🗣️ Learn Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam', '🗣️ Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam seekhna', '🗣️ উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম শেখা']],
     pTime: ['खेलने का समय', 'Play time', 'Khelne ka samay', 'খেলার সময়'],
     pTimeP: ['इतने मिनट लगातार खेलने के बाद तारा प्यार से "आराम का समय 😴" कहेगी। आगे खेलने के लिए मम्मी-पापा का सवाल हल करना होगा।', 'After this many minutes in a row, Taara gently says "rest time 😴". To keep playing, a grown-up answers the parent question.', 'Itne minute lagaataar khelne ke baad Taara pyaar se "aaram ka time 😴" kahegi. Aage khelne ke liye Mummy-Papa ka sawaal hal karna hoga.', 'এত মিনিট টানা খেলার পর তারা আদর করে বলবে "বিশ্রামের সময় 😴"। আরও খেলতে বড়দের প্রশ্নের উত্তর দিতে হবে।'],
@@ -107,6 +106,13 @@
     pInstalled: ['✅ ऐप फ़ोन पर लगा हुआ है', '✅ The app is installed', '✅ App phone par laga hua hai', '✅ অ্যাপটি ফোনে বসানো আছে'],
     pPrivacy: ['निजता', 'Privacy', 'Privacy', 'গোপনীয়তা'],
     pPrivacyP: ['लॉग-इन ज़रूरी नहीं, इस ऐप में कोई विज्ञापन नहीं। बिना लॉग-इन बच्चे का नाम, उम्र और तारे सिर्फ़ इसी फ़ोन में रहते हैं। मम्मी-पापा चाहें तो Google से लॉग-इन करके सिर्फ़ प्रगति अपने खाते में सेव कर सकते हैं, और कभी भी मिटा सकते हैं। बच्चों वाले हिस्से में बाहर का कोई लिंक नहीं है।', "Login is optional and there are no ads in this app. Without login the child's name, age and stars stay only on this phone. Parents may log in with Google to save just the progress to their own account, and can delete it any time. The children's part has no links that leave the app.", 'Login zaroori nahi, is app mein koi ad nahi. Bina login bachche ka naam, umar aur taare sirf isi phone mein rehte hain. Mummy-Papa chahein to Google se login karke sirf pragati apne account mein save kar sakte hain, aur kabhi bhi mita sakte hain. Bachchon wale hisse mein bahar ka koi link nahi hai.', 'লগইন জরুরি নয়, এই অ্যাপে কোনো বিজ্ঞাপন নেই। লগইন ছাড়া শিশুর নাম, বয়স আর তারা শুধু এই ফোনেই থাকে। মা-বাবা চাইলে Google দিয়ে লগইন করে শুধু অগ্রগতি নিজের অ্যাকাউন্টে সেভ করতে পারেন, যখন খুশি মুছতে পারেন। শিশুদের অংশে বাইরের কোনো লিংক নেই।'],
+    godiH: ['👶 गोदी मोड (18 महीने+)', '👶 Lap mode (18 months+)', '👶 Godi mode (18 mahine+)', '👶 কোলের মোড (১৮ মাস+)'],
+    godiP: ['छोटे बच्चे के लिए आपकी गोदी में: बस छूओ और देखो, जानवरों की आवाज़, लोरी। कोई मेन्यू नहीं, बाहर निकलने पर आपका सवाल।', 'For the littlest, on your lap: just touch and see, animal sounds, lullabies. No menus; leaving asks your question.', 'Chhote bachche ke liye aapki godi mein: bas chhoo aur dekho, janwaron ki awaaz, lori. Koi menu nahi, bahar nikalne par aapka sawaal.', 'সবচেয়ে ছোটদের জন্য আপনার কোলে: শুধু ছুঁয়ে দেখো, পশুর ডাক, ঘুমপাড়ানি গান। কোনো মেনু নেই, বেরোতে আপনার প্রশ্ন।'],
+    godiOpen: ['👶 गोदी मोड खोलें', '👶 Open lap mode', '👶 Godi mode kholein', '👶 কোলের মোড খুলুন'],
+    godiTouch: ['छूओ', 'Touch', 'Chhoo', 'ছোঁও'],
+    godiAnimals: ['जानवर', 'Animals', 'Janwar', 'পশু'],
+    godiLori: ['लोरी', 'Lullaby', 'Lori', 'ঘুমপাড়ানি'],
+    godiTap: ['कहीं भी छूओ!', 'Touch anywhere!', 'Kahin bhi chhoo!', 'যেখানে খুশি ছোঁও!'],
     gpH: ['🏡 आज घर पर करो (2 मिनट, फ़ोन के बिना)', '🏡 Today at home (2 minutes, no phone)', '🏡 Aaj ghar par karo (2 minute, phone ke bina)', '🏡 আজ বাড়িতে করো (২ মিনিট, ফোন ছাড়া)'],
     gpNext: ['🔁 दूसरा खेल', '🔁 Another game', '🔁 Doosra khel', '🔁 অন্য খেলা'],
     gpPrint: ['🖨️ इस हफ़्ते का A4 कार्ड', "🖨️ This week's A4 card", '🖨️ Is hafte ka A4 card', '🖨️ এই সপ্তাহের A4 কার্ড'],
@@ -544,6 +550,7 @@
     $app.innerHTML = `${secHead(t('lockTitle'))}
       ${weekPanel()}
       ${gpPanel()}
+      ${godiPanel()}
       ${cloudPanel()}
       <div class="panel"><h3>🌐 ${esc(t('pLang'))}</h3><div class="row">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-plang="${l}">${esc(LNAME[l])}</button>`).join('')}</div></div>
       <div class="panel"><h3>🧒 ${esc(t('pKids'))}</h3>${kids().map((k) => { const q = k.p || {}; return `<div class="kidline${k.i === KID ? ' on' : ''}"><span class="kidav">${q.av || '🧒'}</span><span class="kidtx"><b>${esc(q.name || '—')}</b><small>${q.age ? `${esc(q.age)} ${esc(t('years'))} · ` : ''}⭐ ${(store.kidGet(k.i, 'nt-stars', {}) || {}).total || 0}${k.i === KID ? ` · ${esc(t('kidNow'))}` : ''}</small></span>${k.i === KID ? `<button class="choice" data-act="edit">✏️</button>` : `<button class="choice" data-kid="${k.i}">${esc(t('kidUse'))}</button>`}${k.i ? `<button class="choice danger" data-kiddel="${k.i}" aria-label="${esc(t('kidDel'))}">🗑️</button>` : ''}</div>`; }).join('')}
@@ -590,6 +597,50 @@
     window.addEventListener('afterprint', done);
     setTimeout(() => window.print(), 300);
   };
+  // ---- Godi mode (lap mode, 18 months+): one big thing on the screen, no menus; leaving asks the parent question
+  const GODI_ANIMALS = [
+    ['🐄', N('गाय', 'Cow', 'Gaay', 'গরু'), N('मूँ… मूँ…', 'Moo, moo!', 'Moo… moo…', 'হাম্বা… হাম্বা…')],
+    ['🐕', N('कुत्ता', 'Dog', 'Kutta', 'কুকুর'), N('भौं भौं!', 'Woof woof!', 'Bhau bhau!', 'ঘেউ ঘেউ!')],
+    ['🐈', N('बिल्ली', 'Cat', 'Billi', 'বিড়াল'), N('म्याऊँ!', 'Meow!', 'Myaaun!', 'মিয়াও!')],
+    ['🐐', N('बकरी', 'Goat', 'Bakri', 'ছাগল'), N('मैं… मैं…', 'Maa… maa…', 'Main… main…', 'ম্যা… ম্যা…')],
+    ['🦆', N('बत्तख', 'Duck', 'Battakh', 'হাঁস'), N('क्वैक क्वैक!', 'Quack quack!', 'Quack quack!', 'প্যাঁক প্যাঁক!')],
+    ['🐓', N('मुर्ग़ा', 'Rooster', 'Murga', 'মোরগ'), N('कुकड़ूँ कूँ!', 'Cock-a-doodle-doo!', 'Kukdoon koon!', 'কোঁকর কোঁ!')],
+    ['🦁', N('शेर', 'Lion', 'Sher', 'সিংহ'), N('ग्र्र्र्र!', 'Roar!', 'Grrrr!', 'হালুম!')],
+    ['🐸', N('मेंढक', 'Frog', 'Mendhak', 'ব্যাঙ'), N('टर्र टर्र!', 'Ribbit ribbit!', 'Tarr tarr!', 'ঘ্যাঙর ঘ্যাং!')],
+    ['🐦', N('चिड़िया', 'Bird', 'Chidiya', 'পাখি'), N('चीं चीं!', 'Tweet tweet!', 'Cheen cheen!', 'কিচিরমিচির!')],
+    ['🐝', N('मधुमक्खी', 'Bee', 'Madhumakkhi', 'মৌমাছি'), N('भिन् भिन्!', 'Buzz buzz!', 'Bhin bhin!', 'ভন ভন!')],
+  ];
+  let godiMode = 'touch'; let godiI = 0;
+  const PENTA = [523, 587, 659, 784, 880, 1047, 1175, 1319];
+  const renderGodi = () => {
+    const tabs = [['touch', '🌈', 'godiTouch'], ['animals', '🐄', 'godiAnimals'], ['lori', '🌙', 'godiLori']];
+    const a = GODI_ANIMALS[godiI % GODI_ANIMALS.length];
+    $app.innerHTML = `<div class="godi ${godiMode}" id="godi">
+      <div class="godibar">${tabs.map(([m, e, k]) => `<button class="godit${m === godiMode ? ' on' : ''}" data-godi="${m}" aria-label="${esc(t(k))}">${e}</button>`).join('')}<button class="godix" data-godi="exit" aria-label="✕">🔒</button></div>
+      ${godiMode === 'animals' ? `<button class="godian" data-godi="animal"><span class="godiem">${a[0]}</span><b>${esc(pick(a[1]))}</b><i>${esc(pick(a[2]))}</i></button>` : `<p class="goditap">${esc(t('godiTap'))}</p>`}</div>`;
+  };
+  const godiTouch = (e) => {
+    const box = document.getElementById('godi'); if (!box || godiMode !== 'touch' || e.target.closest('.godibar')) return;
+    const b = box.getBoundingClientRect(); const k = Math.floor(Math.random() * 8);
+    const sp = document.createElement('i'); sp.className = 'godisp'; sp.textContent = ['⭐', '🌟', '🌸', '🎈', '💖', '🌈', '🦋', '🍭'][k];
+    sp.style.cssText = `left:${e.clientX - b.left}px;top:${e.clientY - b.top}px;--r:${Math.round(Math.random() * 60 - 30)}deg`;
+    box.appendChild(sp); setTimeout(() => sp.remove(), 1600);
+    box.style.setProperty('--h', `${Math.round(Math.random() * 360)}`);
+    tone([[PENTA[Math.floor((1 - (e.clientY - b.top) / b.height) * 7.99)] || 659, 0.22]]);
+    const tip = box.querySelector('.goditap'); if (tip) tip.remove();
+  };
+  const godiAct = (m) => {
+    if (m === 'exit') { askGate(() => { godiMode = 'touch'; unlocked = true; go('mummy-papa'); }); return; }
+    if (m === 'lori') { go('sona/lori'); return; }
+    if (m === 'animal') {
+      const a = GODI_ANIMALS[godiI % GODI_ANIMALS.length]; const el = document.querySelector('.godian');
+      if (el && el.classList.contains('said')) { godiI += 1; renderGodi(); const n = GODI_ANIMALS[godiI % GODI_ANIMALS.length]; say(speakText(n[1])); return; }
+      if (el) el.classList.add('said'); chime(); say(`${speakText(a[1])}. ${speakText(a[2])}`); return;
+    }
+    godiMode = m; renderGodi(); if (m === 'animals') say(speakText(GODI_ANIMALS[godiI % GODI_ANIMALS.length][1]));
+  };
+  $app.addEventListener('pointerdown', godiTouch);
+  const godiPanel = () => `<div class="panel"><h3>${esc(t('godiH'))}</h3><p>${esc(t('godiP'))}</p><div class="row"><button class="choice on" data-go="godi">${esc(t('godiOpen'))}</button></div></div>`;
   const weekPanel = () => {
     const L = store.get('nt-log', {}); const key = (dt) => `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
     const days = Array.from({ length: 14 }, (_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - 13 + i); return { dt, x: L[key(dt)] || { m: 0, s: 0, a: {} } }; });
@@ -973,7 +1024,7 @@
     if (d.hl) { setLang(d.hl); say(LNAME[d.hl]); render(); }
   });
   const renderNav = (r) => {
-    const show = r !== 'welcome' && !subRoute();
+    const show = r !== 'welcome' && r !== 'godi' && !subRoute();
     $nav.hidden = !show; $top.hidden = !show; document.body.classList.toggle('hasnav', show);
     if (!show) return;
     renderTop();
@@ -995,7 +1046,7 @@
   });
 
   // ---- router
-  const ROUTES = ['welcome', 'ghar', 'mummy-papa', 'hindi', 'bangla', 'english', 'spanish', 'french', ...SCREENS.map((s) => s.id)];
+  const ROUTES = ['welcome', 'ghar', 'mummy-papa', 'godi', 'hindi', 'bangla', 'english', 'spanish', 'french', ...SCREENS.map((s) => s.id)];
   const route = () => { const h = location.hash.slice(1).split('/')[0]; return ROUTES.includes(h) ? h : 'ghar'; };
   const subRoute = () => location.hash.slice(1).split('/')[1] || '';
   const curHash = () => location.hash || '#ghar';
@@ -1018,6 +1069,7 @@
     if (r === 'welcome') renderWelcome();
     else if (r === 'ghar') renderGhar();
     else if (r === 'mummy-papa') renderParents();
+    else if (r === 'godi') renderGodi();
     else if (r === 'seekho' && subRoute()) renderCards(subRoute());
     else if (TRACKS[r]) { if (subRoute()) renderLesson(subRoute()); else renderHindiHub(); }
     else if (r === 'rang') { if (subRoute() === 'gallery') renderGallery(); else if (subRoute()) renderBoard(subRoute()); else renderRangHub(); }
@@ -1106,6 +1158,7 @@
     if (d.kid != null) { const i = +d.kid; if (i !== KID) useKid(i); return; }
     if (d.kiddel != null) { if (confirm(t('kidDelQ'))) delKid(+d.kiddel); return; }
     if (d.act === 'addkid') { addKid(); return; }
+    if (d.godi) { godiAct(d.godi); return; }
     if (d.act === 'gpnext') { gpOff += 1; render(); return; }
     if (d.act === 'gpprint') { gpPrint(); return; }
     if (d.act === 'edit') { wDraft = null; wStep = 0; location.hash = 'welcome'; return; }
