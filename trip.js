@@ -73,7 +73,7 @@ const saveProg = (patch) => { const all = prog(); all[tripId] = Object.assign(my
 const markDone = (stop) => { const d = Object.assign({}, myProg().done, { [stop]: 1 }); saveProg({ done: d }); };
 const nextStop = () => { const d = myProg().done; const s = STOPS.find(([k]) => !d[k]); return s ? s[0] : 'end'; };
 
-const loadTrip = (id) => (trip && tripId === id ? Promise.resolve(trip) : fetch(`data/trips/${id}.json?v=1`).then((r) => { if (!r.ok) throw new Error('no trip'); return r.json(); }).then((j) => { trip = j; tripId = id; warm(j); return j; }));
+const loadTrip = (id) => (trip && tripId === id ? Promise.resolve(trip) : fetch(`data/trips/${id}.json?v=1`).then((r) => { if (!r.ok) throw new Error('no trip'); return r.json(); }).then((j) => { trip = j; tripId = id; warm(j); return fetch(`audio/trips/${id}/index.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((ix) => { clips = { hi: new Set(ix.hi || []), en: new Set(ix.en || []) }; return j; }); }));
 // fetch every picture once, so the service worker keeps the whole trip for offline use
 const warm = (j) => { const files = new Set([j.cover, j.sticker, ...j.pages.map((p) => p.img), ...Object.values(j.words).map((w) => w.img).filter(Boolean)]); setTimeout(() => files.forEach((f) => fetch(j.dir + f).catch(() => {})), 1500); };
 const loadSvg = (file) => { const k = trip.dir + file; return svgCache[k] ? Promise.resolve(svgCache[k]) : fetch(k).then((r) => r.text()).then((t) => (svgCache[k] = t)); };
@@ -81,7 +81,19 @@ const img = (file, cls = '', alt = '') => `<img class="${cls}" src="${trip.dir}$
 const taaraImg = (face, cls = 'tt') => `<img class="${cls}" src="img/taara/taara-${face}.svg" alt="">`;
 
 // ---------------- voice
-const speak = (text, k, onend) => A.say(text, { lang: voiceOf(k), onend });
+// recorded voice: audio/trips/<id>/<hi|en>-<hash>.mp3 (tools/build-trip-audio.mjs); a line of several sentences plays them in turn
+let clips = { hi: new Set(), en: new Set() };
+const clipHash = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); };
+const clipOf = (text, v) => { const h = clipHash(text.trim()); return clips[v] && clips[v].has(h) ? `audio/trips/${tripId}/${v}-${h}.mp3` : null; };
+const speak = (text, k, onend) => {
+  const v = voiceOf(k); const t = String(text || '').trim();
+  const parts = sentences(t);
+  if (parts.length > 1 && !clipOf(t, v) && parts.every((x) => clipOf(x, v))) {
+    const run = (i) => { if (i >= parts.length) { if (onend) onend(); return; } A.say(parts[i], { lang: v, clip: clipOf(parts[i], v), onend: () => later(() => run(i + 1), 180) }); };
+    run(0); return;
+  }
+  A.say(t, { lang: v, onend, clip: t ? clipOf(t, v) : null });
+};
 const speakWord = (w, then) => {
   const W = trip.words[w]; if (!W) return;
   const mk = mainKey(), sk = secondKey();

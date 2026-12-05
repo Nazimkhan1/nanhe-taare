@@ -341,8 +341,18 @@
 
   // voice (Web Speech; a female voice where the phone has one)
   const FEMALE = /lekha|piya|veena|tara|kalpana|swara|heera|neerja|google (हिन्दी|বাংলা)|female/i;
+  let sayClip = null; // o.clip: a recorded mp3 to play instead of the phone voice (the phone voice is the fallback)
   const say = (text, o = {}) => { // o.lang: 'hi' | 'en' | 'bn' to pick the voice; o.onend runs when it finishes (or at once with no voice)
     const done = () => { if (o.onend) o.onend(); };
+    if (sayClip) { sayClip.onended = sayClip.onerror = null; sayClip.pause(); sayClip = null; }
+    if (o.clip && settings().sound) {
+      try { speechSynthesis.cancel(); } catch (e) { /* none */ }
+      const a = new Audio(o.clip); sayClip = a; let fired = false;
+      const fallback = () => { if (sayClip === a) { sayClip = null; say(text, Object.assign({}, o, { clip: null })); } };
+      a.onended = () => { if (sayClip === a) sayClip = null; if (!fired) { fired = true; done(); } };
+      a.onerror = fallback; a.play().catch(fallback);
+      return;
+    }
     if (!settings().sound || !('speechSynthesis' in window) || !text) { if (o.onend) setTimeout(done, 600); return; }
     try {
       const want = o.lang ? VOICE_LANG[o.lang] : VOICE_LANG[lang];
@@ -355,7 +365,7 @@
       speechSynthesis.speak(u);
     } catch (e) { done(); }
   };
-  const stopSay = () => { try { speechSynthesis.cancel(); } catch (e) { /* none */ } };
+  const stopSay = () => { if (sayClip) { sayClip.onended = sayClip.onerror = null; sayClip.pause(); sayClip = null; } try { speechSynthesis.cancel(); } catch (e) { /* none */ } };
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
 
   // ---- memory (plan §17.3): every word the child meets comes back 1, 3, 7, 14 and 30 days later ("Yaad hai?" in Aaj ka Sitara).
@@ -1122,7 +1132,7 @@
   const renderTrip = () => {
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip'); const parts = location.hash.slice(1).split('/');
-    import('./trip.js?v=2').then((m) => { tripMod = m; if (el.isConnected) m.mount(TRIP_API, el, parts[1], parts[2] || ''); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+    import('./trip.js?v=3').then((m) => { tripMod = m; if (el.isConnected) m.mount(TRIP_API, el, parts[1], parts[2] || ''); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name
