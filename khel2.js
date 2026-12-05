@@ -3,7 +3,7 @@
 // the level follows the child (nt-level, per game), +1 ⭐ when a game is done.
 // Games: khelo/gayab · dimaag/jigsaw, maze · coding/teer, loop, raasta, galti · ganit/ghadi, sikke, naap · likho/hindi, abc, bangla, ginti · inaam/certificate · sangeet/bansuri, band
 
-import { COMMON, YOGA, MANN, VIGYAN, DUNIYA, SONA, STORY, LORI_WORDS, STORY_UI, SONGS, SONG_UI, STORIES, LISTEN } from './gyaan.js?v=4';
+import { COMMON, YOGA, MANN, VIGYAN, DUNIYA, SONA, STORY, LORI_WORDS, STORY_UI, SONGS, SONG_UI, STORIES, LISTEN, FESTS, FEST_UI } from './gyaan.js?v=5';
 
 const L4 = (hi, en, hinglish, bn) => [hi, en, hinglish, bn];
 let A, root, section = '', game = '', D = null, st = {}, timers = [], ivals = [], clip = null, ctx = null;
@@ -892,6 +892,7 @@ const readPage = () => {
   later(() => go(0), 500);
 };
 const storyEnd = () => {
+  if (st.S.fest) { festWords(); return; }
   const S = st.S; const bed = (S.art || 'bed') === 'bed';
   if (!st.starred) { st.starred = true; const P = A.store.get('nt-khel', {}); P[game] = (P[game] || 0) + 1; A.store.set('nt-khel', P); A.addStar(1); }
   const b = document.getElementById('kdone'); const msg = bed ? STORY_UI.end : LISTEN.end;
@@ -1011,6 +1012,196 @@ const listen = () => {
   st.list = list; later(() => sayQ(uv(LISTEN.h)), 300);
 };
 
+// ================= festivals: read-along with our own pictures → 6 words → one small game → greeting
+const NIGHT = ['#1F2055', '#3B2F6B'], DUSK = ['#FF9A76', '#FFD3A5'], HOME = ['#FFE8CC', '#FFD8A8'], SPRING = ['#A5D8FF', '#FFF0F6'];
+const svgWrap = (bg, x, i, cls = 'kstoryscene') => `<svg class="${cls}" viewBox="0 0 400 300"><defs><linearGradient id="fg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#fg${i})"/>${x}</svg>`;
+const floor = (c = '#E8B27A') => `<rect x="0" y="235" width="400" height="65" fill="${c}"/><rect x="0" y="235" width="400" height="5" fill="#000" opacity=".08"/>`;
+const nightGround = '<path d="M0 240 Q100 222 200 238 T400 234 V300 H0 Z" fill="#2B2A5A"/>';
+const glow = (x, y, r, c = '#FFE066', o = 0.3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o}"/>`;
+const crescent = (x, y, r, c = '#FFF3BF') => `<path d="M${x} ${y - r} A${r} ${r} 0 1 0 ${x} ${y + r} A${r * 0.78} ${r} 0 1 1 ${x} ${y - r} Z" fill="${c}"/>`;
+const BALLC = ['#F03E3E', '#FCC419', '#339AF0', '#E64980', '#40C057', '#FD7E14', '#9775FA'];
+const BALLS = [[-18, -48], [20, -40], [-36, 6], [32, 2], [-52, 56], [2, 40], [50, 58]];
+const xTree = (x, y, s, balls = 7, star = true) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-12" y="74" width="24" height="30" fill="#8B5E34"/><path d="M0 -15 L-85 75 H85 Z" fill="#2B8A3E"/><path d="M0 -60 L-65 20 H65 Z" fill="#2F9E44"/><path d="M0 -100 L-45 -30 H45 Z" fill="#37B24D"/>${BALLS.slice(0, balls).map(([a, b], j) => `<circle cx="${a}" cy="${b}" r="9" fill="${BALLC[j]}" stroke="#fff" stroke-width="2"/>`).join('')}${star ? `${glow(0, -104, 22)}<text x="0" y="-92" font-size="34" text-anchor="middle">⭐</text>` : ''}</g>`;
+const diya = (x, y, lit = true, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${lit ? `<circle cy="-18" r="20" fill="#FFD43B" opacity=".35"/><path d="M0 -34 Q9 -16 0 -5 Q-9 -16 0 -34Z" fill="#FF922B"/><path d="M0 -25 Q4 -15 0 -8 Q-4 -15 0 -25Z" fill="#FFF3BF"/>` : '<path d="M0 -8 v-6" stroke="#495057" stroke-width="3" stroke-linecap="round"/>'}<path d="M-26 -4 Q0 24 26 -4 Z" fill="#D9480F"/><path d="M-26 -4 Q0 6 26 -4" stroke="#FCC419" stroke-width="3" fill="none"/></g>`;
+const house = (lights = true) => `<path d="M110 165 L200 105 L290 165 Z" fill="#B5543A"/><rect x="125" y="163" width="150" height="80" fill="#E9C9A0"/><rect x="185" y="190" width="30" height="53" rx="3" fill="#7A4E1D"/><rect x="140" y="180" width="30" height="26" fill="#FFE8A3"/><rect x="230" y="180" width="30" height="26" fill="#FFE8A3"/>${lights ? bulbs(118, 282, 165, 9, true) : ''}`;
+const bulbs = (x1, x2, y, n, on = true, id = false) => `<path d="M${x1} ${y} Q${(x1 + x2) / 2} ${y + 16} ${x2} ${y}" stroke="#495057" stroke-width="2" fill="none"/>${Array.from({ length: n }, (_, j) => { const t = n === 1 ? 0.5 : j / (n - 1); const xx = x1 + (x2 - x1) * t; const yy = y + 16 * 4 * t * (1 - t) * 0.5 + 6; const c = BALLC[j % 7]; return id ? `<g class="fl" data-fl="${j}"><circle cx="${xx}" cy="${yy}" r="6" fill="#868E96"/><circle class="lit" cx="${xx}" cy="${yy}" r="6" fill="${c}"/><circle class="lit" cx="${xx}" cy="${yy}" r="12" fill="${c}" opacity=".3"/></g>` : `<circle cx="${xx}" cy="${yy}" r="5" fill="${on ? c : '#868E96'}"/>${on ? `<circle cx="${xx}" cy="${yy}" r="10" fill="${c}" opacity=".25" class="tw" style="animation-delay:${j * 0.2}s"/>` : ''}`; }).join('')}`;
+const rangoli = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s} ${s * 0.45})">${[['#E64980', 44], ['#FCC419', 32], ['#339AF0', 20], ['#fff', 8]].map(([c, r]) => `<circle r="${r}" fill="${c}"/>`).join('')}${Array.from({ length: 8 }, (_, j) => `<ellipse rx="9" ry="16" fill="#F76707" transform="rotate(${j * 45}) translate(0 -54)"/>`).join('')}</g>`;
+const puff = (x, y, r, c) => `<g fill="${c}"><circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x - r * 0.8}" cy="${y + r * 0.3}" r="${r * 0.6}"/><circle cx="${x + r * 0.8}" cy="${y + r * 0.2}" r="${r * 0.65}"/><circle cx="${x + r * 0.2}" cy="${y - r * 0.7}" r="${r * 0.55}"/></g>`;
+const fire = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 0 L30 -6 M-30 -6 L30 0" stroke="#8B5E34" stroke-width="8" stroke-linecap="round"/><path d="M0 -70 Q30 -30 18 -6 H-18 Q-30 -30 0 -70Z" fill="#FF6B6B"/><path d="M0 -48 Q16 -22 9 -6 H-9 Q-16 -22 0 -48Z" fill="#FFD43B"/>${glow(0, -30, 46, '#FF922B', 0.22)}</g>`;
+const mosque = (x, y, s = 1, c = '#F1F3F5') => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="-70" y="-50" width="140" height="70"/><path d="M-40 -50 Q0 -120 40 -50 Z"/><rect x="-100" y="-110" width="16" height="130"/><rect x="84" y="-110" width="16" height="130"/><path d="M-100 -110 L-92 -130 L-84 -110 Z M84 -110 L92 -130 L100 -110 Z"/><path d="M-14 20 V-10 Q0 -26 14 -10 V20 Z" fill="#7A4E1D" opacity=".6"/></g>`;
+const lantern = (x, y) => `<line x1="${x}" y1="0" x2="${x}" y2="${y - 16}" stroke="#FCC419" stroke-width="2"/><rect x="${x - 10}" y="${y - 16}" width="20" height="28" rx="6" fill="#FFD43B"/><rect x="${x - 6}" y="${y - 10}" width="12" height="16" rx="3" fill="#FFF3BF"/>${glow(x, y - 2, 18, '#FFE066', 0.25)}`;
+const wheat = (x, y, s = 1, c = '#F2B705') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 V-80" stroke="${c === '#F2B705' ? '#C98E00' : '#74B816'}" stroke-width="4"/>${[-70, -58, -46, -34].map((b) => `<ellipse cx="-6" cy="${b}" rx="5" ry="9" fill="${c}" transform="rotate(-25 -6 ${b})"/><ellipse cx="6" cy="${b}" rx="5" ry="9" fill="${c}" transform="rotate(25 6 ${b})"/>`).join('')}<ellipse cx="0" cy="-82" rx="4" ry="9" fill="${c}"/></g>`;
+const field = (n = 14, c) => Array.from({ length: n }, (_, j) => wheat(15 + j * (370 / (n - 1)), 255 + (j % 3) * 8, 0.9 + (j % 2) * 0.15, c)).join('');
+const POOK = [['#F76707', 92], ['#FAB005', 74], ['#FFFFFF', 56], ['#D6336C', 40], ['#FCC419', 24], ['#E8590C', 10]];
+const pookalam = (x, y, s = 1, n = 6) => `<g transform="translate(${x} ${y}) scale(${s} ${s * 0.5})">${POOK.map(([c, r], j) => `<circle r="${r}" fill="${j < n ? c : '#FFF8E7'}" stroke="${j < n ? '#fff' : '#ADB5BD'}" stroke-width="2" ${j < n ? 'stroke-dasharray="4 5"' : ''}/>`).join('')}</g>`;
+const pot = (x, y, s = 1, boil = false, flame = true) => `<g transform="translate(${x} ${y}) scale(${s})">${flame ? fire(0, 70, 0.7) : ''}<ellipse cx="0" cy="10" rx="58" ry="52" fill="#B5651D"/><path d="M-52 -8 Q0 8 52 -8" stroke="#FCC419" stroke-width="5" fill="none"/><path d="M-50 22 Q0 38 50 22" stroke="#2F9E44" stroke-width="5" fill="none"/><ellipse cx="0" cy="-38" rx="36" ry="10" fill="#8B4513"/><ellipse cx="0" cy="-40" rx="30" ry="7" fill="#FFF8E7"/>${boil ? '<path d="M-36 -40 Q-44 -10 -40 10 Q-34 -4 -30 -38 Z M30 -38 Q38 -6 44 14 Q48 -14 36 -40 Z" fill="#FFF8E7"/><circle cx="-10" cy="-52" r="12" fill="#FFF8E7"/><circle cx="10" cy="-56" r="14" fill="#FFF8E7"/><circle cx="0" cy="-66" r="10" fill="#FFF8E7"/>' : ''}</g>`;
+const kolam = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s} ${s * 0.45})" fill="none" stroke="#fff" stroke-width="4">${Array.from({ length: 9 }, (_, j) => `<circle cx="${(j % 3 - 1) * 34}" cy="${(Math.floor(j / 3) - 1) * 34}" r="4" fill="#fff"/>`).join('')}<circle r="60"/><path d="M-50 0 Q0 -60 50 0 Q0 60 -50 0Z"/><path d="M0 -50 Q60 0 0 50 Q-60 0 0 -50Z"/></g>`;
+const pandal = (x, y, s = 1, lit = true) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-150 120 V-10 Q0 -110 150 -10 V120 Z" fill="#C92A2A"/><path d="M-120 120 V0 Q0 -80 120 0 V120 Z" fill="#FFE8CC"/><path d="M-150 -10 Q0 -110 150 -10" stroke="#FCC419" stroke-width="8" fill="none"/>${Array.from({ length: 9 }, (_, j) => { const a = Math.PI * (j + 1) / 10; const xx = -150 * Math.cos(a); const yy = -10 - 100 * Math.sin(a) * 0.95; return `<circle cx="${xx}" cy="${yy}" r="6" fill="${lit ? BALLC[j % 7] : '#868E96'}"/>`; }).join('')}</g>`;
+const leaf = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-150 0 Q-140 -50 0 -52 Q140 -50 150 0 Q140 40 0 42 Q-140 40 -150 0Z" fill="#2F9E44"/><path d="M-150 0 H150" stroke="#8CE99A" stroke-width="3"/></g>`;
+const rakhi = (x, y, s = 1, beads = 6) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-160 0 Q0 18 160 0" stroke="#E03131" stroke-width="6" fill="none"/><path d="M-160 4 Q0 22 160 4" stroke="#FCC419" stroke-width="3" fill="none"/>${[-110, -80, -50, 50, 80, 110].slice(0, beads).map((bx, j) => `<circle cx="${bx}" cy="${9 - Math.abs(bx) / 40}" r="10" fill="${BALLC[j]}" stroke="#fff" stroke-width="2"/>`).join('')}${Array.from({ length: 8 }, (_, j) => `<ellipse rx="10" ry="20" fill="#F783AC" transform="rotate(${j * 45}) translate(0 -22)"/>`).join('')}<circle r="18" fill="#FCC419"/><circle r="8" fill="#E03131"/></g>`;
+const plate = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="90" ry="26" fill="#ADB5BD"/><ellipse rx="78" ry="20" fill="#DEE2E6"/></g>`;
+const boat = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-170 0 Q-60 18 160 4 Q180 -30 190 -40 Q170 -8 150 -6 Q-60 2 -170 0Z" fill="#5C3A1E"/>${Array.from({ length: 12 }, (_, j) => `<circle cx="${-140 + j * 24}" cy="-8" r="6" fill="${j % 2 ? '#fff' : '#FFD8A8'}"/><path d="M${-140 + j * 24} -2 l-10 16" stroke="#8B5E34" stroke-width="3"/>`).join('')}</g>`;
+const kids = (x, y, s = 40, list = ['🧒', '👧']) => list.map((e, j) => emo(e, x + j * s * 1.1, y, s)).join('');
+const FEST_ART = {
+  christmas: [
+    () => [NIGHT, `${sStars(18, 1)}${glow(200, 62, 46, '#FFF3BF', 0.25)}<text x="200" y="78" font-size="46" text-anchor="middle">⭐</text>${nightGround}<path d="M120 245 V175 L200 130 L280 175 V245 Z" fill="#8B5E34"/><path d="M110 178 L200 122 L290 178" stroke="#5C3A1E" stroke-width="10" fill="none"/><rect x="170" y="190" width="60" height="55" fill="#FFE8A3" opacity=".8"/>${emo('🐑', 95, 262, 38)}${emo('🐄', 310, 262, 46)}`],
+    () => [HOME, `${floor()}${bulbs(10, 390, 20, 12)}${xTree(200, 150, 1.05)}${emo('🎁', 120, 262, 40)}${emo('🎁', 285, 262, 34)}${tImg('happy', 300, 110, 80)}`],
+    () => [NIGHT, `${sStars(22, 2)}${moonSvg(330, 60, 30)}${nightGround}${emo('🎅', 130, 230, 90)}${emo('🦌', 270, 235, 70)}${emo('🎁', 205, 262, 36)}${emo('🎁', 60, 268, 28)}`],
+    () => [HOME, `${floor()}${bulbs(10, 390, 20, 12)}<rect x="110" y="200" width="180" height="12" fill="#8B5E34"/>${emo('🎂', 200, 196, 60)}${kids(95, 182, 46, ['🧒', '👧'])}${emo('👦', 305, 182, 46)}${notes(250, 90)}${notes(120, 80)}`],
+    () => [SPRING, `${sunSvg}${ground}${xTree(320, 150, 0.6)}${emo('🤗', 120, 220, 60)}${emo('💛', 70, 110, 30)}${emo('💛', 180, 90, 24)}${tImg('wave', 180, 140, 90)}`],
+  ],
+  diwali: [
+    () => [NIGHT, `${sStars(16, 3)}${nightGround}${house()}${[50, 100, 300, 350].map((x) => diya(x, 262)).join('')}`],
+    () => [DUSK, `${glow(200, 120, 120, '#FFF3BF', 0.3)}<rect x="110" y="70" width="30" height="170" fill="#E9C9A0"/><rect x="260" y="70" width="30" height="170" fill="#E9C9A0"/><path d="M100 80 Q200 0 300 80" stroke="#E9C9A0" stroke-width="26" fill="none"/>${floor('#DDB07A')}${[[40, 270], [90, 260], [140, 252], [260, 252], [310, 260], [360, 270]].map(([x, y]) => diya(x, y, true, 0.8)).join('')}${emo('🙏', 50, 210, 34)}${emo('🙌', 350, 210, 34)}`],
+    () => [SPRING, `${sunSvg}${floor('#E9C9A0')}<rect x="140" y="80" width="120" height="160" fill="#B5543A"/><rect x="160" y="100" width="80" height="140" fill="#7A4E1D"/>${bulbs(130, 270, 76, 7)}${rangoli(200, 268, 1)}${diya(110, 262, true, 0.8)}${diya(290, 262, true, 0.8)}${emo('🧹', 345, 230, 40)}`],
+    () => [HOME, `${floor()}${bulbs(10, 390, 20, 12)}${emo('👵', 100, 200, 70)}${emo('🙏', 175, 205, 40)}${emo('🧒', 235, 210, 60)}${emo('🍬', 310, 220, 40)}${emo('👗', 340, 140, 40)}${emo('👕', 60, 110, 36)}`],
+    () => [NIGHT, `${sStars(20, 4)}${nightGround}${[40, 110, 180, 250, 320].map((x) => diya(x + 20, 228, true, 0.8)).join('')}${emo('🐶', 120, 280, 44)}${emo('🐱', 280, 280, 44)}${emo('💛', 200, 120, 34)}`],
+  ],
+  holi: [
+    () => [SPRING, `${sunSvg}${ground}${puff(80, 90, 20, '#F783AC')}${puff(200, 70, 24, '#FCC419')}${puff(300, 110, 20, '#69DB7C')}${emo('🌸', 60, 250, 34)}${emo('🌼', 340, 250, 34)}${emo('🌷', 200, 262, 30)}${tImg('happy', 150, 120, 100)}`],
+    () => [NIGHT, `${sStars(20, 5)}${nightGround}${fire(200, 250, 1.6)}${emo('🧒', 70, 262, 44)}${emo('👧', 330, 262, 44)}`],
+    () => [SPRING, `${ground}${puff(70, 80, 26, '#F03E3E')}${puff(330, 90, 26, '#FCC419')}${puff(200, 60, 22, '#40C057')}${puff(110, 170, 18, '#F783AC')}${puff(300, 180, 18, '#339AF0')}${tImg('laugh', 140, 110, 120)}${emo('🧒', 70, 262, 44)}${emo('👧', 330, 262, 44)}`],
+    () => [SPRING, `${sunSvg}${ground}${emo('💦', 120, 150, 60)}${emo('🎈', 300, 120, 50)}${emo('🎈', 340, 150, 40)}${plate(200, 255, 0.7)}${emo('🥟', 180, 252, 30)}${emo('🥟', 215, 252, 30)}${emo('🥛', 80, 262, 40)}`],
+    () => [SPRING, `${sunSvg}${ground}${emo('🐶', 110, 250, 64)}${emo('💛', 110, 170, 30)}${emo('😊', 280, 250, 64)}${puff(280, 110, 18, '#F783AC')}${puff(320, 90, 14, '#FCC419')}`],
+  ],
+  eid: [
+    () => [DUSK, `${crescent(320, 60, 26)}${mosque(190, 230, 1, '#FFF8E7')}${lantern(40, 110)}${lantern(370, 90)}${floor('#E9C9A0')}`],
+    () => [DUSK, `<circle cx="200" cy="215" r="60" fill="#FF922B" opacity=".6"/>${floor('#C4874D')}<rect x="60" y="230" width="280" height="14" fill="#7A4E1D"/>${emo('🍉', 110, 228, 34)}${emo('🍲', 170, 228, 34)}${emo('🥛', 230, 228, 30)}${emo('🍇', 290, 228, 30)}${emo('👨', 80, 190, 40)}${emo('👩', 320, 190, 40)}${emo('🧒', 200, 175, 36)}`],
+    () => [NIGHT, `${sStars(24, 6)}${crescent(290, 70, 22)}${glow(290, 70, 36, '#FFF3BF', 0.2)}${cloud(40, 70, 1, '#5C5F9E')}${nightGround}${emo('🧒', 110, 262, 50)}${emo('👧', 170, 262, 50)}${emo('👆', 220, 200, 34)}`],
+    () => [SPRING, `${sunSvg}${mosque(200, 200, 0.8)}${floor('#E9C9A0')}${emo('🤗', 120, 280, 54)}${emo('🤗', 280, 280, 54)}`],
+    () => [HOME, `${floor()}${lantern(60, 90)}${lantern(340, 80)}${emo('🍜', 160, 220, 74)}${emo('💌', 260, 210, 50)}${tImg('happy', 240, 70, 80)}`],
+  ],
+  vaisakhi: [
+    () => [SPRING, `${sunSvg}${cloud(40, 50)}<rect x="0" y="180" width="400" height="120" fill="#E9B949"/>${field(16)}`],
+    () => [SPRING, `${sunSvg}<rect x="0" y="180" width="400" height="120" fill="#E9B949"/>${field(10)}${emo('👨‍🌾', 110, 210, 64)}${emo('🚜', 300, 220, 64)}`],
+    () => [SPRING, `${sunSvg}${ground}${emo('🥁', 200, 230, 70)}${emo('💃', 90, 240, 60)}${emo('🕺', 320, 240, 60)}${notes(230, 120)}${notes(130, 110)}`],
+    () => [SPRING, `${sunSvg}<rect x="140" y="110" width="120" height="110" fill="#fff"/><path d="M165 110 Q200 50 235 110 Z" fill="#FCC419"/><rect x="185" y="160" width="30" height="60" fill="#7A4E1D" opacity=".5"/>${ground}${[70, 130, 270, 330].map((x) => emo('🍛', x, 268, 30)).join('')}${emo('🙏', 70, 225, 30)}${emo('🙏', 330, 225, 30)}`],
+    () => [SPRING, `${sunSvg}${ground}${wheat(90, 250, 1.2)}${wheat(110, 252, 1.1)}${wheat(310, 250, 1.2)}${wheat(290, 252, 1.1)}${tImg('jump', 140, 100, 120)}<text x="130" y="90" font-size="20" class="tw">✨</text><text x="270" y="100" font-size="20" class="tw">✨</text>`],
+  ],
+  onam: [
+    () => [SPRING, `${sunSvg}<rect x="0" y="200" width="400" height="100" fill="#4DABF7"/>${emo('🌴', 60, 200, 90)}${emo('🌴', 340, 205, 80)}${emo('🛶', 200, 240, 50)}${emo('🌼', 200, 120, 30)}`],
+    () => [SPRING, `${sunSvg}${ground}${emo('☂️', 200, 120, 60)}${emo('🤴', 200, 220, 90)}${emo('🙌', 70, 260, 40)}${emo('🙌', 330, 260, 40)}`],
+    () => [SPRING, `${sunSvg}${floor('#E9C9A0')}${pookalam(200, 250, 1.4)}${tImg('happy', 30, 120, 80)}`],
+    () => [HOME, `${floor()}${leaf(200, 220, 1)}${emo('🍚', 200, 228, 40)}${[[110, 220], [150, 200], [250, 200], [290, 222]].map(([x, y], j) => `<circle cx="${x}" cy="${y}" r="13" fill="${['#FCC419', '#E8590C', '#F8F9FA', '#C92A2A'][j]}"/>`).join('')}${emo('🍌', 320, 196, 30)}`],
+    () => [SPRING, `${sunSvg}<rect x="0" y="170" width="400" height="130" fill="#339AF0"/><path d="M0 200 Q50 190 100 200 T200 200 T300 200 T400 200" stroke="#fff" opacity=".5" stroke-width="3" fill="none"/>${boat(190, 220, 0.95)}${boat(210, 270, 0.75)}`],
+  ],
+  pongal: [
+    () => [SPRING, `${sunSvg}<rect x="0" y="200" width="400" height="100" fill="#8CE99A"/>${field(12, '#94D82D')}${emo('🍚', 200, 150, 44)}`],
+    () => [SPRING, `${sunSvg}${floor('#E9C9A0')}${pot(200, 170, 0.9)}${emo('🍚', 70, 240, 40)}${emo('🥛', 330, 240, 40)}${emo('🟫', 70, 170, 30)}`],
+    () => [SPRING, `${sunSvg}${floor('#E9C9A0')}${pot(200, 170, 0.9, true)}${emo('🙌', 70, 210, 44)}${emo('🙌', 330, 210, 44)}${tImg('laugh', 290, 60, 70)}`],
+    () => [['#FFE8CC', '#FFF9DB'], `<circle cx="200" cy="70" r="40" fill="#FFD43B"/><path d="M185 70 q15 12 30 0" stroke="#B35900" stroke-width="3" fill="none"/>${floor('#6C5240')}${kolam(200, 262, 1.2)}${emo('🙏', 80, 200, 40)}`],
+    () => [SPRING, `${sunSvg}${ground}${emo('🐄', 140, 250, 80)}<circle cx="122" cy="196" r="5" fill="#E03131"/><circle cx="158" cy="196" r="5" fill="#339AF0"/>${emo('🪁', 300, 100, 44)}${emo('🪁', 230, 70, 30)}${fire(320, 268, 0.5)}`],
+  ],
+  durga: [
+    () => [NIGHT, `${sStars(14, 7)}${nightGround}${pandal(200, 140, 1)}${emo('🌸', 200, 220, 50)}`],
+    () => [NIGHT, `${sStars(10, 8)}${glow(200, 160, 110, '#FFE066', 0.25)}${nightGround}${emo('🦁', 200, 230, 90)}${emo('🌺', 110, 160, 40)}${emo('🌺', 290, 160, 40)}<text x="200" y="110" font-size="30" class="tw" text-anchor="middle">✨</text>`],
+    () => [NIGHT, `${sStars(14, 9)}${nightGround}${pandal(200, 140, 1)}${emo('🥁', 200, 250, 70)}${notes(250, 160)}`],
+    () => [NIGHT, `${sStars(10, 10)}${nightGround}${pandal(200, 140, 1)}${emo('👗', 110, 250, 44)}${emo('🧒', 160, 255, 44)}${emo('👧', 240, 255, 44)}${emo('🍬', 300, 250, 34)}`],
+    () => [DUSK, `${floor('#C4874D')}${emo('🌸', 70, 120, 40)}${emo('🌸', 330, 110, 40)}${emo('🤗', 140, 220, 64)}${emo('🍬', 260, 220, 50)}${tImg('wave', 160, 40, 80)}`],
+  ],
+  rakhi: [
+    () => [HOME, `${floor()}${emo('👫', 200, 220, 110)}${emo('💖', 300, 100, 40)}${emo('💖', 100, 90, 30)}`],
+    () => [HOME, `${floor()}<rect x="0" y="130" width="400" height="60" rx="30" fill="#F1C27D"/>${rakhi(200, 155, 0.85)}${emo('✨', 80, 110, 20)}`],
+    () => [SPRING, `${sunSvg}${ground}${emo('👧', 140, 240, 80)}${emo('👦', 260, 240, 80)}${emo('🤝', 200, 160, 40)}${emo('💛', 200, 100, 30)}`],
+    () => [HOME, `${floor()}${plate(200, 230, 1)}${emo('🍬', 170, 228, 34)}${emo('🪔', 230, 226, 30)}${emo('🎁', 320, 200, 50)}${emo('🎁', 80, 205, 40)}`],
+    () => [SPRING, `${sunSvg}${ground}${emo('👭', 90, 250, 64)}${emo('👬', 200, 250, 64)}${emo('👫', 310, 250, 64)}${rakhi(200, 120, 0.5)}`],
+  ],
+  ganesh: [
+    () => [HOME, `${floor()}${bulbs(10, 390, 20, 12)}${glow(200, 160, 90, '#FFE066', 0.35)}${emo('🐘', 200, 210, 110)}${emo('👑', 200, 105, 36)}${diya(90, 255)}${diya(310, 255)}`],
+    () => [SPRING, `${sunSvg}${ground}${emo('🐘', 160, 230, 110)}${emo('👑', 160, 125, 30)}${emo('🐭', 290, 258, 50)}`],
+    () => [NIGHT, `${sStars(12, 11)}${nightGround}${pandal(200, 140, 1)}${emo('🐘', 200, 220, 80)}${emo('🌺', 130, 230, 34)}${emo('🌼', 270, 230, 34)}`],
+    () => [HOME, `${floor()}${plate(200, 230, 1.1)}${[150, 185, 220, 255].map((x) => emo('🥟', x, 228, 34)).join('')}${emo('🥟', 200, 205, 34)}${emo('🐘', 80, 150, 70)}${emo('😋', 330, 150, 40)}`],
+    () => [SPRING, `${sunSvg}${ground}${emo('🐘', 200, 200, 90)}${emo('👑', 200, 110, 26)}${emo('🥁', 70, 255, 50)}${emo('🙌', 320, 250, 46)}${notes(260, 120)}`],
+  ],
+};
+ART.fest = (k, i) => { const [bg, x] = FEST_ART[st.S.fest][+k](); return svgWrap(bg, x, `f${i}`); };
+const festPlay = (fid) => { const F = FESTS[fid]; storyPlay({ art: 'fest', fest: fid, title: F.title, pages: F.pages.map((t, i) => [String(i), t]) }); };
+const festWords = () => {
+  const fid = st.S.fest; const F = FESTS[fid];
+  st = { fid, F, heard: new Set(), say: () => sayQ(uv(FEST_UI.words)) };
+  box().innerHTML = `<p class="hstep">${esc(u(F.title))} ${F.e}</p><p class="sub">${esc(u(FEST_UI.words))}</p>
+    <div class="kfwords">${F.words.map(([e, w], i) => `<button class="kfw" data-fw="${i}"><span class="kbig">${e}</span><b>${esc(u(w))}</b></button>`).join('')}</div>
+    <div class="wnav"><button class="btn" data-k="festact">${esc(u(FEST_UI.play))}</button></div>`;
+  later(() => sayQ(uv(FEST_UI.words)), 300);
+};
+const festWord = (t, i) => { const w = st.F.words[i]; st.heard.add(i); t.classList.add('heard'); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); A.say(uv(w[1]), { lang: vlang() }); };
+// the small games: tap each thing once; it changes. Each festival only sets its picture and its targets.
+const GSTEP = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98, 1760.0];
+const FT = (x, y, off, on, r = 26) => ({ x, y, off, on, r });
+const FEST_GAME = {
+  christmas: () => ({ bg: HOME, base: `${floor()}${xTree(200, 160, 1.2, 0, false)}${emo('🎁', 70, 270, 40)}${emo('🎁', 330, 270, 34)}`,
+    t: [...BALLS.map(([a, b], j) => FT(200 + a * 1.2, 160 + b * 1.2, `<circle r="11" fill="#fff" opacity=".55" stroke="#fff" stroke-dasharray="3 3" stroke-width="2"/>`, `<circle r="11" fill="${BALLC[j]}" stroke="#fff" stroke-width="2.5"/><circle cx="-4" cy="-4" r="3" fill="#fff" opacity=".8"/>`, 22)),
+      FT(200, 160 - 104 * 1.2, '<text y="12" font-size="34" text-anchor="middle" opacity=".35">⭐</text>', `${glow(0, 0, 28)}<text y="12" font-size="40" text-anchor="middle">⭐</text>`, 26)],
+    fin: `${bulbs(80, 320, 60, 9)}<text x="60" y="120" font-size="24" class="tw">✨</text><text x="330" y="130" font-size="24" class="tw">✨</text>` }),
+  diwali: () => ({ bg: NIGHT, base: `${sStars(16, 3)}${nightGround}${house(false)}`,
+    t: [[40, 280], [95, 262], [150, 280], [250, 280], [305, 262], [360, 280], [200, 100]].map(([x, y]) => FT(x, y, diya(0, 0, false, 0.9), diya(0, 0, true, 0.9), 28)),
+    fin: `${bulbs(118, 282, 165, 9)}${rangoli(200, 265, 0.5)}` }),
+  holi: () => { const C = ['#F03E3E', '#FCC419', '#40C057', '#F783AC', '#339AF0', '#9775FA', '#FD7E14']; return { bg: SPRING, base: `${sunSvg}${ground}${tImg('happy', 150, 150, 100)}`,
+    t: [[70, 80], [190, 60], [310, 80], [60, 180], [330, 180], [130, 250], [270, 250]].map(([x, y], j) => FT(x, y, puff(0, 0, 18, '#fff'), puff(0, 0, 24, C[j]), 34)),
+    fin: `${tImg('laugh', 150, 150, 100)}<path d="M40 150 A160 120 0 0 1 360 150" stroke="#F03E3E" stroke-width="8" fill="none" opacity=".6"/><path d="M52 150 A148 110 0 0 1 348 150" stroke="#FCC419" stroke-width="8" fill="none" opacity=".6"/><path d="M64 150 A136 100 0 0 1 336 150" stroke="#40C057" stroke-width="8" fill="none" opacity=".6"/>` }; },
+  eid: () => { const pos = [[70, 70], [190, 50], [310, 70], [110, 150], [270, 150]]; const m = Math.floor(Math.random() * pos.length); return { bg: NIGHT, stop: m,
+    base: `${sStars(26, 12)}${crescent(pos[m][0] + 18, pos[m][1] + 4, 22)}${nightGround}${mosque(200, 262, 0.55, '#3B3F7A')}`,
+    t: pos.map(([x, y]) => FT(x, y, cloud(-20, 0, 1.3, '#868E96'), '', 40)),
+    fin: `${glow(pos[m][0] + 18, pos[m][1] + 4, 44, '#FFF3BF', 0.3)}${lantern(40, 120)}${lantern(360, 120)}` }; },
+  vaisakhi: () => ({ bg: SPRING, base: `${sunSvg}<rect x="0" y="200" width="400" height="100" fill="#C4874D"/>`,
+    t: [40, 95, 150, 205, 260, 315, 365].map((x, j) => FT(x, 250 - (j % 2) * 12, wheat(0, 30, 1.2), `<path d="M0 30 v-12" stroke="#C98E00" stroke-width="4"/><text y="10" font-size="22" text-anchor="middle">✂️</text>`, 30)),
+    fin: `${emo('🌾', 120, 140, 60)}${emo('🌾', 280, 140, 60)}${emo('👨‍🌾', 200, 150, 60)}${emo('🥁', 330, 80, 34)}` }),
+  onam: () => ({ bg: SPRING, base: `${sunSvg}${floor('#E9C9A0')}${emo('🌴', 40, 200, 60)}${emo('🌴', 360, 200, 60)}`, rings: true,
+    t: POOK.map(([c, r], j) => FT(200, 175, `<circle r="${r * 1.2}" fill="#FFF8E7" stroke="#ADB5BD" stroke-width="2" stroke-dasharray="5 5"/>`, `<circle r="${r * 1.2}" fill="${c}" stroke="#fff" stroke-width="3" stroke-dasharray="4 6"/>`, r * 1.2)),
+    fin: `${emo('🌼', 60, 80, 34)}${emo('🌸', 340, 80, 34)}${emo('🤴', 340, 290, 40)}` }),
+  pongal: () => ({ bg: SPRING, base: `${sunSvg}${floor('#E9C9A0')}${pot(200, 170, 0.95)}`,
+    t: [FT(70, 130, emo('🍚', 0, 14, 50), emo('🍚', 115, 2, 20), 34), FT(330, 130, emo('🥛', 0, 14, 50), emo('🥛', -125, 2, 20), 34), FT(70, 250, emo('🟫', 0, 14, 40), emo('🟫', 125, -126, 16), 30)],
+    fin: `${pot(200, 170, 0.95, true)}${emo('🙌', 60, 200, 44)}${emo('🙌', 340, 200, 44)}${tImg('laugh', 290, 40, 70)}` }),
+  durga: () => ({ bg: NIGHT, rep: 9, base: `${sStars(14, 7)}${nightGround}<path d="M50 260 V150 Q200 40 350 150 V260 Z" fill="#C92A2A"/><path d="M80 260 V160 Q200 70 320 160 V260 Z" fill="#FFE8CC"/>${emo('🌸', 200, 210, 44)}${Array.from({ length: 9 }, (_, j) => { const a = Math.PI * (j + 1) / 10; const x = 200 - 150 * Math.cos(a); const y = 150 - 110 * Math.sin(a); return `<g class="fl" data-fl="${j}"><circle cx="${x}" cy="${y}" r="8" fill="#868E96"/><circle class="lit" cx="${x}" cy="${y}" r="8" fill="${BALLC[j % 7]}"/><circle class="lit" cx="${x}" cy="${y}" r="16" fill="${BALLC[j % 7]}" opacity=".35"/></g>`; }).join('')}`,
+    t: [FT(200, 262, emo('🥁', 0, 20, 64), emo('🥁', 0, 20, 64), 40)], fin: `${glow(200, 180, 120, '#FFE066', 0.2)}${notes(260, 210)}${notes(110, 200)}` }),
+  rakhi: () => ({ bg: HOME, base: `${floor()}<path d="M20 160 Q200 186 380 160" stroke="#E03131" stroke-width="6" fill="none"/><path d="M20 165 Q200 191 380 165" stroke="#FCC419" stroke-width="3" fill="none"/>`,
+    t: [[60, 168], [105, 173], [150, 177], [250, 177], [295, 173], [340, 168]].map(([x, y], j) => FT(x, y, '<circle r="11" fill="#fff" stroke="#868E96" stroke-dasharray="3 3" stroke-width="2.5"/>', `<circle r="12" fill="${BALLC[j]}" stroke="#fff" stroke-width="2.5"/>`, 22)).concat([FT(200, 178, '<circle r="30" fill="#fff" stroke="#868E96" stroke-dasharray="4 4" stroke-width="2.5"/><text y="9" font-size="26" text-anchor="middle" opacity=".35">🌸</text>', `${Array.from({ length: 8 }, (_, j) => `<ellipse rx="11" ry="22" fill="#F783AC" transform="rotate(${j * 45}) translate(0 -24)"/>`).join('')}<circle r="20" fill="#FCC419"/><circle r="9" fill="#E03131"/>`, 34)]),
+    fin: `${emo('💖', 200, 80, 40)}<text x="80" y="90" font-size="22" class="tw">✨</text><text x="310" y="100" font-size="22" class="tw">✨</text>` }),
+  ganesh: () => { const n = [3, 4, 5, 7][DL()]; const pile = n + 2; return { bg: HOME, need: n, count: true, base: `${floor()}${emo('🐘', 330, 120, 80)}${plate(140, 250, 1)}<text x="140" y="290" font-size="22" text-anchor="middle" fill="#495057" id="kfcount"></text>`,
+    t: Array.from({ length: pile }, (_, j) => FT(40 + (j % 5) * 50, 70 + Math.floor(j / 5) * 56, emo('🥟', 0, 14, 40), `<g transform="translate(${100 + (j % 4) * 26 - (40 + (j % 5) * 50)} ${244 - Math.floor(j / 4) * 14 - (70 + Math.floor(j / 5) * 56)})">${emo('🥟', 0, 10, 30)}</g>`, 26)),
+    fin: `${emo('😋', 330, 200, 40)}${emo('🌺', 260, 60, 30)}${emo('🌼', 380, 60, 30)}` }; },
+};
+const festAct = () => {
+  const { fid, F } = st; const G = FEST_GAME[fid]();
+  const actText = u(F.act).replaceAll('{n}', A.lang() === 'bn' ? BN(G.need || 0) : G.need || 0); const actVoice = uv(F.act).replaceAll('{n}', G.need || 0);
+  st = { fid, F, G, done: new Set(), n: 0, over: false, say: () => sayQ(actVoice) };
+  box().innerHTML = `<p class="sub">${esc(actText)}</p><div class="kfgame">${svgWrap(G.bg, `${G.base}${G.t.map((t, i) => `<g class="cc ft" data-ft="${i}" transform="translate(${t.x} ${t.y})"><circle r="${t.r}" fill="transparent"/><g class="off">${t.off}</g><g class="on">${t.on}</g></g>`).join('')}<g class="fin">${G.fin}</g>`, 'act', 'kfsvg')}</div>`;
+  later(() => sayQ(actVoice), 300);
+};
+const festTap = (el, i) => {
+  const s = st; if (s.over) return; const G = s.G;
+  if (G.rep) {
+    s.n++; thump(160, 55, 0.22, 0.5); if (s.n % 2) later(() => thump(120, 45, 0.15, 0.3), 140);
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    const b = document.querySelector(`.fl[data-fl="${s.n - 1}"]`); if (b) b.classList.add('done');
+    if (s.n >= G.rep) festWin(); return;
+  }
+  if (s.done.has(i)) return; s.done.add(i); el.classList.add('done');
+  const k = s.done.size; note(GSTEP[(k - 1) % GSTEP.length], 0.35, 'triangle', 0.18);
+  if (fid() === 'holi') noise(0.25, 'bandpass', 1800, 0.25);
+  if (G.count) { const c = document.getElementById('kfcount'); if (c) c.textContent = A.lang() === 'bn' ? BN(k) : k; A.say(String(k), { lang: vlang() }); }
+  if (G.stop != null ? i === G.stop : k >= (G.need || G.t.length)) festWin();
+};
+const fid = () => st.fid;
+const festWin = () => {
+  st.over = true; const F = st.F; const sv = document.querySelector('.kfsvg'); if (sv) sv.classList.add('all');
+  [0, 1, 2, 3].forEach((j) => note(GSTEP[j * 2], 0.4, 'triangle', 0.16, j * 0.12));
+  later(() => finish(F.greet), 1400);
+};
+// countdown: days left to each festival (dates checked online; Eid follows the moon)
+const ymd = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const festNext = () => { const now = ymd(new Date()); return Object.entries(FESTS).map(([id, F]) => { const d = F.date.map((s) => new Date(`${s}T00:00:00`)).find((x) => x >= now); return d ? { id, F, d, left: Math.round((d - now) / 864e5) } : null; }).filter(Boolean).sort((a, b) => a.d - b.d); };
+const leftText = (x, voice) => { const L = voice ? uv : u; const n = A.lang() === 'bn' && !voice ? BN(x.left) : x.left; const f = L(x.F.title); return L(x.left === 0 ? FEST_UI.today : x.left === 1 ? FEST_UI.one : FEST_UI.left).replaceAll('{f}', f).replaceAll('{d}', n); };
+const ulti = () => {
+  const list = festNext(); const loc = { hi: 'hi-IN', en: 'en-IN', hinglish: 'en-IN', bn: 'bn-IN' }[A.lang()];
+  if (!list.length) { box().innerHTML = '<p class="sub">🌱</p>'; return; }
+  const [top, ...rest] = list; st = { say: () => sayQ(leftText(top, true)) };
+  const dt = (d) => d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+  box().innerHTML = `<button class="kfnext" data-fgo="${top.id}"><span class="kbig">${top.F.e}</span><b class="kfdays">${A.lang() === 'bn' ? BN(top.left) : top.left}</b><b>${esc(leftText(top))}</b><small>${esc(dt(top.d))}${top.F.moon ? ` · ${esc(u(FEST_UI.moon))}` : ''}</small><small>${esc(u(FEST_UI.open))}</small></button>
+    <p class="hstep">${esc(u(FEST_UI.count))}</p><div class="kflist">${rest.map((x) => `<button class="kfrow" data-fgo="${x.id}"><span>${x.F.e}</span><b>${esc(u(x.F.title))}</b><small>${esc(dt(x.d))}${x.F.moon ? ' 🌙' : ''}</small><i>${esc(leftText(x))}</i></button>`).join('')}</div>`;
+  later(() => sayQ(leftText(top, true)), 300);
+};
+
 // ---------------- screen
 const GAMES = {
   gayab: () => rounds(gayab), jigsaw, maze, teer: coding, loop: coding, raasta: coding, galti: coding,
@@ -1021,6 +1212,8 @@ const GAMES = {
   jhande: () => learn(DUNIYA.jhande), hello, mausam, aasmaan: () => sortGame(DUNIYA.aasmaan), paudhe: () => orderGame(DUNIYA.paudhe), janwar, paani: () => sortGame(DUNIYA.paani),
   timer: sleepTimer, neend: taaraSleepy, kahani: bedStory, lori: loriSong,
   sone: bedStory, chitra: () => storyPlay(STORIES.meethu), naam: () => storyPlay(STORIES.beej), suno: listen,
+  christmas: () => festPlay('christmas'), diwali: () => festPlay('diwali'), holi: () => festPlay('holi'), eid: () => festPlay('eid'), vaisakhi: () => festPlay('vaisakhi'),
+  onam: () => festPlay('onam'), pongal: () => festPlay('pongal'), durga: () => festPlay('durga'), rakhi: () => festPlay('rakhi'), ganesh: () => festPlay('ganesh'), ulti,
   kavita: () => songPlay(SONGS.kavita), baalgeet: () => songPlay(SONGS.baalgeet), gintigeet: () => songPlay(SONGS.gintigeet),
 };
 export const GAME_IDS = Object.keys(GAMES);
@@ -1057,6 +1250,9 @@ export const mount = (api, el, sec, g, title) => {
     if (d.rb != null) { tapRain(t, +d.rb); return; }
     if (d.fr != null) { giveTo(t, +d.fr); return; }
     if (d.hi != null) { tapHello(t, +d.hi); return; }
+    if (d.ft != null) { festTap(t, +d.ft); return; }
+    if (d.fw != null) { festWord(t, +d.fw); return; }
+    if (d.fgo) { A.pop(); location.hash = `#tyohaar/${d.fgo}`; return; }
     A.pop();
     if (d.o != null) { answer(t, d.o); return; }
     if (d.k === 'up') { unmount(); A.up(section); return; }
@@ -1068,6 +1264,7 @@ export const mount = (api, el, sec, g, title) => {
     if (d.k === 'fdemo') { fluteDemo(); return; }
     if (d.k === 'sleepstop') { sleepEnd(); document.documentElement.classList.remove('nt-night'); unmount(); A.up(section); return; }
     if (d.listen != null) { const [, S, art] = st.list[+d.listen]; A.pop(); storyPlay(art ? Object.assign({ art }, S) : S, true, true); return; }
+    if (d.k === 'festact') { festAct(); return; }
     if (d.k === 'storyagain') { document.getElementById('kdone').hidden = true; storyPlay(st.S, st.auto, st.listen); return; }
     if (d.k === 'songplay') { songStart(); return; }
     if (d.k === 'songread') { songRead(); return; }
@@ -1091,7 +1288,8 @@ export const mount = (api, el, sec, g, title) => {
     if (d.k === 'hagain') { if (st.R) st.R.speak(); return; }
     if (d.k === 'bandstop') { st.on.clear(); document.querySelectorAll('.kani').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); if (st.iv) { clearInterval(st.iv); st.iv = null; } return; }
     if (d.k === 'say') {
-      if (st.S && st.S.pages) readPage();
+      if (st.say) st.say();
+      else if (st.S && st.S.pages) readPage();
       else if (st.S && st.S.lines) songRead();
       else if (game === 'lori') loriRead();
       else if (st.R) st.R.speak();
