@@ -512,3 +512,107 @@ export const FESTS = {
     ],
     words: [W('🐘', 'गणेश जी', 'Ganesh ji', 'Ganesh ji', 'গণেশ'), W('🐭', 'चूहा', 'mouse', 'chooha', 'ইঁদুর'), W('🥟', 'मोदक', 'modak', 'modak', 'মোদক'), W('🌺', 'फूल', 'flowers', 'phool', 'ফুল'), W('🥁', 'ढोल', 'dhol (drum)', 'dhol', 'ঢোল'), W('🪔', 'आरती', 'aarti', 'aarti', 'আরতি')] },
 };
+
+// ================= Parivaar (approved Hindi, 5 Dec 2026)
+const ic = (k) => `<svg class="kic" viewBox="0 0 64 64" width="1em" height="1em">${{
+  roti: '<circle cx="32" cy="34" r="24" fill="#E9B96E"/><circle cx="32" cy="34" r="24" fill="none" stroke="#C98E4A" stroke-width="2"/><circle cx="24" cy="28" r="3" fill="#A66B2B"/><circle cx="40" cy="38" r="4" fill="#A66B2B"/><circle cx="30" cy="44" r="2.5" fill="#A66B2B"/><circle cx="42" cy="26" r="2" fill="#A66B2B"/>',
+  paratha: '<path d="M8 48 L32 10 L56 48 Z" fill="#E8A94A" stroke="#C47F22" stroke-width="2" stroke-linejoin="round"/><path d="M20 40 h24 M26 30 h12" stroke="#C47F22" stroke-width="2"/><circle cx="34" cy="38" r="2.5" fill="#8B5A1E"/>',
+  idli: '<ellipse cx="32" cy="48" rx="28" ry="8" fill="#ADB5BD"/><ellipse cx="20" cy="38" rx="12" ry="8" fill="#FFFDF5" stroke="#DEE2E6"/><ellipse cx="44" cy="38" rx="12" ry="8" fill="#FFFDF5" stroke="#DEE2E6"/><ellipse cx="32" cy="28" rx="12" ry="8" fill="#FFFFFF" stroke="#DEE2E6"/>',
+  dosa: '<ellipse cx="32" cy="46" rx="29" ry="9" fill="#ADB5BD"/><path d="M6 40 Q32 18 58 40 Q32 48 6 40 Z" fill="#E8A94A" stroke="#C47F22" stroke-width="2"/><circle cx="50" cy="30" r="6" fill="#FFF3BF"/>',
+  pillow: '<path d="M8 22 Q32 12 56 22 Q60 34 56 46 Q32 56 8 46 Q4 34 8 22 Z" fill="#D0EBFF" stroke="#74C0FC" stroke-width="2.5"/>',
+  table: '<rect x="6" y="20" width="52" height="8" rx="2" fill="#B5651D"/><rect x="10" y="28" width="6" height="26" fill="#8B4513"/><rect x="48" y="28" width="6" height="26" fill="#8B4513"/>',
+  fan: '<circle cx="32" cy="30" r="5" fill="#495057"/><path d="M32 30 L12 22 Q8 28 14 32 Z M32 30 L52 22 Q56 28 50 32 Z M32 30 L30 52 Q36 54 36 48 Z" fill="#ADB5BD"/><rect x="30" y="4" width="4" height="22" fill="#495057"/>',
+  window: '<rect x="10" y="8" width="44" height="48" rx="3" fill="#A5D8FF" stroke="#8B5E34" stroke-width="4"/><path d="M32 8 V56 M10 32 H54" stroke="#8B5E34" stroke-width="3"/>',
+  fridge: '<rect x="14" y="4" width="36" height="56" rx="5" fill="#E9ECEF" stroke="#868E96" stroke-width="2.5"/><path d="M14 24 H50" stroke="#868E96" stroke-width="2.5"/><rect x="42" y="10" width="3" height="9" rx="1" fill="#495057"/><rect x="42" y="30" width="3" height="12" rx="1" fill="#495057"/>',
+  bucket: '<path d="M14 22 L20 58 H44 L50 22 Z" fill="#4DABF7" stroke="#1C7ED6" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 22 Q32 0 50 22" stroke="#495057" stroke-width="3" fill="none"/><ellipse cx="32" cy="22" rx="18" ry="4" fill="#1C7ED6"/>',
+}[k]}</svg>`;
+const C = (e, n, f) => [e, n, f || null];
+const NM = { nana: L4('नाना', 'Nana', 'Nana', 'দাদু'), nani: L4('नानी', 'Nani', 'Nani', 'দিদা'), dada: L4('दादा', 'Dada', 'Dada', 'ঠাকুরদা'), dadi: L4('दादी', 'Dadi', 'Dadi', 'ঠাকুমা'),
+  chacha: L4('चाचा', 'Chacha', 'Chacha', 'কাকা'), tau: L4('ताऊ', 'Tau', 'Tau', 'জেঠু'), bua: L4('बुआ', 'Bua', 'Bua', 'পিসি'), mama: L4('मामा', 'Mama', 'Mama', 'মামা'), mausi: L4('मौसी', 'Mausi', 'Mausi', 'মাসি'),
+  chachi: L4('चाची', 'Chachi', 'Chachi', 'কাকিমা'), mami: L4('मामी', 'Mami', 'Mami', 'মামি'), phupha: L4('फूफा', 'Phupha', 'Phupha', 'পিসেমশাই'), mausa: L4('मौसा', 'Mausa', 'Mausa', 'মেসো') };
+const Q = (q, ok, a, b) => [q, [ok, a, b]];
+const pe = (k) => [{ nana: '👴', dada: '👴', nani: '👵', dadi: '👵', chacha: '🧔', tau: '👨‍🦳', bua: '👩', mama: '👨', mausi: '👩‍🦰', chachi: '👩', mami: '👩', phupha: '👨', mausa: '👨' }[k], NM[k]];
+export const PARIVAAR = {
+  naani: { cards: [
+    C('👴', NM.nana, L4('मम्मी के पापा', 'Mummy’s papa: a grandfather', 'Mummy ke papa', 'মায়ের বাবা')),
+    C('👵', NM.nani, L4('मम्मी की मम्मी', 'Mummy’s mummy: a grandmother', 'Mummy ki mummy', 'মায়ের মা')),
+    C('👴', NM.dada, L4('पापा के पापा', 'Papa’s papa: a grandfather', 'Papa ke papa', 'বাবার বাবা')),
+    C('👵', NM.dadi, L4('पापा की मम्मी', 'Papa’s mummy: a grandmother', 'Papa ki mummy', 'বাবার মা')),
+  ], ask: [
+    Q(L4('मम्मी की मम्मी कौन?', 'Who is Mummy’s mummy?', 'Mummy ki mummy kaun?', 'মায়ের মা কে?'), pe('nani'), pe('dadi'), pe('nana')),
+    Q(L4('पापा की मम्मी कौन?', 'Who is Papa’s mummy?', 'Papa ki mummy kaun?', 'বাবার মা কে?'), pe('dadi'), pe('nani'), pe('dada')),
+    Q(L4('मम्मी के पापा कौन?', 'Who is Mummy’s papa?', 'Mummy ke papa kaun?', 'মায়ের বাবা কে?'), pe('nana'), pe('dada'), pe('dadi')),
+    Q(L4('पापा के पापा कौन?', 'Who is Papa’s papa?', 'Papa ke papa kaun?', 'বাবার বাবা কে?'), pe('dada'), pe('nana'), pe('nani')),
+  ] },
+  rishte: { cards: [
+    C('🧔', L4('चाचा-चाची', 'Chacha and Chachi', 'Chacha-Chachi', 'কাকা-কাকিমা'), L4('पापा के छोटे भाई, और उनकी पत्नी', 'Papa’s younger brother, and his wife', 'Papa ke chhote bhai, aur unki patni', 'বাবার ছোট ভাই, আর তাঁর স্ত্রী')),
+    C('👨‍🦳', L4('ताऊ-ताई', 'Tau and Tai', 'Tau-Tai', 'জেঠু-জেঠিমা'), L4('पापा के बड़े भाई, और उनकी पत्नी', 'Papa’s elder brother, and his wife', 'Papa ke bade bhai, aur unki patni', 'বাবার বড় ভাই, আর তাঁর স্ত্রী')),
+    C('👩', L4('बुआ-फूफा', 'Bua and Phupha', 'Bua-Phupha', 'পিসি-পিসেমশাই'), L4('पापा की बहन, और उनके पति', 'Papa’s sister, and her husband', 'Papa ki behen, aur unke pati', 'বাবার বোন, আর তাঁর স্বামী')),
+    C('👨', L4('मामा-मामी', 'Mama and Mami', 'Mama-Mami', 'মামা-মামি'), L4('मम्मी के भाई, और उनकी पत्नी', 'Mummy’s brother, and his wife', 'Mummy ke bhai, aur unki patni', 'মায়ের ভাই, আর তাঁর স্ত্রী')),
+    C('👩‍🦰', L4('मौसी-मौसा', 'Mausi and Mausa', 'Mausi-Mausa', 'মাসি-মেসো'), L4('मम्मी की बहन, और उनके पति', 'Mummy’s sister, and her husband', 'Mummy ki behen, aur unke pati', 'মায়ের বোন, আর তাঁর স্বামী')),
+  ], ask: [
+    Q(L4('पापा की बहन कौन?', 'Who is Papa’s sister?', 'Papa ki behen kaun?', 'বাবার বোন কে?'), pe('bua'), pe('mausi'), pe('mami')),
+    Q(L4('मम्मी के भाई कौन?', 'Who is Mummy’s brother?', 'Mummy ke bhai kaun?', 'মায়ের ভাই কে?'), pe('mama'), pe('chacha'), pe('tau')),
+    Q(L4('मम्मी की बहन कौन?', 'Who is Mummy’s sister?', 'Mummy ki behen kaun?', 'মায়ের বোন কে?'), pe('mausi'), pe('bua'), pe('chachi')),
+    Q(L4('पापा के छोटे भाई कौन?', 'Who is Papa’s younger brother?', 'Papa ke chhote bhai kaun?', 'বাবার ছোট ভাই কে?'), pe('chacha'), pe('mama'), pe('phupha')),
+    Q(L4('पापा के बड़े भाई कौन?', 'Who is Papa’s elder brother?', 'Papa ke bade bhai kaun?', 'বাবার বড় ভাই কে?'), pe('tau'), pe('mama'), pe('mausa')),
+  ] },
+  namaste: { cards: [
+    C('🙏', L4('नमस्ते', 'Namaste', 'Namaste', 'নমস্কার'), L4('हाथ जोड़कर, सबको कह सकते हैं', 'Hands together. We can say it to everyone.', 'Haath jodkar, sabko keh sakte hain', 'হাত জোড় করে, সবাইকে বলা যায়')),
+    C('🤚', L4('सलाम, आदाब', 'Salaam, Adaab', 'Salaam, Aadaab', 'সালাম, আদাব'), L4('हाथ उठाकर, प्यार से कहते हैं', 'We say it kindly, with a raised hand', 'Haath uthaakar, pyaar se kehte hain', 'হাত তুলে, মিষ্টি করে বলি')),
+    C('👳', L4('सत श्री अकाल', 'Sat Sri Akal', 'Sat Shri Akaal', 'সৎ শ্রী আকাল'), L4('सिख परिवारों में, हाथ जोड़कर कहते हैं', 'Sikh families say it with hands together', 'Sikh parivaaron mein, haath jodkar kehte hain', 'শিখ পরিবারে, হাত জোড় করে বলা হয়')),
+    C('🙇', L4('प्रणाम', 'Pranam', 'Pranaam', 'প্রণাম'), L4('बड़ों को। कई घरों में पैर छूकर।', 'To elders. In many homes, we touch their feet.', 'Badon ko. Kai gharon mein pair chhookar.', 'বড়দের। অনেক বাড়িতে পা ছুঁয়ে।')),
+    C('🌅', L4('गुड मॉर्निंग', 'Good morning', 'Good morning', 'সুপ্রভাত'), L4('सुबह उठकर', 'When we wake up', 'Subah uthkar', 'সকালে উঠে')),
+    C('🌙', L4('शुभ रात्रि', 'Good night', 'Shubh raatri', 'শুভ রাত্রি'), L4('सोने से पहले', 'Before we sleep', 'Sone se pehle', 'ঘুমোনোর আগে')),
+    C('👋', L4('हाय, हेलो', 'Hi, hello', 'Hi, hello', 'হাই, হ্যালো'), L4('दोस्तों को', 'To friends', 'Doston ko', 'বন্ধুদের')),
+  ] },
+  khana: { cards: [
+    C(ic('roti'), L4('रोटी', 'roti', 'roti', 'রুটি')), C('🍚', L4('चावल', 'rice', 'chaawal', 'ভাত')), C('🍲', L4('दाल', 'dal', 'daal', 'ডাল')), C('🥘', L4('सब्ज़ी', 'vegetables', 'sabzi', 'তরকারি')),
+    C('🥣', L4('दही', 'curd', 'dahi', 'দই')), C('🍛', L4('खिचड़ी', 'khichdi', 'khichdi', 'খিচুড়ি')), C(ic('paratha'), L4('पराठा', 'paratha', 'paratha', 'পরোটা')), C(ic('idli'), L4('इडली', 'idli', 'idli', 'ইডলি')),
+    C(ic('dosa'), L4('डोसा', 'dosa', 'dosa', 'ধোসা')), C('🐟', L4('मछली-भात', 'fish and rice', 'machhli-bhaat', 'মাছ-ভাত')), C('🥚', L4('अंडा', 'egg', 'anda', 'ডিম')), C('🥛', L4('दूध', 'milk', 'doodh', 'দুধ')),
+  ] },
+  ghar: { cards: [
+    C('🛏️', L4('बिस्तर', 'bed', 'bistar', 'বিছানা')), C(ic('pillow'), L4('तकिया', 'pillow', 'takiya', 'বালিশ')), C('🪑', L4('कुर्सी', 'chair', 'kursi', 'চেয়ার')), C(ic('table'), L4('मेज़', 'table', 'mez', 'টেবিল')),
+    C(ic('fan'), L4('पंखा', 'fan', 'pankha', 'পাখা')), C('🚪', L4('दरवाज़ा', 'door', 'darwaaza', 'দরজা')), C(ic('window'), L4('खिड़की', 'window', 'khidki', 'জানালা')), C('🕰️', L4('घड़ी', 'clock', 'ghadi', 'ঘড়ি')),
+    C('📺', L4('टीवी', 'TV', 'TV', 'টিভি')), C(ic('fridge'), L4('फ़्रिज', 'fridge', 'fridge', 'ফ্রিজ')), C(ic('bucket'), L4('बाल्टी', 'bucket', 'baalti', 'বালতি')), C('🧹', L4('झाड़ू', 'broom', 'jhaadu', 'ঝাড়ু')),
+  ] },
+};
+// the call game: {g} = who is calling. Answer 0 of line 0 changes with the caller (कैसी / कैसे).
+export const CALL = {
+  who: L4('किससे बात करोगे?', 'Who will you talk to?', 'Kisse baat karoge?', 'কার সঙ্গে কথা বলবে?'),
+  people: [['👵', 'nani', 'f'], ['👵', 'dadi', 'f'], ['👴', 'nana', 'm'], ['👴', 'dada', 'm']].map(([e, k, s]) => ({ e, k, s, n: NM[k] })),
+  ring: L4('{g} का फ़ोन आया!', '{g} is calling!', '{g} ka phone aaya!', '{g} ফোন করেছে!'),
+  video: L4('{g} की वीडियो कॉल आई!', '{g} is video calling!', '{g} ki video call aayi!', '{g} ভিডিও কল করেছে!'),
+  pick: L4('📞 उठाओ', '📞 Answer', '📞 Uthao', '📞 ধরো'),
+  tap: L4('जवाब छूकर बोलो 👆', 'Tap an answer to say it 👆', 'Jawaab chhookar bolo 👆', 'উত্তর ছুঁয়ে বলো 👆'),
+  end: L4('कितनी प्यारी बातें कीं! 💛', 'What a lovely chat! 💛', 'Kitni pyaari baatein keen! 💛', 'কী সুন্দর গল্প হলো! 💛'),
+  lines: [
+    [L4('हेलो! मेरा प्यारा बच्चा कैसा है?', 'Hello! How is my sweet little one?', 'Hello! Mera pyaara bachcha kaisa hai?', 'হ্যালো! আমার সোনা কেমন আছে?'),
+      { f: L4('मैं ठीक हूँ, {g}! आप कैसी हो?', 'I’m fine, {g}! How are you?', 'Main theek hoon, {g}! Aap kaisi ho?', 'আমি ভালো আছি, {g}! তুমি কেমন আছ?'), m: L4('मैं ठीक हूँ, {g}! आप कैसे हो?', 'I’m fine, {g}! How are you?', 'Main theek hoon, {g}! Aap kaise ho?', 'আমি ভালো আছি, {g}! তুমি কেমন আছ?') },
+      L4('नमस्ते {g}!', 'Hello {g}!', 'Namaste {g}!', 'নমস্কার {g}!')],
+    [L4('मैं भी ठीक हूँ। आज तुमने क्या खाया?', 'I’m fine too. What did you eat today?', 'Main bhi theek hoon. Aaj tumne kya khaaya?', 'আমিও ভালো আছি। আজ কী খেয়েছ?'), L4('दाल-चावल!', 'Dal and rice!', 'Daal-chaawal!', 'ডাল-ভাত!'), L4('रोटी-सब्ज़ी!', 'Roti and veggies!', 'Roti-sabzi!', 'রুটি-তরকারি!')],
+    [L4('वाह! आज क्या खेला?', 'Yum! What did you play today?', 'Waah! Aaj kya khela?', 'বাহ্! আজ কী খেললে?'), L4('गेंद से खेला!', 'I played with a ball!', 'Gend se khela!', 'বল খেললাম!'), L4('चित्र बनाया!', 'I drew a picture!', 'Chitra banaya!', 'ছবি আঁকলাম!')],
+    [L4('बहुत बढ़िया! मुझे एक गाना सुनाओगे?', 'Wonderful! Will you sing me a song?', 'Bahut badhiya! Mujhe ek gaana sunaoge?', 'খুব ভালো! আমাকে একটা গান শোনাবে?'), L4('हाँ! ला-ला-ला 🎶', 'Yes! La-la-la 🎶', 'Haan! La-la-la 🎶', 'হ্যাঁ! লা-লা-লা 🎶'), L4('अगली बार, {g}!', 'Next time, {g}!', 'Agli baar, {g}!', 'পরের বার, {g}!')],
+    [L4('तुम्हारी बहुत याद आती है। जल्दी मिलने आना!', 'I miss you so much. Come and see me soon!', 'Tumhari bahut yaad aati hai. Jaldi milne aana!', 'তোমার কথা খুব মনে পড়ে। তাড়াতাড়ি দেখা করতে এসো!'), L4('आपकी भी याद आती है!', 'I miss you too!', 'Aapki bhi yaad aati hai!', 'আমারও তোমার কথা মনে পড়ে!'), L4('जल्दी मिलेंगे, {g}!', 'See you soon, {g}!', 'Jaldi milenge, {g}!', 'শিগগির দেখা হবে, {g}!')],
+    [L4('अच्छा, बाय! ढेर सारा प्यार!', 'Okay, bye! Lots of love!', 'Achchha, bye! Dher saara pyaar!', 'আচ্ছা, টাটা! অনেক অনেক আদর!'), L4('बाय {g}! लव यू!', 'Bye {g}! Love you!', 'Bye {g}! Love you!', 'টাটা {g}! লাভ ইউ!'), L4('टाटा! 👋', 'Ta-ta! 👋', 'Ta-ta! 👋', 'আবার কথা বলব! 👋')],
+  ],
+};
+// Nani's voice: recorded on this phone only (IndexedDB), never uploaded
+export const AWAAZ = {
+  h: L4('नानी-दादी की आवाज़', 'Nani’s and Dadi’s voice', 'Nani-Dadi ki awaaz', 'দিদা-ঠাকুমার গলা'),
+  kid: L4('छूकर सुनो 👆', 'Tap to listen 👆', 'Chhookar suno 👆', 'ছুঁয়ে শোনো 👆'),
+  none: L4('अभी कोई आवाज़ नहीं है। मम्मी-पापा से कहो, नानी-दादी की आवाज़ रिकॉर्ड करें!', 'No voices yet. Ask Mummy or Papa to record Nani’s or Dadi’s voice!', 'Abhi koi awaaz nahi hai. Mummy-Papa se kaho, Nani-Dadi ki awaaz record karein!', 'এখনও কোনো গলা নেই। মা-বাবাকে বলো দিদা-ঠাকুমার গলা রেকর্ড করতে!'),
+  parent: L4('🔒 मम्मी-पापा: आवाज़ रिकॉर्ड करें', '🔒 Mummy-Papa: record voices', '🔒 Mummy-Papa: awaaz record karein', '🔒 মা-বাবা: গলা রেকর্ড করুন'),
+  note: L4('नानी, दादी या कोई भी अपनों में से फ़ोन के पास बोलें। आवाज़ सिर्फ़ इसी फ़ोन में रहती है, कहीं अपलोड नहीं होती। ये आवाज़ें फ़ोन वाले खेल में और इनाम मिलने पर बजती हैं।', 'Nani, Dadi or anyone in the family speaks near the phone. Voices stay only on this phone and are never uploaded. They play in the call game and when a star is won.', 'Nani, Dadi ya apnon mein se koi bhi phone ke paas bolein. Awaaz sirf isi phone mein rehti hai, kahin upload nahi hoti. Yeh awaazein phone wale khel mein aur inaam milne par bajti hain.', 'দিদা, ঠাকুমা বা পরিবারের যে কেউ ফোনের কাছে বলুন। গলা শুধু এই ফোনেই থাকে, কোথাও আপলোড হয় না। ফোনের খেলায় আর তারা পেলে এগুলো বাজে।'),
+  slots: [
+    ['👋', 'hello', L4('हेलो! (फ़ोन वाले खेल की शुरुआत में)', 'Hello! (starts the call game)', 'Hello! (phone wale khel ki shuruaat mein)', 'হ্যালো! (ফোনের খেলার শুরুতে)')],
+    ['🧒', 'naam', L4('बच्चे का नाम, प्यार से', 'The child’s name, said with love', 'Bachche ka naam, pyaar se', 'ছোট্টর নাম, আদর করে')],
+    ['⭐', 'shabash', L4('शाबाश! (इनाम मिलने पर)', 'Well done! (when a star is won)', 'Shabaash! (inaam milne par)', 'সাবাশ! (তারা পেলে)')],
+    ['🌙', 'raat', L4('शुभ रात्रि', 'Good night', 'Shubh raatri', 'শুভ রাত্রি')],
+    ['🎶', 'lori', L4('लोरी या कोई गाना (1 मिनट तक)', 'A lullaby or a song (up to 1 minute)', 'Lori ya koi gaana (1 minute tak)', 'ঘুমপাড়ানি গান বা যে কোনো গান (১ মিনিট পর্যন্ত)')],
+    ['💛', 'pyaar', L4('प्यार भरी कोई बात', 'A loving message', 'Pyaar bhari koi baat', 'আদরের যে কোনো কথা')],
+  ],
+  rec: L4('⏺ रिकॉर्ड', '⏺ Record', '⏺ Record', '⏺ রেকর্ড'), stop: L4('⏹ रोकें', '⏹ Stop', '⏹ Rokein', '⏹ থামান'), del: L4('🗑 मिटाएँ', '🗑 Delete', '🗑 Mitaayein', '🗑 মুছুন'),
+  nomic: L4('इस फ़ोन या ब्राउज़र में रिकॉर्डिंग नहीं हो सकती, या माइक की अनुमति नहीं मिली।', 'Recording isn’t possible on this phone or browser, or the microphone was not allowed.', 'Is phone ya browser mein recording nahi ho sakti, ya mic ki anumati nahi mili.', 'এই ফোন বা ব্রাউজারে রেকর্ড করা যাচ্ছে না, বা মাইকের অনুমতি মেলেনি।'),
+  back: L4('◀ बच्चे वाला हिस्सा', '◀ Back to the child’s page', '◀ Bachche wala hissa', '◀ ছোটদের পাতায়'),
+};

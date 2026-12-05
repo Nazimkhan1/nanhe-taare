@@ -3,7 +3,7 @@
 // the level follows the child (nt-level, per game), +1 ⭐ when a game is done.
 // Games: khelo/gayab · dimaag/jigsaw, maze · coding/teer, loop, raasta, galti · ganit/ghadi, sikke, naap · likho/hindi, abc, bangla, ginti · inaam/certificate · sangeet/bansuri, band
 
-import { COMMON, YOGA, MANN, VIGYAN, DUNIYA, SONA, STORY, LORI_WORDS, STORY_UI, SONGS, SONG_UI, STORIES, LISTEN, FESTS, FEST_UI } from './gyaan.js?v=5';
+import { COMMON, YOGA, MANN, VIGYAN, DUNIYA, SONA, STORY, LORI_WORDS, STORY_UI, SONGS, SONG_UI, STORIES, LISTEN, FESTS, FEST_UI, PARIVAAR, CALL, AWAAZ } from './gyaan.js?v=6';
 
 const L4 = (hi, en, hinglish, bn) => [hi, en, hinglish, bn];
 let A, root, section = '', game = '', D = null, st = {}, timers = [], ivals = [], clip = null, ctx = null;
@@ -775,6 +775,7 @@ const drawLearn = () => {
 const sayLearn = () => { const [, name, fact] = st.S.cards[st.i]; sayQ(fact ? `${uv(name)}. ${uv(fact)}` : uv(name)); };
 const learnQuiz = () => {
   const S = st.S;
+  if (S.ask) { const next = deal(S.ask); rounds(() => { const [q, os] = next(); return qRound(q, os.map(([e, l]) => optHtml(e, l)), 0, { after: () => sayQ(uv(os[0][1])) }); }); return; }
   if (S.quiz) { const next = deal(S.quiz); rounds(() => { const [q, os, ok] = next(); return qRound(q, os.map((e) => `<span class="kem">${e}</span>`), ok); }); return; }
   const next = deal(S.cards.map((_, i) => i));
   rounds(() => { const k = next(); const nm = S.cards[k][1]; return qRound(COMMON.hearPick, S.cards.map((c) => `<span class="kem">${c[0]}</span>`), k, { prompt: '<span class="kbig">🔊</span>', speak: () => sayQ(uv(nm)), after: () => sayQ(uv(nm)) }); });
@@ -1202,6 +1203,98 @@ const ulti = () => {
   later(() => sayQ(leftText(top, true)), 300);
 };
 
+// ================= Parivaar: family words, the call game, and family voices kept on this phone
+const vdb = () => new Promise((res, rej) => { const r = indexedDB.open('nt-voice', 1); r.onupgradeneeded = () => r.result.createObjectStore('clips'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const vtx = (mode, fn) => vdb().then((db) => new Promise((res) => { const tx = db.transaction('clips', mode); const q = fn(tx.objectStore('clips')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => res(null); })).catch(() => null);
+const vget = (k) => vtx('readonly', (s) => s.get(k));
+const vput = (k, blob) => vtx('readwrite', (s) => s.put(blob, k));
+const vdel = (k) => vtx('readwrite', (s) => s.delete(k));
+const vkeys = () => vtx('readonly', (s) => s.getAllKeys()).then((k) => k || []);
+// plays a family clip if there is one; resolves true when it played to the end, false if there is none
+const voicePlay = (k) => vget(k).then((b) => new Promise((res) => {
+  if (!b || !A.settings().sound) { res(false); return; }
+  try { speechSynthesis.cancel(); } catch (e) { /* none */ }
+  if (clip) clip.pause(); const url = URL.createObjectURL(b); clip = new Audio(url);
+  clip.onended = () => { URL.revokeObjectURL(url); res(true); }; clip.onerror = () => res(false); clip.play().catch(() => res(false));
+}));
+let recNow = null;
+const recStop = () => { if (recNow && recNow.state === 'recording') recNow.stop(); };
+const awaaz = () => {
+  st = { say: () => sayQ(uv(AWAAZ.kid)) };
+  vkeys().then((have) => {
+    if (!box()) return; const S = AWAAZ.slots.filter((s) => have.includes(s[1]));
+    box().innerHTML = `<p class="sub">${esc(u(S.length ? AWAAZ.kid : AWAAZ.none))}</p>
+      <div class="kvlist">${S.map(([e, k, l]) => `<button class="kvplay" data-vplay="${k}"><span class="kbig">${e}</span><b>${esc(u(l).replace(/\s*\(.*\)$/, ''))}</b></button>`).join('')}</div>
+      <div class="wnav"><button class="btn ghost" data-k="vparent">${esc(u(AWAAZ.parent))}</button></div>`;
+    if (!S.length) later(() => sayQ(uv(AWAAZ.none)), 300);
+  });
+};
+const voiceAdmin = () => {
+  st = { admin: true, say: () => {} };
+  vkeys().then((have) => {
+    if (!box()) return;
+    box().innerHTML = `<p class="hstep">${esc(u(AWAAZ.h))} 🎙️</p><p class="kfact">${esc(u(AWAAZ.note))}</p>
+      <div class="kvadmin">${AWAAZ.slots.map(([e, k, l]) => { const got = have.includes(k); return `<div class="kvrow${got ? ' got' : ''}"><span class="kvslot">${e}</span><b>${esc(u(l))}${got ? ' ✅' : ''}</b>
+        <div class="kvbtns"><button class="btn" data-vrec="${k}" id="kvr-${k}">${esc(u(AWAAZ.rec))}</button>${got ? `<button class="btn ghost" data-vplay="${k}">▶</button><button class="btn ghost" data-vdel="${k}">${esc(u(AWAAZ.del))}</button>` : ''}</div></div>`; }).join('')}</div>
+      <p class="ksmall2" id="kvmsg"></p><div class="wnav"><button class="btn ghost" data-k="vkid">${esc(u(AWAAZ.back))}</button></div>`;
+  });
+};
+const voiceRec = (k) => {
+  if (recNow && recNow.state === 'recording') { recStop(); return; }
+  const msg = (t) => { const m = document.getElementById('kvmsg'); if (m) m.textContent = t; };
+  if (!navigator.mediaDevices || !window.MediaRecorder) { msg(u(AWAAZ.nomic)); return; }
+  try { speechSynthesis.cancel(); } catch (e) { /* none */ }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+    const mr = new MediaRecorder(stream); const chunks = []; recNow = mr;
+    const b = document.getElementById(`kvr-${k}`); if (b) { b.textContent = u(AWAAZ.stop); b.classList.add('reclive'); }
+    mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => { stream.getTracks().forEach((t) => t.stop()); recNow = null; const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' }); (blob.size > 800 ? vput(k, blob) : Promise.resolve()).then(() => { if (st.admin) voiceAdmin(); }); };
+    mr.start(); later(recStop, k === 'lori' ? 60000 : 15000);
+  }).catch(() => msg(u(AWAAZ.nomic)));
+};
+// the call game: Nani (or Dadi, Nana, Dada) calls; Nani's line is spoken; the child taps one of two answers
+const callGame = (video) => {
+  st = { video, say: () => sayQ(uv(CALL.who)) };
+  box().innerHTML = `<p class="sub">${esc(u(CALL.who))}</p><div class="tiles">${CALL.people.map((p, i) => `<button class="tile c${i + 1}" data-cw="${i}"><span class="e">${p.e}</span><b>${esc(u(p.n))}</b></button>`).join('')}</div>`;
+  later(() => sayQ(uv(CALL.who)), 300);
+};
+const gName = (s, voice) => s.replaceAll('{g}', voice ? uv(st.who.n) : u(st.who.n));
+const callRing = (i) => {
+  const video = st.video; st = { video, who: CALL.people[i], line: -1, secs: 0, busy: false }; const W = st.who;
+  st.say = () => sayQ(gName(uv(video ? CALL.video : CALL.ring), true));
+  box().innerHTML = `<div class="kcall${video ? ' vid' : ''} ring"><p class="kcalltop">${video ? '📹' : '📞'} ${esc(gName(u(video ? CALL.video : CALL.ring)))}</p><div class="kcallav"><span>${W.e}</span></div><b class="kcallname">${esc(u(W.n))}</b>
+    <button class="kcallpick" data-k="callpick">${esc(u(CALL.pick))}</button></div>`;
+  const ring = () => { note(880, 0.25, 'sine', 0.12); note(660, 0.25, 'sine', 0.12, 0.3); };
+  ring(); ivals.push(setInterval(ring, 1600));
+  later(() => sayQ(gName(uv(video ? CALL.video : CALL.ring), true)), 400);
+};
+const callPick = () => {
+  ivals.forEach((x) => { clearInterval(x); clearTimeout(x); }); ivals = []; A.pop();
+  const W = st.who; const video = st.video; const me = (A.profile() || {}).av || '🧒';
+  box().innerHTML = `<div class="kcall on${video ? ' vid' : ''}"><div class="kcallhead"><span class="kcallsm">${W.e}</span><b>${esc(u(W.n))}</b><i id="kctime">00:00</i></div>
+    ${video ? `<div class="kvidbox"><span class="kvidbig">${W.e}</span><span class="kvidme">${me}</span></div>` : ''}
+    <div class="kchat" id="kchat"></div><div class="kcans" id="kcans"></div></div>`;
+  ivals.push(setInterval(() => { st.secs++; const t = document.getElementById('kctime'); if (t) t.textContent = `${String(Math.floor(st.secs / 60)).padStart(2, '0')}:${String(st.secs % 60).padStart(2, '0')}`; }, 1000));
+  voicePlay('hello').then(() => callLine(0));
+};
+const bubble = (who, text) => { const c = document.getElementById('kchat'); if (!c) return; c.insertAdjacentHTML('beforeend', `<p class="kcb ${who}">${esc(text)}</p>`); c.scrollTop = c.scrollHeight; };
+const callLine = (i) => {
+  if (!document.getElementById('kchat')) return;
+  st.line = i; const L = CALL.lines[i]; const A0 = L[1].f ? L[1][st.who.s] : L[1]; st.ans = [A0, L[2]];
+  st.say = () => sayQ(gName(uv(L[0]), true));
+  bubble('them', gName(u(L[0]))); const box2 = document.getElementById('kcans'); box2.innerHTML = '';
+  sayQ(gName(uv(L[0]), true), () => later(() => { const b = document.getElementById('kcans'); if (b && st.line === i) b.innerHTML = `<p class="ksmall2">${esc(u(CALL.tap))}</p>${st.ans.map((a, j) => `<button class="kca" data-ca="${j}">${esc(gName(u(a)))}</button>`).join('')}`; }, 200));
+  later(() => { const b = document.getElementById('kcans'); if (b && st.line === i && !b.innerHTML) b.innerHTML = `<p class="ksmall2">${esc(u(CALL.tap))}</p>${st.ans.map((a, j) => `<button class="kca" data-ca="${j}">${esc(gName(u(a)))}</button>`).join('')}`; }, 6000);
+};
+const callAnswer = (j) => {
+  const i = st.line; if (st.busy) return; st.busy = true; const a = st.ans[j];
+  document.getElementById('kcans').innerHTML = ''; bubble('me', gName(u(a)));
+  const next = () => { st.busy = false; if (i + 1 < CALL.lines.length) later(() => callLine(i + 1), 500); else later(callEnd, 800); };
+  if (i === 3 && j === 0) { [523.25, 659.25, 783.99, 659.25, 523.25].forEach((f, k) => note(f, 0.3, 'triangle', 0.16, k * 0.3)); later(next, 1800); return; }
+  A.say(gName(uv(a), true).replace(/[👋🎶]/gu, ''), { lang: vlang(), onend: next });
+};
+const callEnd = () => { ivals.forEach((x) => { clearInterval(x); clearTimeout(x); }); ivals = []; note(440, 0.2, 'sine', 0.1); note(330, 0.3, 'sine', 0.1, 0.22); finish(CALL.end); };
+
 // ---------------- screen
 const GAMES = {
   gayab: () => rounds(gayab), jigsaw, maze, teer: coding, loop: coding, raasta: coding, galti: coding,
@@ -1214,6 +1307,8 @@ const GAMES = {
   sone: bedStory, chitra: () => storyPlay(STORIES.meethu), naam: () => storyPlay(STORIES.beej), suno: listen,
   christmas: () => festPlay('christmas'), diwali: () => festPlay('diwali'), holi: () => festPlay('holi'), eid: () => festPlay('eid'), vaisakhi: () => festPlay('vaisakhi'),
   onam: () => festPlay('onam'), pongal: () => festPlay('pongal'), durga: () => festPlay('durga'), rakhi: () => festPlay('rakhi'), ganesh: () => festPlay('ganesh'), ulti,
+  naani: () => learn(PARIVAAR.naani), rishte: () => learn(PARIVAAR.rishte), namaste: () => learn(PARIVAAR.namaste), khana: () => learn(PARIVAAR.khana), ghar: () => learn(PARIVAAR.ghar),
+  phone: () => callGame(false), video: () => callGame(true), awaaz,
   kavita: () => songPlay(SONGS.kavita), baalgeet: () => songPlay(SONGS.baalgeet), gintigeet: () => songPlay(SONGS.gintigeet),
 };
 export const GAME_IDS = Object.keys(GAMES);
@@ -1226,10 +1321,10 @@ const finish = (title, note) => {
   b.innerHTML = `<div class="donebox"><div class="burst">${['⭐', '✨', '🌟', '💛', '⭐', '✨', '🎉', '🌟'].map((e, i) => `<i style="--a:${i * 45}deg">${e}</i>`).join('')}</div>
     <img class="doneTaara" src="img/taara/taara-jump.svg" alt=""><h2>${esc(title || u(UI.done))}</h2>${note ? `<p class="kfact">${esc(u(note))}</p>` : ''}<p class="plus">+1 ⭐</p>
     <div class="wnav"><button class="btn" data-k="again">${esc(u(UI.again))}</button><button class="btn ghost" data-k="up">${esc(u(UI.more))}</button></div></div>`;
-  b.hidden = false; A.chime(); sayQ(note ? uv(note) : tl ? uv(tl) : title || uv(UI.done));
+  b.hidden = false; A.chime(); sayQ(note ? uv(note) : tl ? uv(tl) : title || uv(UI.done), () => { if (!document.getElementById('kdone').hidden) voicePlay('shabash'); });
 };
 const start = () => { document.getElementById('kdone').hidden = true; taps = 0; starGiven = false; GAMES[game](); };
-export const unmount = () => { timers.forEach(clearTimeout); timers = []; ivals.forEach((x) => { clearInterval(x); clearTimeout(x); }); ivals = []; document.documentElement.classList.remove('nt-night'); fluteKill(); if (clip) { clip.pause(); clip = null; } if (A) A.stopSay(); };
+export const unmount = () => { recStop(); timers.forEach(clearTimeout); timers = []; ivals.forEach((x) => { clearInterval(x); clearTimeout(x); }); ivals = []; document.documentElement.classList.remove('nt-night'); fluteKill(); if (clip) { clip.pause(); clip = null; } if (A) A.stopSay(); };
 export const mount = (api, el, sec, g, title) => {
   A = api; unmount(); root = el; section = sec; game = g;
   if (!GAMES[g]) { location.replace(`#${sec}`); return; }
@@ -1251,6 +1346,11 @@ export const mount = (api, el, sec, g, title) => {
     if (d.fr != null) { giveTo(t, +d.fr); return; }
     if (d.hi != null) { tapHello(t, +d.hi); return; }
     if (d.ft != null) { festTap(t, +d.ft); return; }
+    if (d.cw != null) { A.pop(); callRing(+d.cw); return; }
+    if (d.ca != null) { callAnswer(+d.ca); return; }
+    if (d.vplay) { voicePlay(d.vplay); return; }
+    if (d.vrec) { voiceRec(d.vrec); return; }
+    if (d.vdel) { vdel(d.vdel).then(voiceAdmin); return; }
     if (d.fw != null) { festWord(t, +d.fw); return; }
     if (d.fgo) { A.pop(); location.hash = `#tyohaar/${d.fgo}`; return; }
     A.pop();
@@ -1265,6 +1365,9 @@ export const mount = (api, el, sec, g, title) => {
     if (d.k === 'sleepstop') { sleepEnd(); document.documentElement.classList.remove('nt-night'); unmount(); A.up(section); return; }
     if (d.listen != null) { const [, S, art] = st.list[+d.listen]; A.pop(); storyPlay(art ? Object.assign({ art }, S) : S, true, true); return; }
     if (d.k === 'festact') { festAct(); return; }
+    if (d.k === 'callpick') { callPick(); return; }
+    if (d.k === 'vparent') { A.pop(); (A.gate || ((f) => f()))(voiceAdmin); return; }
+    if (d.k === 'vkid') { recStop(); awaaz(); return; }
     if (d.k === 'storyagain') { document.getElementById('kdone').hidden = true; storyPlay(st.S, st.auto, st.listen); return; }
     if (d.k === 'songplay') { songStart(); return; }
     if (d.k === 'songread') { songRead(); return; }

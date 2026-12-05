@@ -199,9 +199,9 @@
       ['🧶', N('रक्षा बंधन', 'Raksha Bandhan', 'Raksha Bandhan', 'রাখিবন্ধন'), '', 'tyohaar/rakhi'], ['🐘', N('गणेश चतुर्थी', 'Ganesh Chaturthi', 'Ganesh Chaturthi', 'গণেশ চতুর্থী'), '', 'tyohaar/ganesh'], ['🌼', N('ओणम', 'Onam', 'Onam', 'ওনাম'), '', 'tyohaar/onam'],
       ['🌸', N('दुर्गा पूजा', 'Durga Puja', 'Durga Puja', 'দুর্গাপুজো'), '', 'tyohaar/durga'], ['🪔', N('दिवाली', 'Diwali', 'Diwali', 'দিওয়ালি'), '', 'tyohaar/diwali']] },
     { id: 'parivaar', e: '👨‍👩‍👧', c: 5, n: N('परिवार', 'Family', 'Parivaar', 'পরিবার'), s: N('नानी-दादी से बात', 'Talk with Nani and Dadi', 'Nani-Dadi se baat', 'দাদু-দিদার সঙ্গে কথা'), items: [
-      ['👵', N('नाना-नानी, दादा-दादी', 'Grandparents', 'Nana-Nani, Dada-Dadi', 'দাদু-দিদা, নানা-নানি')], ['👨‍👩‍👧', N('चाचा, मामा, बुआ, मौसी', 'Uncles and aunts', 'Chacha, Mama, Bua, Mausi', 'কাকা, মামা, পিসি, মাসি')],
-      ['🙏', N('नमस्ते, सलाम', 'Greetings', 'Namaste, Salaam', 'নমস্কার, সালাম')], ['📞', N('फ़ोन पर क्या बोलें', 'Phone talk with Nani', 'Phone par kya bolein', 'ফোনে কী বলবে')],
-      ['🍛', N('घर का खाना', 'Food at home', 'Ghar ka khana', 'বাড়ির খাবার')], ['🏠', N('घर की चीज़ें', 'Things at home', 'Ghar ki cheezein', 'বাড়ির জিনিস')], ['🎙️', N('नानी की आवाज़', 'Nani’s voice', 'Nani ki awaaz', 'দিদার গলা')], ['📹', N('नानी से बात (वीडियो कॉल खेल)', 'Nani call game', 'Nani se baat (video call khel)', 'দিদার সঙ্গে কথা (ভিডিও কল খেলা)')]] },
+      ['👵', N('नाना-नानी, दादा-दादी', 'Grandparents', 'Nana-Nani, Dada-Dadi', 'দাদু-দিদা, নানা-নানি'), '', 'parivaar/naani'], ['👨‍👩‍👧', N('चाचा, मामा, बुआ, मौसी', 'Uncles and aunts', 'Chacha, Mama, Bua, Mausi', 'কাকা, মামা, পিসি, মাসি'), '', 'parivaar/rishte'],
+      ['🙏', N('नमस्ते, सलाम', 'Greetings', 'Namaste, Salaam', 'নমস্কার, সালাম'), '', 'parivaar/namaste'], ['📞', N('फ़ोन पर क्या बोलें', 'Phone talk with Nani', 'Phone par kya bolein', 'ফোনে কী বলবে'), '', 'parivaar/phone'],
+      ['🍛', N('घर का खाना', 'Food at home', 'Ghar ka khana', 'বাড়ির খাবার'), '', 'parivaar/khana'], ['🏠', N('घर की चीज़ें', 'Things at home', 'Ghar ki cheezein', 'বাড়ির জিনিস'), '', 'parivaar/ghar'], ['🎙️', N('नानी की आवाज़', 'Nani’s voice', 'Nani ki awaaz', 'দিদার গলা'), '', 'parivaar/awaaz'], ['📹', N('नानी से बात (वीडियो कॉल खेल)', 'Nani call game', 'Nani se baat (video call khel)', 'দিদার সঙ্গে কথা (ভিডিও কল খেলা)'), '', 'parivaar/video']] },
     { id: 'duniya', e: '🌏', c: 2, n: N('दुनिया', 'Our World', 'Duniya', 'পৃথিবী'), s: N('देश · आसमान · मौसम', 'Countries · sky · weather', 'Desh · aasmaan · mausam', 'দেশ · আকাশ · আবহাওয়া'), items: [
       ['🗺️', N('देश और झंडे', 'Countries and flags', 'Desh aur jhande', 'দেশ আর পতাকা'), '', 'duniya/jhande'], ['👋', N('दुनिया का "हैलो"', 'Hello around the world', 'Duniya ka "hello"', 'নানা ভাষায় "হ্যালো"'), '', 'duniya/hello'],
       ['🌦️', N('मौसम', 'Weather and seasons', 'Mausam', 'আবহাওয়া আর ঋতু'), '', 'duniya/mausam'], ['🪐', N('सूरज, चाँद, तारे', 'Sun, moon and stars', 'Sooraj, chaand, taare', 'সূর্য, চাঁদ, তারা'), '', 'duniya/aasmaan'],
@@ -880,9 +880,9 @@
   };
 
   // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name
-  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara', 'coding', 'mann', 'vigyan', 'duniya', 'sona', 'gaao', 'kahani', 'tyohaar'];
+  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara', 'coding', 'mann', 'vigyan', 'duniya', 'sona', 'gaao', 'kahani', 'tyohaar', 'parivaar'];
   // games in khel2.js (plan §23 batch A); the rest are in khel.js
-  const K2 = ['gayab', 'jigsaw', 'maze', 'teer', 'loop', 'raasta', 'galti', 'ghadi', 'sikke', 'naap', 'hindi', 'abc', 'bangla', 'ginti', 'certificate', 'bansuri', 'band', 'asan', 'chalo', 'naacho', 'kehti', 'bhavna', 'brush', 'haath', 'baantna', 'shukriya', 'raat', 'sadak', 'chumbak', 'tairna', 'indradhanush', 'titli', 'dino', 'antariksh', 'jhande', 'hello', 'mausam', 'aasmaan', 'paudhe', 'janwar', 'paani', 'timer', 'neend', 'kahani', 'lori', 'sone', 'chitra', 'naam', 'suno', 'kavita', 'baalgeet', 'gintigeet', 'christmas', 'diwali', 'holi', 'eid', 'vaisakhi', 'onam', 'pongal', 'durga', 'rakhi', 'ganesh', 'ulti'];
+  const K2 = ['gayab', 'jigsaw', 'maze', 'teer', 'loop', 'raasta', 'galti', 'ghadi', 'sikke', 'naap', 'hindi', 'abc', 'bangla', 'ginti', 'certificate', 'bansuri', 'band', 'asan', 'chalo', 'naacho', 'kehti', 'bhavna', 'brush', 'haath', 'baantna', 'shukriya', 'raat', 'sadak', 'chumbak', 'tairna', 'indradhanush', 'titli', 'dino', 'antariksh', 'jhande', 'hello', 'mausam', 'aasmaan', 'paudhe', 'janwar', 'paani', 'timer', 'neend', 'kahani', 'lori', 'sone', 'chitra', 'naam', 'suno', 'kavita', 'baalgeet', 'gintigeet', 'christmas', 'diwali', 'holi', 'eid', 'vaisakhi', 'onam', 'pongal', 'durga', 'rakhi', 'ganesh', 'ulti', 'naani', 'rishte', 'namaste', 'phone', 'khana', 'ghar', 'awaaz', 'video'];
   let khel2Mod = null;
   let khelMod = null;
   const stopKhel = () => { if (khelMod) khelMod.unmount(); if (khel2Mod) khel2Mod.unmount(); };
@@ -892,7 +892,7 @@
     if (!it) { location.replace(`#${sec}`); return; }
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip');
-    (K2.includes(g) ? import('./khel2.js?v=6').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+    (K2.includes(g) ? import('./khel2.js?v=7').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   const go = (id) => { navStack.push(curHash()); location.hash = id; };
