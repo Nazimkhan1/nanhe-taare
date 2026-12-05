@@ -72,3 +72,21 @@ img.kshadow { width: 130px; height: 130px; }
 .kstk.got { background: #fff; border: 3px solid #FCC419; color: var(--ink); box-shadow: 0 4px 0 #FAB005; }
 .kstk.got .ks { filter: drop-shadow(0 3px 3px rgba(0,0,0,.15)); }
 .kstk.boing { animation: boing .45s ease; }
+/* Aaj ka Sitara */
+.kpath { display: flex; gap: 6px; margin: 0 0 10px; }
+.kpath span { flex: 1; text-align: center; font-size: 13px; font-weight: 800; padding: 8px 2px; border-radius: 999px; background: #fff; color: var(--muted); border: 2px solid #FFE3BF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpath span.on { background: var(--orange); color: #fff; border-color: var(--orange); }
+.kpath span.ok { background: #EBFBEE; color: #2B8A3E; border-color: #8CE99A; }
+.ktask p { font-size: 20px !important; font-weight: 700; color: var(--ink) !important; line-height: 1.5 !important; }
+.kdoneday { text-align: center; }
+.kbtext + .ksky, .kdoneday + .ksky { margin-top: 10px; }
+.ksky { position: relative; height: 240px; border-radius: 28px; background: radial-gradient(ellipse at 30% 20%, #3b3a78 0%, #1e1b4b 60%, #14122e 100%); overflow: hidden; margin: 0 0 14px; box-shadow: inset 0 0 30px rgba(0,0,0,.4); }
+.ksky.sm { height: 150px; margin: 10px 0 0; }
+.ksky i { position: absolute; font-style: normal; font-size: 18px; transform: translate(-50%, -50%); animation: twinkle 3s ease-in-out infinite; }
+.ksky i:nth-child(3n) { animation-delay: 1s; } .ksky i:nth-child(3n+1) { animation-delay: 2s; }
+.ksky i.new { font-size: 30px; animation: popIn .8s cubic-bezier(.2,.9,.3,1.6), twinkle 3s 1s ease-in-out infinite; }
+.ksky .kmoon { position: absolute; right: 16px; top: 12px; font-size: 34px; }
+.ksky b { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #FFE8CC; font-size: 18px; }
+@keyframes twinkle { 50% { opacity: .55; transform: translate(-50%, -50%) scale(.85); } }
+.calm { z-index: 60; background: rgba(20,18,46,.82); }
+.calm .donebox { background: #FFF9EC; }

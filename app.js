@@ -83,8 +83,15 @@
       ['📈 हर हफ़्ते बच्चे की प्रगति', '📈 Weekly progress report', '📈 Har hafte bachche ki pragati', '📈 প্রতি সপ্তাহের অগ্রগতি'],
       ['👧👦 4 बच्चों तक की अलग प्रोफ़ाइल', '👧👦 Separate profiles for up to 4 children', '👧👦 4 bachchon tak ki alag profile', '👧👦 ৪ জন শিশু পর্যন্ত আলাদা প্রোফাইল'],
       ['🗣️ उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम सीखना', '🗣️ Learn Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam', '🗣️ Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam seekhna', '🗣️ উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম শেখা']],
-    pTime: ['रोज़ का समय (जल्द)', 'Daily time limit (soon)', 'Roz ka samay (jald)', 'রোজের সময়সীমা (শিগগির)'],
-    pTimeP: ['15 / 30 / 45 मिनट चुन पाएँगे; समय पूरा होने पर तारा कहेगी "आराम का समय 😴"।', 'You will pick 15 / 30 / 45 minutes; when time is up, Taara says "rest time 😴".', '15 / 30 / 45 minute chun payenge; samay poora hone par Taara kahegi "aaram ka time 😴".', '১৫ / ৩০ / ৪৫ মিনিট বাছা যাবে; সময় শেষ হলে তারা বলবে "বিশ্রামের সময় 😴"।'],
+    pTime: ['खेलने का समय', 'Play time', 'Khelne ka samay', 'খেলার সময়'],
+    pTimeP: ['इतने मिनट लगातार खेलने के बाद तारा प्यार से "आराम का समय 😴" कहेगी। आगे खेलने के लिए मम्मी-पापा का सवाल हल करना होगा।', 'After this many minutes in a row, Taara gently says "rest time 😴". To keep playing, a grown-up answers the parent question.', 'Itne minute lagaataar khelne ke baad Taara pyaar se "aaram ka time 😴" kahegi. Aage khelne ke liye Mummy-Papa ka sawaal hal karna hoga.', 'এত মিনিট টানা খেলার পর তারা আদর করে বলবে "বিশ্রামের সময় 😴"। আরও খেলতে বড়দের প্রশ্নের উত্তর দিতে হবে।'],
+    noLimit: ['कोई सीमा नहीं', 'No limit', 'Koi seema nahi', 'কোনো সীমা নেই'],
+    mins: ['मिनट', 'min', 'minute', 'মিনিট'],
+    calmH: ['आज बहुत अच्छा खेले! 🌙', 'You played so well today! 🌙', 'Aaj bahut achha khele! 🌙', 'আজ খুব ভালো খেললে! 🌙'],
+    calmP: ['अब आँखों को आराम दो। चलो पानी पिएँ, खिड़की से बाहर देखें या किसी को गले लगाएँ। तारा भी सोने जा रही है… कल फिर मिलेंगे!', 'Now let your eyes rest. Drink some water, look out of the window or give someone a hug. Taara is going to sleep too… see you tomorrow!', 'Ab aankhon ko aaram do. Chalo paani piyein, khidki se baahar dekhein ya kisi ko gale lagayein. Taara bhi sone ja rahi hai… kal phir milenge!', 'এবার চোখকে বিশ্রাম দাও। জল খাও, জানালা দিয়ে বাইরে দেখো বা কাউকে জড়িয়ে ধরো। তারাও ঘুমোতে যাচ্ছে… কাল আবার দেখা হবে!'],
+    calmBye: ['👋 बाय-बाय तारा', '👋 Bye-bye Taara', '👋 Bye-bye Taara', '👋 বাই-বাই তারা'],
+    calmMore: ['🔒 मम्मी-पापा: 10 मिनट और', '🔒 Grown-up: 10 more minutes', '🔒 Mummy-Papa: 10 minute aur', '🔒 বড়রা: আরও ১০ মিনিট'],
+    calmSay: ['आज बहुत अच्छा खेले! अब आँखों को आराम दो। कल फिर मिलेंगे!', 'You played so well today! Now rest your eyes. See you tomorrow!', 'आज बहुत अच्छा खेले! अब आँखों को आराम दो। कल फिर मिलेंगे!', 'আজ খুব ভালো খেললে! এবার চোখকে বিশ্রাম দাও। কাল আবার দেখা হবে!'],
     pInstall: ['फ़ोन पर ऐप की तरह लगाएँ', 'Install on the phone', 'Phone par app ki tarah lagayein', 'ফোনে অ্যাপের মতো বসান'],
     pInstallBtn: ['📲 होम स्क्रीन पर जोड़ें', '📲 Add to Home screen', '📲 Home screen par jodein', '📲 হোম স্ক্রিনে যোগ করুন'],
     pInstallP: ['Chrome में ⋮ मेनू → "होम स्क्रीन पर जोड़ें" → इंस्टॉल। iPhone (Safari): शेयर ⬆️ → "Add to Home Screen"।', 'Chrome: ⋮ menu → "Add to Home screen" → Install. iPhone (Safari): Share ⬆️ → "Add to Home Screen".', 'Chrome mein ⋮ menu → "Add to Home screen" → Install. iPhone (Safari): Share ⬆️ → "Add to Home Screen".', 'Chrome-এ ⋮ মেনু → "Add to Home screen" → Install। iPhone (Safari): শেয়ার ⬆️ → "Add to Home Screen"।'],
@@ -221,8 +228,8 @@
       ['🧭', N('रास्ता ढूँढो', 'Find the path', 'Raasta dhoondho', 'পথ খোঁজো')], ['🐛', N('गलती ढूँढो', 'Fix the mistake', 'Galti dhoondho', 'ভুল খোঁজো')]] },
     // Plan §16–§17 (2 Dec 2026, user: "sirf plan and card laga sakte ho"): cards only, built later.
     { id: 'sitara', e: '⭐', c: 3, n: N('आज का सितारा', 'Today’s Star', 'Aaj ka Sitara', 'আজকের তারা'), s: N('रोज़ 5 मिनट', '5 minutes a day', 'Roz 5 minute', 'রোজ ৫ মিনিট'), items: [
-      ['🆕', N('आज का नया', 'Something new today', 'Aaj ka naya', 'আজকের নতুন')], ['🔁', N('फिर से याद करो', 'Remember again', 'Phir se yaad karo', 'আবার মনে করো')], ['🎲', N('आज का खेल', 'Today’s game', 'Aaj ka khel', 'আজকের খেলা')],
-      ['🏡', N('घर पर करो', 'Do it at home', 'Ghar par karo', 'বাড়িতে করো')], ['🌌', N('तारा का आसमान', 'Taara’s sky', 'Taara ka aasmaan', 'তারার আকাশ')]] },
+      ['🆕', N('आज का नया', 'Something new today', 'Aaj ka naya', 'আজকের নতুন'), '', 'sitara/aaj'], ['🔁', N('फिर से याद करो', 'Remember again', 'Phir se yaad karo', 'আবার মনে করো'), '', 'sitara/yaad'], ['🎲', N('आज का खेल', 'Today’s game', 'Aaj ka khel', 'আজকের খেলা'), '', 'sitara/khel'],
+      ['🏡', N('घर पर करो', 'Do it at home', 'Ghar par karo', 'বাড়িতে করো'), '', 'sitara/ghar'], ['🌌', N('तारा का आसमान', 'Taara’s sky', 'Taara ka aasmaan', 'তারার আকাশ'), '', 'sitara/sky']] },
     { id: 'khelghar', e: '🏠', c: 0, n: N('तारा का घर', 'Taara’s House', 'Taara ka Ghar', 'তারার বাড়ি'), s: N('खुला खेल, कोई नंबर नहीं', 'Free play, no scores', 'Khula khel, koi number nahi', 'খোলা খেলা, কোনো নম্বর নেই'), items: [
       ['🧸', N('दोस्तों के साथ खेलो', 'Play with friends', 'Doston ke saath khelo', 'বন্ধুদের সঙ্গে খেলো')], ['🍳', N('रसोई', 'Kitchen', 'Rasoi', 'রান্নাঘর')], ['🛋️', N('कमरा सजाओ', 'Decorate the room', 'Kamra sajao', 'ঘর সাজাও')],
       ['🌻', N('बगीचा', 'Garden', 'Bagicha', 'বাগান')], ['👗', N('कपड़े पहनाओ', 'Dress up', 'Kapde pehnao', 'জামা পরাও')]] },
@@ -295,6 +302,46 @@
   };
   const stopSay = () => { try { speechSynthesis.cancel(); } catch (e) { /* none */ } };
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+  // ---- memory (plan §17.3): every word the child meets comes back 1, 3, 7, 14 and 30 days later ("Yaad hai?" in Aaj ka Sitara).
+  // nt-mem = { "<set>|<picture>": [box, day] } — day = local day number when it is due again. Right first time → next box; wrong → tomorrow.
+  const GAPS = [1, 3, 7, 14, 30];
+  const dayNo = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+  const mem = {
+    all: () => store.get('nt-mem', {}),
+    seen: (set, k) => { const m = mem.all(); const id = `${set}|${k}`; if (!m[id]) { m[id] = [0, dayNo() + GAPS[0]]; store.set('nt-mem', m); } },
+    result: (set, k, ok) => {
+      const m = mem.all(); const id = `${set}|${k}`; const e = m[id];
+      if (!ok) m[id] = [0, dayNo() + 1];
+      else if (!e) m[id] = [1, dayNo() + GAPS[1]];
+      else if (e[1] <= dayNo()) { const b = Math.min(e[0] + 1, GAPS.length - 1); m[id] = [b, dayNo() + GAPS[b]]; }
+      else return;
+      store.set('nt-mem', m);
+    },
+    due: (n) => Object.entries(mem.all()).filter(([, e]) => e[1] <= dayNo()).sort((a, b) => a[1][1] - b[1][1] || a[1][0] - b[1][0]).slice(0, n).map(([id]) => id),
+  };
+
+  // ---- calm ending (plan §17.3): after the parent's limit of minutes in a row, a gentle sleepy-Taara screen.
+  // A break of 10+ minutes starts a new session. Only the parent question opens 10 more minutes.
+  const limit = () => { const v = settings().limit; return v == null ? 15 : v; };
+  const calm = (() => {
+    let start = Date.now(), last = Date.now(), extra = 0, shown = false;
+    const touch = () => { const now = Date.now(); if (now - last > 10 * 60e3) { start = now; extra = 0; shown = false; } last = now; };
+    const show = () => {
+      shown = true; stopTrip(); stopKhel(); stopCard(); stopLesson(); try { speechSynthesis.cancel(); } catch (e) { /* none */ }
+      let m = document.getElementById('calm');
+      if (!m) { m = document.createElement('div'); m.id = 'calm'; m.className = 'done calm'; document.body.appendChild(m); }
+      m.innerHTML = `<div class="donebox"><img class="doneTaara" src="img/taara/taara-sleepy.svg" alt=""><h2>${esc(t('calmH'))}</h2><p class="sub">${esc(t('calmP'))}</p>
+        <div class="wnav" style="flex-direction:column"><button class="btn" data-calm="bye">${esc(t('calmBye'))}</button><button class="btn ghost" data-calm="more" style="flex:1">${esc(t('calmMore'))}</button></div></div>`;
+      m.hidden = false; say(speakText(T.calmSay));
+      m.onclick = (ev) => { const b = ev.target.closest('[data-calm]'); if (!b) return; pop();
+        if (b.dataset.calm === 'bye') { m.querySelector('.donebox').innerHTML = `<img class="doneTaara" src="img/taara/taara-sleep.svg" alt=""><h2>🌙 ${esc(t('calmBye').replace('👋 ', ''))}</h2><button class="btn ghost" data-calm="more" style="width:100%;margin-top:16px">${esc(t('calmMore'))}</button>`; location.replace('#ghar'); return; }
+        askGate(() => { extra += 10; shown = false; m.hidden = true; }); };
+    };
+    setInterval(() => { if (shown || !limit() || document.hidden) return; if (route() === 'welcome' || route() === 'mummy-papa') return; if (Date.now() - start >= (limit() + extra) * 60e3 && Date.now() - last < 10 * 60e3) show(); }, 20e3);
+    ['pointerdown', 'keydown'].forEach((e) => window.addEventListener(e, touch, { passive: true }));
+    return { reset: () => { start = Date.now(); extra = 0; shown = false; }, touch, show };
+  })();
 
   // ---- stars: one for coming each day (real stars come with the games in later phases)
   const stars = () => store.get('nt-stars', { date: '', today: 0, total: 0, streak: 0, last: '' });
@@ -444,7 +491,7 @@
       <div class="panel"><h3>🗣️ ${esc(t('pLearn'))}</h3><p>${esc(t('wLearnSub'))}</p>${learnRow(learnLangs(), 'data-plearn')}</div>
       ${ageUpPanel(p)}
       <div class="panel"><h3>🔊 ${esc(t('pSound'))}</h3><div class="row"><button class="choice${snd ? ' on' : ''}" data-snd="1">${esc(t('on'))}</button><button class="choice${snd ? '' : ' on'}" data-snd="0">${esc(t('off'))}</button></div></div>
-      <div class="panel"><h3>⏰ ${esc(t('pTime'))}</h3><p>${esc(t('pTimeP'))}</p></div>
+      <div class="panel"><h3>⏰ ${esc(t('pTime'))}</h3><p>${esc(t('pTimeP'))}</p><div class="row">${[15, 30, 45, 0].map((m) => `<button class="choice${limit() === m ? ' on' : ''}" data-limit="${m}">${m ? `${m} ${esc(t('mins'))}` : esc(t('noLimit'))}</button>`).join('')}</div></div>
       <div class="panel"><h3>🌱 ${esc(t('pSoonH'))}</h3><ul class="soonlist">${T.pSoonL.map((x) => `<li>${esc(pick(x))}</li>`).join('')}</ul></div>
       <div class="panel"><h3>📲 ${esc(t('pInstall'))}</h3>${standalone() ? `<p>${esc(t('pInstalled'))}</p>` : `${installEvt ? `<div class="row" style="margin-bottom:10px"><button class="choice on" data-act="install">${esc(t('pInstallBtn'))}</button></div>` : ''}<p>${esc(t('pInstallP'))}</p>`}</div>
       ${progressPanel()}
@@ -530,6 +577,7 @@
   };
   const drawCard = (dir) => {
     const { set, i, k } = card; const it = set.items[i]; const c = cardText(it);
+    if (!LETTER_SET[card.slug] && (it.e || it.img)) mem.seen(card.slug, it.e || it.img); // comes back in "Yaad hai?"
     const im = c.img || it.img;
     const pic = im ? `<img src="${esc(im)}" alt="" width="150" height="150">` : `<span class="${isEmoji(c.e || it.e) ? '' : 'txt'}">${esc(c.e || it.e)}</span>`;
     document.getElementById('cardbox').innerHTML = `
@@ -777,7 +825,8 @@
   $nav.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-nav]'); if (!b) return;
     const id = b.dataset.nav; const r = route(); pop();
-    if (id === 'today') { // Taara picks something to do: a flashcard set or a picture to colour
+    if (id === 'today' && !store.get('nt-sky', []).includes(today())) { chime(); say(speakText(T.todaySay)); go('sitara/aaj'); return; } // the daily path first
+    if (id === 'today') { // after today's path: Taara picks something to do: a flashcard set or a picture to colour
       const sets = SCREENS[0].items.filter((x) => setVisible(x[2])).map((x) => `seekho/${x[2]}`); const pics = PICS().map((p) => `rang/${p[0]}`);
       const all = [...sets, ...pics]; const to = all[Math.floor(Math.random() * all.length)];
       chime(); say(speakText(T.todaySay)); go(to); return;
@@ -830,16 +879,16 @@
   };
 
   // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name
-  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam'];
+  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara'];
   let khelMod = null;
   const stopKhel = () => { if (khelMod) khelMod.unmount(); };
-  const KHEL_API = Object.assign({}, TRIP_API, { loadSeekho, learnLangs, secInfo: (sec) => { const x = SCREENS.find((y) => y.id === sec); return { e: x.e, n: pick(x.n) }; }, items: (sec) => ((SCREENS.find((x) => x.id === sec) || { items: [] }).items.filter((x) => sec !== 'seekho' || setVisible(x[2])).map(([e, n, slug, to]) => ({ e, n: pick(n), slug, to }))), seen, setName: (slug) => { const it = SCREENS[0].items.find((x) => x[2] === slug); return it ? pick(it[1]) : ''; } });
+  const KHEL_API = Object.assign({}, TRIP_API, { loadSeekho, learnLangs, mem, secInfo: (sec) => { const x = SCREENS.find((y) => y.id === sec); return { e: x.e, n: pick(x.n) }; }, items: (sec) => ((SCREENS.find((x) => x.id === sec) || { items: [] }).items.filter((x) => sec !== 'seekho' || setVisible(x[2])).map(([e, n, slug, to]) => ({ e, n: pick(n), slug, to }))), seen, setName: (slug) => { const it = SCREENS[0].items.find((x) => x[2] === slug); return it ? pick(it[1]) : ''; } });
   const renderKhel = (sec, g) => {
     const it = (SCREENS.find((s) => s.id === sec) || { items: [] }).items.find((x) => x[3] === `${sec}/${g}`);
     if (!it) { location.replace(`#${sec}`); return; }
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip');
-    import('./khel.js?v=1').then((m) => { khelMod = m; if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+    import('./khel.js?v=2').then((m) => { khelMod = m; if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   const go = (id) => { navStack.push(curHash()); location.hash = id; };
@@ -883,6 +932,7 @@
     // parents
     if (d.ans) { if (+d.ans === lockQ.ans) { unlocked = true; chime(); } else { toast(t('wrong')); newLock(); } render(); return; }
     if (d.plang) { setLang(d.plang); render(); return; }
+    if (d.limit != null) { store.set('nt-settings', Object.assign(settings(), { limit: +d.limit })); calm.reset(); render(); return; }
     if (d.snd) { store.set('nt-settings', Object.assign(settings(), { sound: d.snd === '1' })); render(); return; }
     if (d.act === 'edit') { wDraft = null; wStep = 0; location.hash = 'welcome'; return; }
     if (d.act === 'install' && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); return; }

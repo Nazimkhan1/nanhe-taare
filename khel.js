@@ -45,8 +45,15 @@ const u = (a) => a[LI()];
 const esc = (s) => A.esc(s);
 const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
 const age = () => ((A.profile() || {}).age || '4–5');
-const nOpts = () => (age() === '2–3' ? 2 : age() === '6–7' ? 4 : 3);
-const maxN = () => (age() === '2–3' ? 5 : 10);
+// Difficulty D 0..3 = the age's start level + what the child has shown (plan §17.3: 3 right first time → a bit harder,
+// 2 misses in a round → a bit easier; per game, kept on the phone in nt-level). The child never sees a level.
+const BASE = () => (age() === '2–3' ? 0 : age() === '6–7' ? 2 : 1);
+const lvl = () => (A.store.get('nt-level', {})[gkey()] || 0);
+const gkey = () => (st.inner || game);
+const DL = () => Math.max(0, Math.min(3, BASE() + lvl()));
+const nudge = (d) => { const L = A.store.get('nt-level', {}); const v = Math.max(-1, Math.min(2, (L[gkey()] || 0) + d)); if (BASE() + v > 3 || BASE() + v < 0) return; L[gkey()] = v; A.store.set('nt-level', L); };
+const nOpts = () => [2, 3, 4, 4][DL()];
+const maxN = () => [3, 5, 10, 15][DL()];
 const rnd = (n) => Math.floor(Math.random() * n);
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rnd(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const sample = (a, n) => shuffle(a).slice(0, n);
@@ -72,7 +79,7 @@ const numItem = (n) => itemsOf('ginti')[n - 1];
 
 // ---------------- a round = { prompt (html), speak(), opts [{k, html}], ok }
 const ROUNDS = 5;
-const POOL = () => (age() === '2–3' ? ['animals', 'fruits', 'vehicles'] : ['animals', 'fruits', 'vehicles', 'birds', 'vegetables', 'body-parts', 'flowers']);
+const POOL = () => (DL() === 0 ? ['animals', 'fruits', 'vehicles'] : ['animals', 'fruits', 'vehicles', 'birds', 'vegetables', 'body-parts', 'flowers']);
 const distinct = (slug, n, emojiOnly) => sample(itemsOf(slug, emojiOnly), n);
 const numOpts = (ok, max) => { const s = new Set([ok]); let tries = 0; while (s.size < nOpts() && tries++ < 50) { const v = ok + (rnd(5) - 2); if (v >= 0 && v <= max) s.add(v); } return shuffle([...s]); };
 const numHtml = (n) => `<span class="knum">${n}</span>`;
@@ -93,20 +100,20 @@ const MAKE = {
     return { prompt: `<span class="kbig">${obj}</span>`, text: u(UI.q.shapes), speak: () => sayQ(u(UI.q.shapes)), opts: shuffle(pickS).map((s) => ({ k: key(s), html: `${pic(s)}<b>${esc(word(s).big)}</b>`, it: s })), ok: key(ok), okIt: ok };
   },
   bigsmall() {
-    const it = distinct(POOL()[rnd(POOL().length)], 1, true)[0]; const three = age() === '6–7';
+    const it = distinct(POOL()[rnd(POOL().length)], 1, true)[0]; const three = DL() >= 2;
     const sizes = three ? [44, 74, 108] : [50, 108]; const wantBig = Math.random() < 0.5;
     const q = three ? (wantBig ? UI.q.biggest : UI.q.smallest) : (wantBig ? UI.q.big : UI.q.small);
     const okSize = wantBig ? Math.max(...sizes) : Math.min(...sizes);
     return { prompt: '', text: u(q), speak: () => sayQ(u(q)), opts: shuffle(sizes).map((s) => ({ k: String(s), html: `<span class="kem" style="font-size:${s}px">${it.e}</span>` })), ok: String(okSize), okIt: it };
   },
   odd() {
-    const PAIRS = age() === '6–7' ? [['fruits', 'vegetables'], ['animals', 'birds'], ['vehicles', 'animals'], ['flowers', 'fruits']] : [['fruits', 'animals'], ['vehicles', 'animals'], ['birds', 'vehicles'], ['fruits', 'vehicles']];
+    const PAIRS = DL() >= 2 ? [['fruits', 'vegetables'], ['animals', 'birds'], ['vehicles', 'animals'], ['flowers', 'fruits']] : [['fruits', 'animals'], ['vehicles', 'animals'], ['birds', 'vehicles'], ['fruits', 'vehicles']];
     const [a, b] = shuffle(PAIRS[rnd(PAIRS.length)]); const same = distinct(a, nOpts() === 2 ? 2 : 3); const odd = distinct(b, 1)[0];
     const all = shuffle([...same, odd]);
     return { prompt: '', text: u(UI.q.odd), speak: () => sayQ(u(UI.q.odd)), opts: all.map((it) => ({ k: key(it), html: pic(it), it })), ok: key(odd), okIt: odd };
   },
   next(kind) {
-    const PAT = age() === '2–3' ? ['AB'] : age() === '6–7' ? ['ABC', 'AABB', 'ABB', 'AAB'] : ['AB', 'ABC', 'AAB'];
+    const PAT = [['AB'], ['AB', 'ABC', 'AAB'], ['ABC', 'AABB', 'ABB', 'AAB'], ['ABBC', 'AABB', 'ABCC', 'ABC']][DL()];
     const p = PAT[rnd(PAT.length)]; const letters = [...new Set(p)];
     const src = kind === 'pattern' ? (Math.random() < 0.5 ? 'shapes' : 'colours') : POOL()[rnd(POOL().length)];
     const its = distinct(src, Math.max(letters.length + 1, nOpts()), true); const map = Object.fromEntries(letters.map((l, i) => [l, its[i]]));
@@ -119,20 +126,20 @@ const MAKE = {
     return { prompt: pic(ok, 'kshadow'), text: u(UI.q.shadow), speak: () => sayQ(u(UI.q.shadow)), opts: shuffle(its).map((it) => ({ k: key(it), html: pic(it), it })), ok: key(ok), okIt: ok };
   },
   add() {
-    const max = age() === '2–3' ? 3 : age() === '6–7' ? 10 : 5; const it = distinct('fruits', 1, true)[0];
+    const max = [3, 5, 8, 10][DL()]; const it = distinct('fruits', 1, true)[0];
     const a = 1 + rnd(max - 1); const b = 1 + rnd(max - a); const n = a + b;
     const grp = (k) => `<span class="kgrp">${Array(k).fill(it.e).join('')}</span>`;
     const q = UI.q.add[LI()](a, b); const qs = UI.q.add[vlang() === 'en' ? 1 : vlang() === 'bn' ? 3 : 0](a, b);
     return { prompt: `<div class="ksum">${grp(a)}<b>+</b>${grp(b)}<b>=</b><span class="kq">?</span></div>`, text: q, speak: () => sayQ(qs), opts: numOpts(n, max).filter((v) => v > 0).map((v) => ({ k: String(v), html: numHtml(v), num: v })), ok: String(n), okNum: n };
   },
   sub() {
-    const max = age() === '2–3' ? 3 : age() === '6–7' ? 10 : 5; const it = distinct('fruits', 1, true)[0];
+    const max = [3, 5, 8, 10][DL()]; const it = distinct('fruits', 1, true)[0];
     const a = 2 + rnd(max - 1); const b = 1 + rnd(a - 1); const n = a - b;
     const q = UI.q.sub[LI()](a, b); const qs = UI.q.sub[vlang() === 'en' ? 1 : vlang() === 'bn' ? 3 : 0](a, b);
     return { prompt: `<div class="kcount">${Array(a).fill(0).map((_, i) => `<span class="${i >= n ? 'gone' : ''}">${it.e}</span>`).join('')}</div>`, text: q, speak: () => sayQ(qs), opts: numOpts(n, max).map((v) => ({ k: String(v), html: numHtml(v), num: v })), ok: String(n), okNum: n };
   },
   sort() {
-    const PAIRS = age() === '2–3' ? [['animals', 'vehicles']] : age() === '6–7' ? [['fruits', 'vegetables'], ['animals', 'birds']] : [['fruits', 'vehicles'], ['animals', 'vehicles'], ['fruits', 'animals']];
+    const PAIRS = DL() === 0 ? [['animals', 'vehicles']] : DL() >= 2 ? [['fruits', 'vegetables'], ['animals', 'birds']] : [['fruits', 'vehicles'], ['animals', 'vehicles'], ['fruits', 'animals']];
     if (!st.sortPair) st.sortPair = PAIRS[rnd(PAIRS.length)];
     const [a, b] = st.sortPair; const from = Math.random() < 0.5 ? a : b; const it = distinct(from, 1)[0];
     const basket = (slug) => { const S = setOf(slug); return { k: slug, html: `<span class="kbasket">🧺<i>${S.emoji}</i></span><b>${esc(A.setName(slug) || S.name[A.lang()] || S.name.en)}</b>` }; };
@@ -140,14 +147,22 @@ const MAKE = {
   },
 };
 MAKE.pattern = () => MAKE.next('pattern');
+// "Yaad hai?": hear a word the child met 1, 3 or 7 days ago and pick its picture (plan §17.3 spaced repetition)
+const memItem = (k) => { const [slug, kk] = k.split('|'); const S = setOf(slug); if (!S) return null; const it = S.items.find((x) => key(x) === kk); return it ? Object.assign({ set: slug }, it) : null; };
+MAKE.review = () => {
+  if (!st.queue || !st.queue.length) st.queue = A.mem.due(12).map(memItem).filter(Boolean);
+  let ok = st.queue.shift(); if (!ok) { const p = POOL(); ok = distinct(p[rnd(p.length)], 1)[0]; }
+  const others = sample(itemsOf(ok.set).filter((x) => key(x) !== key(ok)), nOpts() - 1);
+  return { prompt: '<span class="kbig">🔊</span>', text: u(UI.q.pick), speak: () => sayItem(ok), opts: shuffle([ok, ...others]).map((it) => ({ k: key(it), html: pic(it), it })), ok: key(ok), okIt: ok };
+};
 
 // ---------------- screen
 const bar = (title) => `<div class="bar"><button class="round" data-k="up" aria-label="${esc(u(UI.back))}">⬅️</button><h1>${esc(title)}</h1><button class="round" data-k="say" aria-label="${esc(u(UI.listen))}">🔊</button></div>`;
-const startRounds = () => { st = { n: 0, miss: 0 }; drawRound(); };
+const startRounds = () => { st = { n: 0, miss: 0, streak: 0 }; drawRound(); };
 const drawRound = () => {
-  const R = MAKE[game](); st.R = R; st.miss = 0;
-  const box = document.getElementById('kbox');
-  box.innerHTML = `<p class="hstep">${'⭐'.repeat(st.n)}${'☆'.repeat(ROUNDS - st.n)}</p>
+  const R = MAKE[st.inner || game](); st.R = R; st.miss = 0;
+  const box = document.getElementById('kbox'); const N = st.rounds || ROUNDS;
+  box.innerHTML = `${st.head || ''}<p class="hstep">${'⭐'.repeat(st.n)}${'☆'.repeat(N - st.n)}</p>
     <div class="kq-row"><img class="qtaara" id="qtaara" src="img/taara/taara-happy.svg" alt=""></div>
     <button class="qhear" data-k="say">${esc(R.text)}</button>
     ${R.prompt ? `<div class="kprompt">${R.prompt}</div>` : ''}
@@ -158,19 +173,21 @@ const answer = (b, k) => {
   const R = st.R; if (!R || st.lock) return;
   const face = document.getElementById('qtaara');
   if (k !== R.ok) {
-    st.miss++; b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig');
+    st.miss++; st.streak = 0; if (st.miss === 2) nudge(-1); b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig');
     A.taaraFace(face, 'curious', 1400); A.tone([[330, 0.12], [294, 0.16]]); A.toast(u(UI.look));
     if (st.miss >= 2) { const okb = [...document.querySelectorAll('.kopt')].find((x) => x.dataset.o === R.ok); if (okb) okb.classList.add('hint'); }
     return;
   }
+  if (st.miss === 0 && ++st.streak >= 3) { st.streak = 0; nudge(1); }
+  if (R.okIt && R.okIt.set) A.mem.result(R.okIt.set, key(R.okIt), st.miss === 0);
   st.lock = true; b.classList.add('yes'); A.taaraFace(face, 'laugh'); A.chime(); A.toast(u(UI.right));
   if (R.okIt) later(() => sayItem(R.okIt), 250); else if (R.okNum != null && numItem(R.okNum)) later(() => sayItem(numItem(R.okNum)), 250);
-  later(() => { st.lock = false; st.n++; if (st.n < ROUNDS) drawRound(); else finish(); }, 1700);
+  later(() => { st.lock = false; st.n++; if (st.n < (st.rounds || ROUNDS)) drawRound(); else if (st.onDone) st.onDone(); else finish(); }, 1700);
 };
 
 // memory / pairs: one board
 const startPairs = () => {
-  const pairs = age() === '2–3' ? 3 : age() === '6–7' ? (game === 'memory' ? 8 : 6) : (game === 'memory' ? 6 : 4);
+  const pairs = [3, 4, 6, 8][DL()] + (game === 'memory' && DL() < 3 ? 1 : 0);
   const slug = POOL()[rnd(POOL().length)]; const its = distinct(slug, pairs, true);
   st = { cards: shuffle([...its, ...its]).map((it) => ({ it, open: false, done: false })), first: null, lock: false, found: 0, pairs };
   const cols = st.cards.length <= 6 ? 3 : 4;
@@ -304,7 +321,118 @@ const album = () => {
   later(() => sayQ(UI_GOT(n, all.length)), 300);
 };
 const UI_GOT = (n, m) => ALB.got[LI()](n, m);
-const TOYS = { piano: () => piano(false), tune: () => piano(true), drums, slate, breathe, album };
+
+// ---------------- Aaj ka Sitara: one calm 5-minute path a day (plan §17.4 E2)
+// 1 new words (3 cards) → 2 "Yaad hai?" (words from 1, 3, 7 days ago) → 3 today's game (3 rounds) → 4 do at home → a star in Taara's sky
+const AAJ = {
+  steps: [L4('🆕 नया', '🆕 New', '🆕 Naya', '🆕 নতুন'), L4('🔁 याद है?', '🔁 Remember?', '🔁 Yaad hai?', '🔁 মনে আছে?'), L4('🎲 खेल', '🎲 Game', '🎲 Khel', '🎲 খেলা'), L4('🏡 घर पर', '🏡 At home', '🏡 Ghar par', '🏡 বাড়িতে')],
+  newH: L4('आज के नए शब्द', 'New words today', 'Aaj ke naye shabd', 'আজকের নতুন শব্দ'),
+  next: L4('आगे ▶', 'Next ▶', 'Aage ▶', 'পরে ▶'),
+  yaadH: L4('याद है? सुनो और छुओ', 'Remember? Listen and touch', 'Yaad hai? Suno aur chhuo', 'মনে আছে? শোনো আর ছোঁও'),
+  khelH: L4('आज का खेल', 'Today’s game', 'Aaj ka khel', 'আজকের খেলা'),
+  gharH: L4('घर पर करो', 'Do it at home', 'Ghar par karo', 'বাড়িতে করো'),
+  did: L4('✔️ कर लिया!', '✔️ Done it!', '✔️ Kar liya!', '✔️ করে ফেলেছি!'),
+  later: L4('बाद में करेंगे', 'We’ll do it later', 'Baad mein karenge', 'পরে করব'),
+  doneH: L4('आज का सितारा मिल गया!', 'You got today’s star!', 'Aaj ka sitara mil gaya!', 'আজকের তারা পেয়ে গেলে!'),
+  skyH: L4('तारा का आसमान', 'Taara’s sky', 'Taara ka aasmaan', 'তারার আকাশ'),
+  skyN: [(n) => `${n} दिन, ${n} सितारे`, (n) => `${n} days, ${n} stars`, (n) => `${n} din, ${n} sitare`, (n) => `${n} দিন, ${n}টি তারা`],
+  skyEmpty: L4('रोज़ "आज का सितारा" पूरा करो — हर दिन आसमान में एक नया सितारा चमकेगा!', 'Finish “Today’s Star” each day — a new star will shine in the sky every day!', 'Roz "Aaj ka Sitara" poora karo — har din aasmaan mein ek naya sitara chamkega!', 'রোজ "আজকের তারা" শেষ করো — রোজ আকাশে একটা নতুন তারা জ্বলবে!'),
+  again: L4('आज का सितारा तो मिल गया! कल फिर आना 🌙', 'You already got today’s star! Come back tomorrow 🌙', 'Aaj ka sitara to mil gaya! Kal phir aana 🌙', 'আজকের তারা তো পেয়ে গেছ! কাল আবার এসো 🌙'),
+  more: L4('🎮 और खेलो', '🎮 Play more', '🎮 Aur khelo', '🎮 আরও খেলো'),
+  sky: L4('🌌 आसमान देखो', '🌌 See the sky', '🌌 Aasmaan dekho', '🌌 আকাশ দেখো'),
+  noDue: L4('आज दोहराने को कुछ नहीं — पहले "आज का नया" देखो!', 'Nothing to revise today — try “Something new today” first!', 'Aaj dohraane ko kuch nahi — pehle "Aaj ka naya" dekho!', 'আজ মনে করার কিছু নেই — আগে "আজকের নতুন" দেখো!'),
+};
+// Do-at-home tasks: short, safe, no screen; one per day by date
+const TASKS = [
+  L4('घर में 3 लाल चीज़ें ढूँढो और मम्मी-पापा को दिखाओ।', 'Find 3 red things at home and show a grown-up.', 'Ghar mein 3 laal cheezein dhoondo aur Mummy-Papa ko dikhao.', 'বাড়িতে ৩টে লাল জিনিস খুঁজে বড়দের দেখাও।'),
+  L4('आज खाना खाने से पहले हाथ धोकर दिखाओ — 20 तक गिनते हुए!', 'Wash your hands before eating today — count to 20 while you wash!', 'Aaj khana khaane se pehle haath dhokar dikhao — 20 tak ginte hue!', 'আজ খাওয়ার আগে হাত ধোও — ২০ পর্যন্ত গুনতে গুনতে!'),
+  L4('किसी बड़े को गले लगाकर "थैंक यू" बोलो।', 'Give a grown-up a hug and say “thank you”.', 'Kisi bade ko gale lagakar "thank you" bolo.', 'কোনো বড়কে জড়িয়ে ধরে "থ্যাংক ইউ" বলো।'),
+  L4('खिड़की से आसमान देखो: आज बादल हैं, धूप है या बारिश?', 'Look at the sky from a window: clouds, sunshine or rain today?', 'Khidki se aasmaan dekho: aaj baadal hain, dhoop hai ya baarish?', 'জানালা দিয়ে আকাশ দেখো: আজ মেঘ, রোদ না বৃষ্টি?'),
+  L4('अपने खिलौने ख़ुद समेटकर उनकी जगह रखो।', 'Put your toys back in their place all by yourself.', 'Apne khilone khud sametkar unki jagah rakho.', 'নিজের খেলনা নিজে গুছিয়ে জায়গায় রাখো।'),
+  L4('घर में गोल चीज़ें ढूँढो — कितनी मिलीं?', 'Find round things at home — how many did you find?', 'Ghar mein gol cheezein dhoondo — kitni mileen?', 'বাড়িতে গোল জিনিস খোঁজো — কটা পেলে?'),
+  L4('किसी फल का नाम हिंदी और English दोनों में बताओ।', 'Say the name of a fruit in both Hindi and English.', 'Kisi phal ka naam Hindi aur English dono mein batao.', 'একটা ফলের নাম হিন্দি আর English দুটোতে বলো।'),
+  L4('5 बार धीरे-धीरे लंबी साँस लो — गुब्बारे की तरह!', 'Take 5 slow, deep breaths — like a balloon!', '5 baar dheere-dheere lambi saans lo — gubbaare ki tarah!', '৫ বার আস্তে আস্তে লম্বা শ্বাস নাও — বেলুনের মতো!'),
+  L4('नाना-नानी या दादा-दादी को फ़ोन करके आज का नया शब्द सिखाओ।', 'Call a grandparent and teach them today’s new word.', 'Nana-Nani ya Dada-Dadi ko phone karke aaj ka naya shabd sikhao.', 'দাদু-দিদাকে ফোন করে আজকের নতুন শব্দটা শেখাও।'),
+  L4('घर की सीढ़ियाँ या क़दम गिनो — 1, 2, 3…', 'Count the steps or stairs at home — 1, 2, 3…', 'Ghar ki seedhiyan ya qadam gino — 1, 2, 3…', 'বাড়ির সিঁড়ি বা পা গোনো — ১, ২, ৩…'),
+  L4('पौधे को पानी दो और देखो कि उसमें कितनी पत्तियाँ हैं।', 'Water a plant and count its leaves.', 'Paudhe ko paani do aur dekho ki usmein kitni pattiyan hain.', 'গাছে জল দাও আর পাতা গোনো।'),
+  L4('किसी जानवर की तरह चलकर दिखाओ — घर वाले बूझें कौन सा!', 'Walk like an animal — let your family guess which one!', 'Kisi jaanwar ki tarah chalkar dikhao — ghar wale boojhein kaun sa!', 'কোনো প্রাণীর মতো হেঁটে দেখাও — বাড়ির লোক বলুক কোনটা!'),
+  L4('आज रात सोने से पहले एक अच्छी बात बताओ जो आज हुई।', 'Tonight before bed, tell one good thing that happened today.', 'Aaj raat sone se pehle ek achhi baat batao jo aaj hui.', 'আজ রাতে ঘুমের আগে আজকের একটা ভালো কথা বলো।'),
+  L4('रसोई में मदद करो: चम्मच गिनकर मेज़ पर रखो।', 'Help in the kitchen: count the spoons and put them on the table.', 'Rasoi mein madad karo: chammach ginkar mez par rakho.', 'রান্নাঘরে সাহায্য করো: চামচ গুনে টেবিলে রাখো।'),
+];
+const dayNo = () => { const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); };
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const PATH_GAMES = ['pick', 'count', 'shapes', 'odd', 'next', 'shadow', 'add', 'bigsmall', 'sort', 'sub', 'pattern'];
+const todaysGame = () => { const ok = DL() === 0 ? ['pick', 'count', 'bigsmall', 'shadow', 'odd', 'next'] : PATH_GAMES; return ok[dayNo() % ok.length]; };
+const NEW_SETS = () => (DL() === 0 ? ['animals', 'fruits', 'vehicles', 'colours', 'body-parts', 'birds'] : ['animals', 'fruits', 'vegetables', 'birds', 'vehicles', 'colours', 'shapes', 'body-parts', 'flowers']);
+const todaysNew = () => {
+  const mem = A.mem.all(); const sets = NEW_SETS(); const n = DL() === 0 ? 2 : 3;
+  for (let j = 0; j < sets.length; j++) {
+    const slug = sets[(dayNo() + j) % sets.length];
+    const fresh = itemsOf(slug).filter((it) => !mem[`${slug}|${key(it)}`]);
+    if (fresh.length >= n) return fresh.slice(0, n);
+  }
+  return distinct(sets[dayNo() % sets.length], n);
+};
+const pathBar = (i) => `<div class="kpath">${AAJ.steps.map((s, j) => `<span class="${j < i ? 'ok' : j === i ? 'on' : ''}">${esc(u(s))}</span>`).join('')}</div>`;
+const sky = () => A.store.get('nt-sky', []);
+const aaj = () => {
+  if (sky().includes(todayStr())) { document.getElementById('kbox').innerHTML = `<div class="kdoneday"><img class="doneTaara" src="img/taara/taara-happy.svg" alt=""><p class="kbtext">${esc(u(AAJ.again))}</p></div>${skyHtml()}<div class="wnav"><button class="btn" data-k="up">${esc(u(AAJ.more))}</button></div>`; later(() => sayQ(u(AAJ.again)), 300); return; }
+  stepNew();
+};
+const stepNew = () => {
+  const its = todaysNew(); let i = 0;
+  const draw = () => {
+    const it = its[i]; const w = word(it); const sk = A.learnLangs()[1]; const w2 = sk && it[sk];
+    document.getElementById('kbox').innerHTML = `${pathBar(0)}<p class="sub">${esc(u(AAJ.newH))} · ${i + 1}/${its.length}</p>
+      <button class="fcard c${i % 6}b in-r" data-k="hear"><span class="pic">${it.img ? `<img src="${esc(it.img)}" alt="" width="150" height="150">` : `<span>${it.e}</span>`}</span><b class="big">${esc(w.big)}</b>${w2 && w2.big !== w.big ? `<span class="small">${esc(w2.big)}</span>` : ''}</button>
+      <div class="wnav"><button class="btn" data-k="newnext">${esc(u(AAJ.next))}</button></div>`;
+    A.mem.seen(it.set, key(it)); later(() => sayItem(it), 300);
+  };
+  st = { newItems: its, newI: 0, drawNew: draw, nextNew: () => { i++; if (i < its.length) draw(); else stepYaad(); }, hearNew: () => sayItem(its[i]) };
+  draw();
+};
+const stepYaad = () => {
+  const due = A.mem.due(3).map(memItem).filter(Boolean);
+  const q = due.length ? due : st.newItems.slice();
+  st = { n: 0, miss: 0, streak: 0, inner: 'review', queue: q, rounds: Math.min(3, Math.max(2, q.length)), head: `${pathBar(1)}<p class="sub">${esc(u(AAJ.yaadH))}</p>`, onDone: stepKhel };
+  drawRound();
+};
+const stepKhel = () => {
+  const g = todaysGame();
+  st = { n: 0, miss: 0, streak: 0, inner: g, rounds: 3, head: `${pathBar(2)}<p class="sub">${esc(u(AAJ.khelH))}</p>`, onDone: stepGhar };
+  drawRound();
+};
+const taskToday = () => TASKS[dayNo() % TASKS.length];
+const stepGhar = () => {
+  st = {};
+  document.getElementById('kbox').innerHTML = `${pathBar(3)}<div class="panel ktask"><h3>${esc(u(AAJ.gharH))}</h3><p>${esc(u(taskToday()))}</p></div>
+    <img class="qtaara" src="img/taara/taara-wave.svg" alt="" style="width:110px;height:110px"><div class="wnav"><button class="btn" data-k="taskdone">${esc(u(AAJ.did))}</button><button class="btn ghost" data-k="tasklater">${esc(u(AAJ.later))}</button></div>`;
+  later(() => sayQ(u(taskToday())), 300);
+};
+const pathDone = () => {
+  const S = sky(); if (!S.includes(todayStr())) { S.push(todayStr()); A.store.set('nt-sky', S.slice(-366)); A.addStar(2); }
+  const box = document.getElementById('kdone');
+  box.innerHTML = `<div class="donebox"><div class="burst">${['⭐', '✨', '🌟', '💛', '⭐', '✨', '🌙', '🌟'].map((e, i) => `<i style="--a:${i * 45}deg">${e}</i>`).join('')}</div>
+    <img class="doneTaara" src="img/taara/taara-jump.svg" alt=""><h2>${esc(u(AAJ.doneH))}</h2><p class="plus">+2 ⭐</p>${skyHtml(true)}
+    <div class="wnav"><button class="btn" data-k="up">${esc(u(AAJ.more))}</button></div></div>`;
+  box.hidden = false; A.chime(); sayQ(u(AAJ.doneH));
+};
+// the sky: one star per finished day (last 30 shown), placed by the date so they never move
+const skyHtml = (small = false) => {
+  const S = sky().slice(-30);
+  const stars = S.map((d, i) => { let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) % 9973; const x = 6 + (h % 88), y = 8 + ((h >> 3) % 78); const last = i === S.length - 1; return `<i class="${last ? 'new' : ''}" style="left:${x}%;top:${y}%">${last ? '🌟' : '⭐'}</i>`; }).join('');
+  return `<div class="ksky${small ? ' sm' : ''}">${stars}<span class="kmoon">🌙</span><b>${esc(S.length ? AAJ.skyN[LI()](sky().length) : '')}</b></div>`;
+};
+const skyView = () => { document.getElementById('kbox').innerHTML = `${skyHtml()}<p class="sub">${esc(u(AAJ.skyEmpty))}</p>`; later(() => sayQ(sky().length ? AAJ.skyN[LI()](sky().length) : u(AAJ.skyEmpty)), 300); };
+const yaadOnly = () => {
+  const due = A.mem.due(5).map(memItem).filter(Boolean);
+  if (!due.length) { document.getElementById('kbox').innerHTML = `<div class="kdoneday"><img class="doneTaara" src="img/taara/taara-curious.svg" alt=""><p class="kbtext">${esc(u(AAJ.noDue))}</p></div><div class="wnav"><button class="btn" data-k="go:sitara/aaj">⭐ ${esc(u(AAJ.newH))}</button></div>`; later(() => sayQ(u(AAJ.noDue)), 300); return; }
+  st = { n: 0, miss: 0, streak: 0, inner: 'review', queue: due, rounds: due.length, head: `<p class="sub">${esc(u(AAJ.yaadH))}</p>` };
+  drawRound();
+};
+const gharOnly = () => { document.getElementById('kbox').innerHTML = `<div class="panel ktask"><h3>${esc(u(AAJ.gharH))}</h3><p>${esc(u(taskToday()))}</p></div><img class="qtaara" src="img/taara/taara-wave.svg" alt="" style="width:110px;height:110px"><div class="wnav"><button class="btn" data-k="taskok">${esc(u(AAJ.did))}</button></div>`; later(() => sayQ(u(taskToday())), 300); };
+const khelToday = () => { location.replace(`#${['pick', 'count', 'shapes', 'bigsmall'].includes(todaysGame()) ? 'khelo' : ['odd', 'next', 'shadow'].includes(todaysGame()) ? 'dimaag' : 'ganit'}/${todaysGame()}`); };
+const TOYS = { piano: () => piano(false), tune: () => piano(true), drums, slate, breathe, album, aaj, yaad: yaadOnly, ghar: gharOnly, sky: skyView, khel: khelToday };
 
 const finish = (title) => {
   const P = A.store.get('nt-khel', {}); P[game] = (P[game] || 0) + 1; A.store.set('nt-khel', P);
@@ -345,6 +473,12 @@ export const mount = (api, el, sec, g, title) => {
     if (d.k === 'mine') { if (st.rec) { st.rec = false; const r = document.getElementById('krec'); if (r) { r.textContent = u(TOYUI.rec); r.classList.remove('on'); } } const t0 = st.tune[0] ? st.tune[0][1] : 0; timers.forEach(clearTimeout); timers = []; st.tune.forEach(([k, t]) => later(() => { playNote(KEYS[k][2], 0.7); lightKey(k); }, Math.min(t - t0, 20000))); return; }
     if (d.k === 'wipe') { const cv = document.getElementById('kslate'); if (cv) st.g.clearRect(0, 0, cv.width, cv.height); return; }
     if (d.k === 'breathe') { runBreath(); return; }
-    if (d.k === 'say') { if (st.R) st.R.speak(); else if (TOYS[game]) sayQ(document.querySelector('#kbox .sub') ? document.querySelector('#kbox .sub').textContent.replace(/[👆🔴▶💛]/gu, '') : ''); else sayQ(u(UI.q.pairs)); }
+    if (d.k === 'hear' && st.hearNew) { st.hearNew(); return; }
+    if (d.k === 'newnext' && st.nextNew) { st.nextNew(); return; }
+    if (d.k === 'taskdone') { const T = A.store.get('nt-tasks', {}); T[todayStr()] = 1; A.store.set('nt-tasks', T); A.chime(); pathDone(); return; }
+    if (d.k === 'tasklater') { pathDone(); return; }
+    if (d.k === 'taskok') { const T = A.store.get('nt-tasks', {}); T[todayStr()] = 1; A.store.set('nt-tasks', T); A.chime(); A.toast('💛'); unmount(); A.up(section); return; }
+    if (d.k && d.k.startsWith('go:')) { location.replace(`#${d.k.slice(3)}`); return; }
+    if (d.k === 'say') { if (st.hearNew) st.hearNew(); else if (st.R) st.R.speak(); else if (TOYS[game]) sayQ(document.querySelector('#kbox .sub') ? document.querySelector('#kbox .sub').textContent.replace(/[👆🔴▶💛]/gu, '') : ''); else sayQ(u(UI.q.pairs)); }
   };
 };
