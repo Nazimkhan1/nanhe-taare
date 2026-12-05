@@ -3,10 +3,10 @@
    Pictures/icons/data/fonts: cache-first. Firebase (login/cloud) is never cached.
    Voice clips (.mp3) and fonts live in MEDIA, which an app update does not wipe, so offline voices survive updates.
    The parents' "Download for offline" sends a list of URLs; they are fetched whole (no Range) into MEDIA. */
-const V = 'nt-v36';
+const V = 'nt-v37';
 const MEDIA = 'nt-media-1';
 const isMediaUrl = (u) => /\.mp3$/.test(u.pathname) || (u.hostname === 'nextgrade.in' && u.pathname.startsWith('/fonts/'));
-const SHELL = ['./', './index.html', './app.css?v=15', './app.js?v=35', './trip.js?v=2', './ghar.js?v=1', './trip.css?v=1', './khel.js?v=2', './khel2.js?v=7', './gyaan.js?v=6', './khel.css?v=10', './rang.js?v=1', './cloud.js?v=3', './privacy.html', './pricing.html', './terms.html', './refund.html', './firebase-config.js', './manifest.json', './data/seekho.json', './data/hindi.json', './data/gharpar.json?v=1', './icons/taara.svg', './img/taara/taara-happy.svg', './img/taara/taara-laugh.svg', './img/taara/taara-curious.svg', './img/taara/taara-jump.svg', './icons/icon-192.png'];
+const SHELL = ['./', './index.html', './app.css?v=16', './app.js?v=36', './trip.js?v=2', './ghar.js?v=1', './trip.css?v=1', './khel.js?v=2', './khel2.js?v=7', './gyaan.js?v=6', './khel.css?v=10', './rang.js?v=1', './cloud.js?v=3', './privacy.html', './pricing.html', './terms.html', './refund.html', './firebase-config.js', './manifest.json', './data/seekho.json', './data/hindi.json', './data/gharpar.json?v=1', './icons/taara.svg', './img/taara/taara-happy.svg', './img/taara/taara-laugh.svg', './img/taara/taara-curious.svg', './img/taara/taara-jump.svg', './icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && k !== MEDIA).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

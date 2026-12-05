@@ -312,3 +312,10 @@ body.hasnav .app { padding-top: 6px; }
 .godian i { font-style: normal; font-size: 34px; font-weight: 800; color: #E8590C; opacity: 0; transform: scale(.6); transition: all .35s cubic-bezier(.2,.9,.3,1.5); }
 .godian.said i { opacity: 1; transform: scale(1); }
 .godian.said .godiem { animation: wiggle .9s ease 2; }
+
+/* colouring on a landscape tablet: picture left, colours and tools right */
+@media (orientation: landscape) and (min-width: 900px) {
+  .rangwrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .rangwrap .board svg { max-height: calc(100vh - 120px); }
+  .rangwrap .palette { grid-template-columns: repeat(4, 1fr); }
+}

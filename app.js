@@ -974,10 +974,10 @@
     if (!p) { location.replace('#rang'); return; }
     rpic = p; rundo = [];
     $app.innerHTML = `${bar(pick(p[1]), true)}
-      <div class="board" id="board">${picSvg(p, fillsOf(id), true)}</div>
+      <div class="rangwrap"><div class="board" id="board">${picSvg(p, fillsOf(id), true)}</div><div class="rangside">
       <p class="curline"><span class="curc" id="curc"></span><span>${esc(t('rangHint'))}</span></p>
       <div class="palette" id="palette"></div>
-      <div class="tools"><button class="tool" data-rt="undo">↩️<small>${esc(t('tUndo'))}</small></button><button class="tool" data-rt="clear">🧽<small>${esc(t('tClear'))}</small></button><button class="tool" data-rt="save">💾<small>${esc(t('tSave'))}</small></button><button class="tool go" data-rt="next">➡️<small>${esc(t('tNext'))}</small></button></div>
+      <div class="tools"><button class="tool" data-rt="undo">↩️<small>${esc(t('tUndo'))}</small></button><button class="tool" data-rt="clear">🧽<small>${esc(t('tClear'))}</small></button><button class="tool" data-rt="save">💾<small>${esc(t('tSave'))}</small></button><button class="tool go" data-rt="next">➡️<small>${esc(t('tNext'))}</small></button></div></div></div>
       <div class="done" id="done" hidden></div>`;
     paintPalette();
   };
