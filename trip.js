@@ -76,7 +76,7 @@ const nextStop = () => { const d = myProg().done; const s = STOPS.find(([k]) => 
 const loadTrip = (id) => (trip && tripId === id ? Promise.resolve(trip) : fetch(`data/trips/${id}.json?v=1`).then((r) => { if (!r.ok) throw new Error('no trip'); return r.json(); }).then((j) => { trip = j; tripId = id; warm(j); return j; }));
 // fetch every picture once, so the service worker keeps the whole trip for offline use
 const warm = (j) => { const files = new Set([j.cover, j.sticker, ...j.pages.map((p) => p.img), ...Object.values(j.words).map((w) => w.img).filter(Boolean)]); setTimeout(() => files.forEach((f) => fetch(j.dir + f).catch(() => {})), 1500); };
-const loadSvg = (file) => (svgCache[file] ? Promise.resolve(svgCache[file]) : fetch(trip.dir + file).then((r) => r.text()).then((t) => (svgCache[file] = t)));
+const loadSvg = (file) => { const k = trip.dir + file; return svgCache[k] ? Promise.resolve(svgCache[k]) : fetch(k).then((r) => r.text()).then((t) => (svgCache[k] = t)); };
 const img = (file, cls = '', alt = '') => `<img class="${cls}" src="${trip.dir}${file}" alt="${esc(alt)}">`;
 const taaraImg = (face, cls = 'tt') => `<img class="${cls}" src="img/taara/taara-${face}.svg" alt="">`;
 

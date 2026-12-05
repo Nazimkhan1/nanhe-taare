@@ -180,9 +180,9 @@
       ['🌟', N('स्टिकर एल्बम', 'Sticker album', 'Sticker album', 'স্টিকার অ্যালবাম'), '', 'inaam/album'], ['📜', N('सर्टिफ़िकेट', 'Certificate', 'Certificate', 'সার্টিফিকেট'), '', 'inaam/certificate']] },
     // World-wide plan (KIDS-APP-PLAN §10–§12, 2 Dec 2026): new sections, placeholders (🌱) until each is built.
     { id: 'yatra', e: '🧳', c: 1, n: N('तारा की यात्रा', 'Taara’s Trips', 'Taara ki Yatra', 'তারার ভ্রমণ'), s: N('हर महीने नई सैर', 'A new trip every month', 'Har mahine nayi sair', 'প্রতি মাসে নতুন ভ্রমণ'), items: [
-      ['👵', N('तारा चली नानी के घर', 'Taara goes to Nani’s', 'Taara chali Nani ke ghar', 'তারা চলল নানির বাড়ি'), '', 'yatra/nani'], ['🏡', N('गाँव की सैर', 'Village visit', 'Gaon ki sair', 'গ্রামে বেড়ানো')], ['🎡', N('मेला', 'The fair', 'Mela', 'মেলা')], ['🚂', N('रेल का सफ़र', 'Train journey', 'Rail ka safar', 'রেলগাড়িতে যাত্রা')],
-      ['🌧️', N('बारिश का दिन', 'Rainy day', 'Baarish ka din', 'বৃষ্টির দিন')], ['❄️', N('बर्फ़ में दिवाली', 'Diwali in the snow', 'Barf mein Diwali', 'বরফে দিওয়ালি')],
-      ['🌊', N('समुद्र किनारे', 'At the seaside', 'Samundar kinare', 'সমুদ্রের ধারে')], ['🌳', N('जंगल सफ़ारी', 'Jungle safari', 'Jungle safari', 'জঙ্গল সাফারি')]] },
+      ['👵', N('तारा चली नानी के घर', 'Taara goes to Nani’s', 'Taara chali Nani ke ghar', 'তারা চলল নানির বাড়ি'), '', 'yatra/nani'], ['🏡', N('गाँव की सैर', 'Village visit', 'Gaon ki sair', 'গ্রামে বেড়ানো'), '', 'yatra/gaon'], ['🎡', N('मेला', 'The fair', 'Mela', 'মেলা'), '', 'yatra/mela'], ['🚂', N('रेल का सफ़र', 'Train journey', 'Rail ka safar', 'রেলগাড়িতে যাত্রা'), '', 'yatra/rail'],
+      ['🌧️', N('बारिश का दिन', 'Rainy day', 'Baarish ka din', 'বৃষ্টির দিন'), '', 'yatra/baarish'], ['❄️', N('बर्फ़ में दिवाली', 'Diwali in the snow', 'Barf mein Diwali', 'বরফে দিওয়ালি'), '', 'yatra/barf'],
+      ['🌊', N('समुद्र किनारे', 'At the seaside', 'Samundar kinare', 'সমুদ্রের ধারে'), '', 'yatra/samundar'], ['🌳', N('जंगल सफ़ारी', 'Jungle safari', 'Jungle safari', 'জঙ্গল সাফারি'), '', 'yatra/jungle']] },
     { id: 'bhasha', e: '🗣️', c: 4, n: N('भाषाएँ', 'Languages', 'Bhashayein', 'ভাষা'), s: N('अपनी और नई भाषाएँ', 'Home and new languages', 'Apni aur nayi bhashayein', 'নিজের আর নতুন ভাষা'), items: [ // 4th field = live route
       ['अ', N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), '', 'hindi'], ['অ', N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা')], ['ا ب', N('उर्दू', 'Urdu', 'Urdu', 'উর্দু')],
       ['ਪ', N('पंजाबी', 'Punjabi', 'Punjabi', 'পাঞ্জাবি')], ['த', N('तमिल', 'Tamil', 'Tamil', 'তামিল')], ['ગ', N('गुजराती', 'Gujarati', 'Gujarati', 'গুজরাটি')],
@@ -876,7 +876,7 @@
   const renderTrip = () => {
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip'); const parts = location.hash.slice(1).split('/');
-    import('./trip.js?v=1').then((m) => { tripMod = m; if (el.isConnected) m.mount(TRIP_API, el, parts[1], parts[2] || ''); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+    import('./trip.js?v=2').then((m) => { tripMod = m; if (el.isConnected) m.mount(TRIP_API, el, parts[1], parts[2] || ''); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name
