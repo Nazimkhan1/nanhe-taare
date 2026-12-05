@@ -252,3 +252,21 @@ export const DUNIYA = {
     end: L4('पानी बहुत कीमती है। हर बूँद बचाओ! 💧', 'Water is precious. Save every drop! 💧', 'Paani bahut keemti hai. Har boond bachao! 💧', 'জল খুব দামি। প্রতিটি ফোঁটা বাঁচাও! 💧'),
   },
 };
+
+// ---------------- Bedtime (no story text here: the story and the lullaby words wait for the user's OK)
+export const SONA = {
+  timerQ: L4('कितनी देर धीमा संगीत बजे?', 'How long should the soft music play?', 'Kitni der dheema sangeet baje?', 'কতক্ষণ আস্তে গান বাজবে?'),
+  mins: [(n) => `${n} मिनट`, (n) => `${n} min`, (n) => `${n} minute`, (n) => `${n} মিনিট`],
+  night: L4('आँखें बंद करो… तारे तुम्हारे साथ हैं 🌙', 'Close your eyes… the stars are with you 🌙', 'Aankhein band karo… taare tumhare saath hain 🌙', 'চোখ বন্ধ করো… তারারা তোমার সঙ্গে আছে 🌙'),
+  stop: L4('⏹ बंद करो', '⏹ Stop', '⏹ Band karo', '⏹ বন্ধ করো'),
+  gn: L4('शुभ रात्रि 🌙', 'Good night 🌙', 'Shubh raatri 🌙', 'শুভ রাত্রি 🌙'),
+  sleepyH: L4('तारा को नींद आ रही है! उसे सुलाने में मदद करो।', 'Taara is sleepy! Help her get ready for bed.', 'Taara ko neend aa rahi hai! Use sulaane mein madad karo.', 'তারার ঘুম পাচ্ছে! ওকে ঘুম পাড়াতে সাহায্য করো।'),
+  steps: [
+    ['🥛', L4('गरम दूध पिलाओ', 'Give her warm milk', 'Garam doodh pilao', 'গরম দুধ খাওয়াও')],
+    ['🦷', L4('दाँत ब्रश करवाओ', 'Help her brush her teeth', 'Daant brush karwao', 'দাঁত মাজিয়ে দাও')],
+    ['📖', L4('छोटी सी कहानी सुनाओ', 'Tell her a little story', 'Chhoti si kahani sunao', 'ছোট্ট একটা গল্প শোনাও')],
+    ['🛏️', L4('कंबल ओढ़ाओ', 'Tuck her in', 'Kambal odhao', 'কম্বল গায়ে দাও')],
+    ['💡', L4('बत्ती बंद करो', 'Turn off the light', 'Batti band karo', 'আলো নেভাও')],
+  ],
+  slept: [(n) => `तारा सो गई… शुभ रात्रि${n ? `, ${n}` : ''}! अब तुम भी आराम करो 💛`, (n) => `Taara is asleep… good night${n ? `, ${n}` : ''}! Now you rest too 💛`, (n) => `Taara so gayi… shubh raatri${n ? `, ${n}` : ''}! Ab tum bhi aaraam karo 💛`, (n) => `তারা ঘুমিয়ে পড়েছে… শুভ রাত্রি${n ? `, ${n}` : ''}! এবার তুমিও বিশ্রাম নাও 💛`],
+};

@@ -3,7 +3,7 @@
 // the level follows the child (nt-level, per game), +1 ⭐ when a game is done.
 // Games: khelo/gayab · dimaag/jigsaw, maze · coding/teer, loop, raasta, galti · ganit/ghadi, sikke, naap · likho/hindi, abc, bangla, ginti · inaam/certificate · sangeet/bansuri, band
 
-import { COMMON, YOGA, MANN, VIGYAN, DUNIYA } from './gyaan.js?v=1';
+import { COMMON, YOGA, MANN, VIGYAN, DUNIYA, SONA } from './gyaan.js?v=2';
 
 const L4 = (hi, en, hinglish, bn) => [hi, en, hinglish, bn];
 let A, root, section = '', game = '', D = null, st = {}, timers = [], ivals = [], clip = null, ctx = null;
@@ -798,6 +798,53 @@ const helloQuiz = () => {
   rounds(() => { const k = next(); const it = S.items[k]; return qRound(S.q, S.items.map((x) => `<span class="kem kscript">${esc(x[0])}</span><b>${esc(u(x[4]))}</b>`), k, { prompt: `<button class="khi big" data-k="hagain"><b>${esc(it[1])}</b><small>${esc(it[2])}</small></button>`, speak: () => { sayQ(uv(S.q), () => later(() => speakHello(it), 200)); }, after: () => sayQ(uv(it[4])) }); });
 };
 
+// ================= batch C: bedtime (sleep timer, tuck Taara in). Original slow lullaby tune made here, no files.
+// our own tune (C major pentatonic, slow 3/4): [note, beats]
+const LORI = [['E4', 2], ['G4', 1], ['A4', 2], ['G4', 1], ['E4', 2], ['D4', 1], ['C4', 3], ['D4', 2], ['E4', 1], ['G4', 2], ['E4', 1], ['D4', 3], ['-', 3],
+  ['E4', 2], ['G4', 1], ['A4', 2], ['C5', 1], ['A4', 2], ['G4', 1], ['E4', 3], ['D4', 2], ['E4', 1], ['D4', 2], ['C4', 1], ['C4', 3], ['-', 3]];
+const FREQ = { C4: 261.63, D4: 293.66, E4: 329.63, G4: 392.0, A4: 440.0, C5: 523.25 };
+const loriLoop = (vol = () => 1) => {
+  let i = 0; const BEAT = 520;
+  const stepNote = () => { const [n, b] = LORI[i % LORI.length]; i++; const v = vol(); if (n !== '-' && v > 0) { note(FREQ[n], b * BEAT / 1000 + 0.4, 'sine', 0.09 * v); note(FREQ[n] / 2, b * BEAT / 1000 + 0.6, 'sine', 0.035 * v); } const id = setTimeout(stepNote, b * BEAT); ivals.push(id); };
+  stepNote();
+};
+const starsHtml = (n) => Array.from({ length: n }, () => `<i style="left:${rnd(96)}%;top:${rnd(70)}%;animation-delay:${(Math.random() * 3).toFixed(1)}s;font-size:${8 + rnd(10)}px">✦</i>`).join('');
+const sleepTimer = () => {
+  st = {};
+  box().innerHTML = `<div class="knight"><div class="ksky">${starsHtml(26)}<span class="kmoon">🌙</span></div><img class="ksleepT" src="img/taara/taara-sleepy.svg" alt=""><p class="kntext">${esc(u(SONA.timerQ))}</p>
+    <div class="kmins">${[5, 10, 15].map((m) => `<button class="btn ghost" data-sleep="${m}">${esc(SONA.mins[LI()](A.lang() === 'bn' ? BN(m) : m))}</button>`).join('')}</div></div>`;
+  later(() => sayQ(uv(SONA.timerQ)), 300);
+};
+const sleepRun = (m) => {
+  audio(); const total = m * 60e3; const t0 = Date.now();
+  document.documentElement.classList.add('nt-night');
+  box().innerHTML = `<div class="knight full"><div class="ksky">${starsHtml(40)}<span class="kmoon">🌙</span></div><img class="ksleepT" src="img/taara/taara-sleep.svg" alt=""><p class="kntext">${esc(u(SONA.night))}</p><p class="kleft" id="kleft"></p>
+    <div class="wnav"><button class="btn ghost" data-k="sleepstop">${esc(u(SONA.stop))}</button></div></div>`;
+  sayQ(uv(SONA.night));
+  const vol = () => { const left = total - (Date.now() - t0); return left <= 0 ? 0 : Math.min(1, left / 60e3); }; // fades in the last minute
+  later(() => loriLoop(vol), 2500);
+  const tick = () => { const left = total - (Date.now() - t0); const el = document.getElementById('kleft'); if (el) el.textContent = `${Math.max(0, Math.ceil(left / 60e3))} ⏲️`; if (left > 0) later(tick, 15e3); else sleepEnd(); };
+  tick();
+};
+const sleepEnd = () => { ivals.forEach(clearTimeout); ivals = []; const t = document.querySelector('.kntext'); if (t) t.textContent = u(SONA.gn); const b = document.querySelector('.knight .wnav'); if (b) b.hidden = true; document.querySelector('.knight')?.classList.add('dark'); };
+// tuck Taara in: five little jobs, then lights off
+const taaraSleepy = () => {
+  st = { at: 0 };
+  const draw = () => {
+    const d = st.at >= SONA.steps.length;
+    box().innerHTML = `<div class="kroom${d ? ' off' : ''}" id="kroom">${d ? `<div class="ksky">${starsHtml(22)}<span class="kmoon">🌙</span></div>` : '<span class="kwin">🧸</span>'}<img class="ksleepT" id="kst" src="img/taara/taara-${d ? 'sleep' : st.at >= 3 ? 'sleepy' : 'happy'}.svg" alt="">${st.at >= 4 ? '<span class="kblanket"></span>' : ''}
+      <p class="kntext">${esc(d ? SONA.slept[LI()]((A.profile() || {}).name || '') : u(SONA.sleepyH))}</p></div>
+      ${d ? '' : `<div class="kopts n${Math.min(3, SONA.steps.length - st.at)}">${SONA.steps.map((s, i) => (i < st.at ? '' : `<button class="kopt" data-tuck="${i}"><span class="kem">${s[0]}</span><b>${esc(u(s[1]))}</b></button>`)).join('')}</div>`}`;
+  };
+  st.draw = draw; draw(); later(() => sayQ(uv(SONA.sleepyH)), 300);
+};
+const tuck = (b, i) => {
+  if (st.lock) return;
+  if (i !== st.at) { b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); const h = document.querySelector(`[data-tuck="${st.at}"]`); if (h) h.classList.add('hint'); A.tone([[330, 0.12]]); return; }
+  st.lock = true; b.classList.add('yes'); sayQ(uv(SONA.steps[i][1])); note([392, 349, 330, 294, 262][i], 0.6, 'sine', 0.12);
+  later(() => { st.lock = false; st.at++; st.draw(); if (st.at >= SONA.steps.length) { audio(); loriLoop(() => 0.8); later(() => sayQ(SONA.slept[VI()]((A.profile() || {}).name || '')), 600); later(() => { ivals.forEach(clearTimeout); ivals = []; finish(SONA.gn); }, 16000); } }, 900);
+};
+
 // ---------------- screen
 const GAMES = {
   gayab: () => rounds(gayab), jigsaw, maze, teer: coding, loop: coding, raasta: coding, galti: coding,
@@ -806,6 +853,7 @@ const GAMES = {
   bhavna, brush, haath: () => orderGame(MANN.haath), baantna: share, shukriya, raat: () => orderGame(MANN.sona), sadak,
   chumbak: () => sortGame(VIGYAN.chumbak), tairna: () => sortGame(VIGYAN.tairna), indradhanush: rainbow, titli: () => orderGame(VIGYAN.titli), dino: () => learn(VIGYAN.dino), antariksh: () => learn(VIGYAN.antariksh),
   jhande: () => learn(DUNIYA.jhande), hello, mausam, aasmaan: () => sortGame(DUNIYA.aasmaan), paudhe: () => orderGame(DUNIYA.paudhe), janwar, paani: () => sortGame(DUNIYA.paani),
+  timer: sleepTimer, neend: taaraSleepy,
 };
 export const GAME_IDS = Object.keys(GAMES);
 const bar = (title) => `<div class="bar"><button class="round" data-k="up" aria-label="${esc(u(UI.back))}">⬅️</button><h1>${esc(title)}</h1><button class="round" data-k="say" aria-label="${esc(u(UI.listen))}">🔊</button></div>`;
@@ -820,7 +868,7 @@ const finish = (title, note) => {
   b.hidden = false; A.chime(); sayQ(note ? uv(note) : tl ? uv(tl) : title || uv(UI.done));
 };
 const start = () => { document.getElementById('kdone').hidden = true; taps = 0; starGiven = false; GAMES[game](); };
-export const unmount = () => { timers.forEach(clearTimeout); timers = []; ivals.forEach(clearInterval); ivals = []; fluteKill(); if (clip) { clip.pause(); clip = null; } if (A) A.stopSay(); };
+export const unmount = () => { timers.forEach(clearTimeout); timers = []; ivals.forEach((x) => { clearInterval(x); clearTimeout(x); }); ivals = []; document.documentElement.classList.remove('nt-night'); fluteKill(); if (clip) { clip.pause(); clip = null; } if (A) A.stopSay(); };
 export const mount = (api, el, sec, g, title) => {
   A = api; unmount(); root = el; section = sec; game = g;
   if (!GAMES[g]) { location.replace(`#${sec}`); return; }
@@ -836,6 +884,8 @@ export const mount = (api, el, sec, g, title) => {
     if (d.ani != null) { bandToggle(+d.ani, t); return; }
     if (d.hole != null) return;
     if (d.st != null) { tapStep(t, +d.st); return; }
+    if (d.tuck != null) { tuck(t, +d.tuck); return; }
+    if (d.sleep != null) { A.pop(); sleepRun(+d.sleep); return; }
     if (d.rb != null) { tapRain(t, +d.rb); return; }
     if (d.fr != null) { giveTo(t, +d.fr); return; }
     if (d.hi != null) { tapHello(t, +d.hi); return; }
@@ -848,6 +898,7 @@ export const mount = (api, el, sec, g, title) => {
     if (d.k === 'skipL') { st.i = (st.i + 1) % st.list.length; traceOne(); return; }
     if (d.k === 'savecert') { (A.gate || ((f) => f()))(saveCert); return; }
     if (d.k === 'fdemo') { fluteDemo(); return; }
+    if (d.k === 'sleepstop') { sleepEnd(); document.documentElement.classList.remove('nt-night'); unmount(); A.up(section); return; }
     if (d.k === 'cardnext') { st.cardId++; nextCard(); return; }
     if (d.k === 'dancego') { danceRun(); return; }
     if (d.k === 'simongo') { simonRound(); return; }
