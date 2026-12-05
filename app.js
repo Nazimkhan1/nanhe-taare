@@ -202,14 +202,14 @@
       ['🙏', N('नमस्ते, सलाम', 'Greetings', 'Namaste, Salaam', 'নমস্কার, সালাম')], ['📞', N('फ़ोन पर क्या बोलें', 'Phone talk with Nani', 'Phone par kya bolein', 'ফোনে কী বলবে')],
       ['🍛', N('घर का खाना', 'Food at home', 'Ghar ka khana', 'বাড়ির খাবার')], ['🏠', N('घर की चीज़ें', 'Things at home', 'Ghar ki cheezein', 'বাড়ির জিনিস')], ['🎙️', N('नानी की आवाज़', 'Nani’s voice', 'Nani ki awaaz', 'দিদার গলা')], ['📹', N('नानी से बात (वीडियो कॉल खेल)', 'Nani call game', 'Nani se baat (video call khel)', 'দিদার সঙ্গে কথা (ভিডিও কল খেলা)')]] },
     { id: 'duniya', e: '🌏', c: 2, n: N('दुनिया', 'Our World', 'Duniya', 'পৃথিবী'), s: N('देश · आसमान · मौसम', 'Countries · sky · weather', 'Desh · aasmaan · mausam', 'দেশ · আকাশ · আবহাওয়া'), items: [
-      ['🗺️', N('देश और झंडे', 'Countries and flags', 'Desh aur jhande', 'দেশ আর পতাকা')], ['👋', N('दुनिया का "हैलो"', 'Hello around the world', 'Duniya ka "hello"', 'নানা ভাষায় "হ্যালো"')],
-      ['🌦️', N('मौसम', 'Weather and seasons', 'Mausam', 'আবহাওয়া আর ঋতু')], ['🪐', N('सूरज, चाँद, तारे', 'Sun, moon and stars', 'Sooraj, chaand, taare', 'সূর্য, চাঁদ, তারা')],
-      ['🌱', N('पौधे कैसे बढ़ते हैं', 'How plants grow', 'Paudhe kaise badhte hain', 'গাছ কীভাবে বড় হয়')], ['🐧', N('दुनिया के जानवर', 'Animals of the world', 'Duniya ke janwar', 'পৃথিবীর পশুপাখি')],
-      ['💧', N('पानी बचाओ', 'Save water', 'Paani bachao', 'জল বাঁচাও')]] },
+      ['🗺️', N('देश और झंडे', 'Countries and flags', 'Desh aur jhande', 'দেশ আর পতাকা'), '', 'duniya/jhande'], ['👋', N('दुनिया का "हैलो"', 'Hello around the world', 'Duniya ka "hello"', 'নানা ভাষায় "হ্যালো"'), '', 'duniya/hello'],
+      ['🌦️', N('मौसम', 'Weather and seasons', 'Mausam', 'আবহাওয়া আর ঋতু'), '', 'duniya/mausam'], ['🪐', N('सूरज, चाँद, तारे', 'Sun, moon and stars', 'Sooraj, chaand, taare', 'সূর্য, চাঁদ, তারা'), '', 'duniya/aasmaan'],
+      ['🌱', N('पौधे कैसे बढ़ते हैं', 'How plants grow', 'Paudhe kaise badhte hain', 'গাছ কীভাবে বড় হয়'), '', 'duniya/paudhe'], ['🐧', N('दुनिया के जानवर', 'Animals of the world', 'Duniya ke janwar', 'পৃথিবীর পশুপাখি'), '', 'duniya/janwar'],
+      ['💧', N('पानी बचाओ', 'Save water', 'Paani bachao', 'জল বাঁচাও'), '', 'duniya/paani']] },
     { id: 'mann', e: '💛', c: 4, n: N('मन और आदतें', 'Feelings & habits', 'Mann aur aadatein', 'মন আর অভ্যাস'), s: N('खुश · दुखी · ब्रश', 'Happy · sad · brushing', 'Khush · dukhi · brush', 'খুশি · দুঃখ · ব্রাশ'), items: [
-      ['😊', N('मेरी भावनाएँ', 'My feelings', 'Meri bhavnayein', 'আমার অনুভূতি')], ['🪥', N('ब्रश करो', 'Brush your teeth', 'Brush karo', 'দাঁত মাজো')], ['🧼', N('हाथ धोओ', 'Wash your hands', 'Haath dho', 'হাত ধোও')],
-      ['🤝', N('बाँटना', 'Sharing', 'Baantna', 'ভাগ করে নেওয়া')], ['🙏', N('धन्यवाद और सॉरी', 'Thank you and sorry', 'Dhanyavaad aur sorry', 'ধন্যবাদ আর দুঃখিত')],
-      ['😴', N('सोने का समय', 'Bedtime routine', 'Sone ka samay', 'ঘুমের সময়')], ['🚦', N('सड़क पर सुरक्षा', 'Road safety', 'Sadak par suraksha', 'রাস্তায় নিরাপত্তা')]] },
+      ['😊', N('मेरी भावनाएँ', 'My feelings', 'Meri bhavnayein', 'আমার অনুভূতি'), '', 'mann/bhavna'], ['🪥', N('ब्रश करो', 'Brush your teeth', 'Brush karo', 'দাঁত মাজো'), '', 'mann/brush'], ['🧼', N('हाथ धोओ', 'Wash your hands', 'Haath dho', 'হাত ধোও'), '', 'mann/haath'],
+      ['🤝', N('बाँटना', 'Sharing', 'Baantna', 'ভাগ করে নেওয়া'), '', 'mann/baantna'], ['🙏', N('धन्यवाद और सॉरी', 'Thank you and sorry', 'Dhanyavaad aur sorry', 'ধন্যবাদ আর দুঃখিত'), '', 'mann/shukriya'],
+      ['😴', N('सोने का समय', 'Bedtime routine', 'Sone ka samay', 'ঘুমের সময়'), '', 'mann/raat'], ['🚦', N('सड़क पर सुरक्षा', 'Road safety', 'Sadak par suraksha', 'রাস্তায় নিরাপত্তা'), '', 'mann/sadak']] },
     // For every child in the world (KIDS-APP-PLAN §14): thinking, music, movement, science, coding.
     { id: 'dimaag', e: '🧠', c: 2, n: N('दिमाग़ी खेल', 'Puzzles', 'Dimaagi khel', 'ধাঁধা'), s: N('पहेली · भूलभुलैया', 'Puzzles · mazes · logic', 'Paheli · bhool-bhulaiya', 'ধাঁধা · গোলকধাঁধা'), items: [
       ['🧩', N('जिगसॉ पहेली', 'Jigsaw', 'Jigsaw paheli', 'জিগস ধাঁধা'), '', 'dimaag/jigsaw'], ['🌀', N('भूलभुलैया', 'Mazes', 'Bhool-bhulaiya', 'গোলকধাঁধা'), '', 'dimaag/maze'], ['🔍', N('अलग कौन?', 'Odd one out', 'Alag kaun?', 'কোনটা আলাদা?'), '', 'dimaag/odd'],
@@ -218,11 +218,11 @@
       ['🎹', N('पियानो', 'Piano', 'Piano', 'পিয়ানো'), '', 'sangeet/piano'], ['🥁', N('ढोल और तबला', 'Drums and tabla', 'Dhol aur tabla', 'ঢোল আর তবলা'), '', 'sangeet/drums'], ['🪈', N('बाँसुरी', 'Flute', 'Bansuri', 'বাঁশি'), '', 'sangeet/bansuri'],
       ['🐮', N('जानवरों का बैंड', 'Animal band', 'Janwaron ka band', 'পশুদের ব্যান্ড'), '', 'sangeet/band'], ['🎼', N('अपनी धुन बनाओ', 'Make your own tune', 'Apni dhun banao', 'নিজের সুর বানাও'), '', 'sangeet/tune']] },
     { id: 'yoga', e: '🤸', c: 2, n: N('योग और खेल-कूद', 'Move & yoga', 'Yoga aur khel-kood', 'যোগ আর খেলাধুলা'), s: N('तारा के साथ हिलो-डुलो', 'Move with Taara', 'Taara ke saath hilo-dulo', 'তারার সঙ্গে নড়াচড়া'), items: [
-      ['🧘', N('बच्चों का योग', 'Kids yoga', 'Bachchon ka yoga', 'ছোটদের যোগ')], ['🦁', N('जानवर की तरह चलो', 'Move like animals', 'Janwar ki tarah chalo', 'পশুর মতো হাঁটো')], ['💃', N('नाचो', 'Dance', 'Naacho', 'নাচো')],
-      ['🌬️', N('साँस का खेल', 'Breathing game', 'Saans ka khel', 'শ্বাসের খেলা'), '', 'yoga/breathe'], ['🙌', N('तारा कहती है', 'Taara says', 'Taara kehti hai', 'তারা বলে')]] },
+      ['🧘', N('बच्चों का योग', 'Kids yoga', 'Bachchon ka yoga', 'ছোটদের যোগ'), '', 'yoga/asan'], ['🦁', N('जानवर की तरह चलो', 'Move like animals', 'Janwar ki tarah chalo', 'পশুর মতো হাঁটো'), '', 'yoga/chalo'], ['💃', N('नाचो', 'Dance', 'Naacho', 'নাচো'), '', 'yoga/naacho'],
+      ['🌬️', N('साँस का खेल', 'Breathing game', 'Saans ka khel', 'শ্বাসের খেলা'), '', 'yoga/breathe'], ['🙌', N('तारा कहती है', 'Taara says', 'Taara kehti hai', 'তারা বলে'), '', 'yoga/kehti']] },
     { id: 'vigyan', e: '🔬', c: 1, n: N('विज्ञान', 'Science', 'Vigyan', 'বিজ্ঞান'), s: N('छोटे प्रयोग', 'Little experiments', 'Chhote prayog', 'ছোট পরীক্ষা'), items: [
-      ['🧲', N('चुंबक', 'Magnets', 'Chumbak', 'চুম্বক')], ['🛶', N('डूबे या तैरे?', 'Sink or float?', 'Doobe ya taire?', 'ডোবে না ভাসে?')], ['🌈', N('इंद्रधनुष', 'Rainbow', 'Indradhanush', 'রামধনু')],
-      ['🦋', N('तितली कैसे बनती है', 'How a butterfly grows', 'Titli kaise banti hai', 'প্রজাপতি কীভাবে হয়')], ['🦖', N('डायनासोर', 'Dinosaurs', 'Dinosaur', 'ডাইনোসর')], ['🚀', N('अंतरिक्ष', 'Space', 'Antariksh', 'মহাকাশ')]] },
+      ['🧲', N('चुंबक', 'Magnets', 'Chumbak', 'চুম্বক'), '', 'vigyan/chumbak'], ['🛶', N('डूबे या तैरे?', 'Sink or float?', 'Doobe ya taire?', 'ডোবে না ভাসে?'), '', 'vigyan/tairna'], ['🌈', N('इंद्रधनुष', 'Rainbow', 'Indradhanush', 'রামধনু'), '', 'vigyan/indradhanush'],
+      ['🦋', N('तितली कैसे बनती है', 'How a butterfly grows', 'Titli kaise banti hai', 'প্রজাপতি কীভাবে হয়'), '', 'vigyan/titli'], ['🦖', N('डायनासोर', 'Dinosaurs', 'Dinosaur', 'ডাইনোসর'), '', 'vigyan/dino'], ['🚀', N('अंतरिक्ष', 'Space', 'Antariksh', 'মহাকাশ'), '', 'vigyan/antariksh']] },
     { id: 'coding', e: '🤖', c: 0, n: N('कोडिंग', 'Coding', 'Coding', 'কোডিং'), s: N('रोबोट को रास्ता दिखाओ', 'Guide the robot', 'Robot ko raasta dikhao', 'রোবটকে পথ দেখাও'), items: [
       ['➡️', N('तीर से चलाओ', 'Arrow steps', 'Teer se chalao', 'তীর দিয়ে চালাও'), '', 'coding/teer'], ['🔁', N('दोहराओ (लूप)', 'Repeat (loops)', 'Dohrao (loop)', 'আবার করো (লুপ)'), '', 'coding/loop'],
       ['🧭', N('रास्ता ढूँढो', 'Find the path', 'Raasta dhoondho', 'পথ খোঁজো'), '', 'coding/raasta'], ['🐛', N('गलती ढूँढो', 'Fix the mistake', 'Galti dhoondho', 'ভুল খোঁজো'), '', 'coding/galti']] },
@@ -879,9 +879,9 @@
   };
 
   // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name
-  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara', 'coding'];
+  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara', 'coding', 'mann', 'vigyan', 'duniya'];
   // games in khel2.js (plan §23 batch A); the rest are in khel.js
-  const K2 = ['gayab', 'jigsaw', 'maze', 'teer', 'loop', 'raasta', 'galti', 'ghadi', 'sikke', 'naap', 'hindi', 'abc', 'bangla', 'ginti', 'certificate', 'bansuri', 'band'];
+  const K2 = ['gayab', 'jigsaw', 'maze', 'teer', 'loop', 'raasta', 'galti', 'ghadi', 'sikke', 'naap', 'hindi', 'abc', 'bangla', 'ginti', 'certificate', 'bansuri', 'band', 'asan', 'chalo', 'naacho', 'kehti', 'bhavna', 'brush', 'haath', 'baantna', 'shukriya', 'raat', 'sadak', 'chumbak', 'tairna', 'indradhanush', 'titli', 'dino', 'antariksh', 'jhande', 'hello', 'mausam', 'aasmaan', 'paudhe', 'janwar', 'paani'];
   let khel2Mod = null;
   let khelMod = null;
   const stopKhel = () => { if (khelMod) khelMod.unmount(); if (khel2Mod) khel2Mod.unmount(); };
@@ -891,7 +891,7 @@
     if (!it) { location.replace(`#${sec}`); return; }
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip');
-    (K2.includes(g) ? import('./khel2.js?v=1').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+    (K2.includes(g) ? import('./khel2.js?v=2').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   const go = (id) => { navStack.push(curHash()); location.hash = id; };

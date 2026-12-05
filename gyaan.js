@@ -1,0 +1,254 @@
+// Nanhe Taare, batch B words (plan §23): every line a child hears or reads in Yoga, Feelings & habits, Science and Our World.
+// Kept in one file so the whole text can be read and approved in one go. [hi, en, hinglish, bn] everywhere.
+// Only emoji that old phones draw (no Emoji 13+), so nothing shows as an empty box.
+
+const L4 = (hi, en, hinglish, bn) => [hi, en, hinglish, bn];
+
+export const COMMON = {
+  orderQ: L4('सही क्रम में छुओ: पहले क्या?', 'Touch them in the right order: what comes first?', 'Sahi kram mein chhuo: pehle kya?', 'ঠিক ক্রমে ছোঁও: আগে কী?'),
+  next: L4('अगला ▶', 'Next ▶', 'Agla ▶', 'পরেরটা ▶'),
+  start: L4('▶ शुरू करें', '▶ Start', '▶ Shuru karein', '▶ শুরু করি'),
+  play: L4('🎮 अब खेलो', '🎮 Now play', '🎮 Ab khelo', '🎮 এবার খেলো'),
+  hearPick: L4('सुनो और सही तस्वीर छुओ', 'Listen and touch the right picture', 'Suno aur sahi tasveer chhuo', 'শোনো আর ঠিক ছবিটা ছোঁও'),
+  holdOn: L4('बहुत अच्छे! ऐसे ही रुके रहो…', 'Great! Hold it there…', 'Bahut achhe! Aise hi ruke raho…', 'খুব ভালো! এভাবেই থাকো…'),
+};
+
+// ---------------- Yoga
+export const YOGA = {
+  asan: { secs: 8, cards: [
+    ['⛰️', L4('पहाड़ बनो! सीधे खड़े हो, हाथ ऊपर, लंबी साँस लो।', 'Be a mountain! Stand tall, arms up, take a big breath.', 'Pahaad bano! Seedhe khade ho, haath upar, lambi saans lo.', 'পাহাড় হও! সোজা দাঁড়াও, হাত ওপরে, লম্বা শ্বাস নাও।')],
+    ['🌳', L4('पेड़ बनो! एक पैर पर खड़े हो, हाथ जोड़ो।', 'Be a tree! Stand on one foot, hands together.', 'Ped bano! Ek pair par khade ho, haath jodo.', 'গাছ হও! এক পায়ে দাঁড়াও, হাত জোড় করো।')],
+    ['🦋', L4('तितली बनो! बैठकर दोनों तलवे मिलाओ, घुटने ऊपर-नीचे हिलाओ।', 'Be a butterfly! Sit, put your feet together, flap your knees.', 'Titli bano! Baithkar dono talve milao, ghutne upar-neeche hilao.', 'প্রজাপতি হও! বসে পায়ের তলা মেলাও, হাঁটু ওঠানামা করাও।')],
+    ['🐱', L4('बिल्ली बनो! हाथ और घुटनों पर आओ, पीठ ऊपर गोल करो। म्याऊँ!', 'Be a cat! Hands and knees down, round your back up. Meow!', 'Billi bano! Haath aur ghutnon par aao, peeth upar gol karo. Myaaun!', 'বিড়াল হও! হাত আর হাঁটুতে ভর দাও, পিঠ গোল করে তোলো। মিয়াঁও!')],
+    ['🐍', L4('साँप बनो! पेट के बल लेटो, सिर ऊपर उठाओ। स्स्स्स!', 'Be a snake! Lie on your tummy, lift your head. Sssss!', 'Saanp bano! Pet ke bal leto, sir upar uthao. Sssss!', 'সাপ হও! উপুড় হয়ে শোও, মাথা তোলো। হিসসস!')],
+    ['⭐', L4('तारा बनो! पैर फैलाओ, हाथ फैलाओ, और चमको!', 'Be a star! Legs wide, arms wide, and shine!', 'Taara bano! Pair phailao, haath phailao, aur chamko!', 'তারা হও! পা ছড়াও, হাত ছড়াও, আর ঝলমল করো!')],
+    ['😌', L4('अब आराम! घुटनों पर बैठकर आगे झुको, आँखें बंद करो।', 'Now rest! Kneel, fold forward, close your eyes.', 'Ab aaraam! Ghutnon par baithkar aage jhuko, aankhein band karo.', 'এবার বিশ্রাম! হাঁটু গেড়ে বসে সামনে ঝোঁকো, চোখ বন্ধ করো।')],
+  ], done: L4('वाह! तुमने योग कर लिया 🧘', 'Yay! You did yoga 🧘', 'Waah! Tumne yoga kar liya 🧘', 'বাহ! তুমি যোগ করলে 🧘') },
+  chalo: { secs: 10, cards: [
+    ['🐸', L4('मेंढक की तरह कूदो! टर्र-टर्र!', 'Jump like a frog! Ribbit!', 'Mendhak ki tarah koodo! Tarr-tarr!', 'ব্যাঙের মতো লাফাও! গ্যাঙর-গ্যাং!')],
+    ['🐘', L4('हाथी की तरह धीरे-धीरे चलो, सूँड हिलाओ!', 'Walk slowly like an elephant, swing your trunk!', 'Haathi ki tarah dheere-dheere chalo, soond hilao!', 'হাতির মতো ধীরে ধীরে হাঁটো, শুঁড় দোলাও!')],
+    ['🐰', L4('खरगोश की तरह फुदको!', 'Hop like a bunny!', 'Khargosh ki tarah phudko!', 'খরগোশের মতো লাফিয়ে চলো!')],
+    ['🦀', L4('केकड़े की तरह साइड में चलो!', 'Walk sideways like a crab!', 'Kekde ki tarah side mein chalo!', 'কাঁকড়ার মতো পাশে পাশে হাঁটো!')],
+    ['🐧', L4('पेंगुइन की तरह डगमग चलो!', 'Waddle like a penguin!', 'Penguin ki tarah dagmag chalo!', 'পেঙ্গুইনের মতো দুলে দুলে হাঁটো!')],
+    ['🦅', L4('चिड़िया की तरह पंख फैलाकर उड़ो!', 'Spread your wings and fly like a bird!', 'Chidiya ki tarah pankh phailakar udo!', 'পাখির মতো ডানা মেলে ওড়ো!')],
+    ['🐻', L4('भालू की तरह हाथ-पैरों पर चलो!', 'Walk on your hands and feet like a bear!', 'Bhaalu ki tarah haath-pairon par chalo!', 'ভালুকের মতো হাত-পায়ে হাঁটো!')],
+    ['🐍', L4('साँप की तरह ज़मीन पर रेंगो!', 'Wriggle on the floor like a snake!', 'Saanp ki tarah zameen par rengo!', 'সাপের মতো মাটিতে এঁকেবেঁকে চলো!')],
+  ], done: L4('वाह! सारे जानवर बन गए 🐾', 'Yay! You were every animal 🐾', 'Waah! Saare janwar ban gaye 🐾', 'বাহ! সব পশু হয়ে গেলে 🐾') },
+  naacho: {
+    hint: L4('गाना बजे तो नाचो। गाना रुके तो स्टैच्यू बन जाओ!', 'Dance when the music plays. When it stops, freeze like a statue!', 'Gaana baje to naacho. Gaana ruke to statue ban jao!', 'গান বাজলে নাচো। গান থামলে স্ট্যাচু হয়ে যাও!'),
+    dance: L4('नाचो! 💃', 'Dance! 💃', 'Naacho! 💃', 'নাচো! 💃'),
+    freeze: L4('रुको! स्टैच्यू! 🧊', 'Freeze! Statue! 🧊', 'Ruko! Statue! 🧊', 'থামো! স্ট্যাচু! 🧊'),
+    done: L4('वाह, क्या डांस था! 💃', 'What a dance! 💃', 'Waah, kya dance tha! 💃', 'বাহ, কী দারুণ নাচ! 💃'),
+  },
+  kehti: {
+    rule: L4('जब "तारा कहती है" सुनो, तभी करो और ✅ दबाओ। नहीं तो 🙅 दबाओ!', 'Do it only when you hear "Taara says", then press ✅. If not, press 🙅!', 'Jab "Taara kehti hai" suno, tabhi karo aur ✅ dabao. Nahin to 🙅 dabao!', '"তারা বলছে" শুনলে তবেই করো আর ✅ টেপো। না হলে 🙅 টেপো!'),
+    says: L4('तारा कहती है: ', 'Taara says: ', 'Taara kehti hai: ', 'তারা বলছে: '),
+    did: L4('✅ किया!', '✅ Did it!', '✅ Kiya!', '✅ করেছি!'),
+    didnt: L4('🙅 नहीं किया', '🙅 I didn’t!', '🙅 Nahin kiya', '🙅 করিনি'),
+    trick: L4('अरे! तारा ने तो कहा ही नहीं था 😄', 'Oops! Taara didn’t say it 😄', 'Arre! Taara ne to kaha hi nahin tha 😄', 'আরে! তারা তো বলেইনি 😄'),
+    missed: L4('तारा ने कहा था! चलो, करो 😄', 'Taara said it! Go on, do it 😄', 'Taara ne kaha tha! Chalo, karo 😄', 'তারা তো বলেছিল! চলো, করো 😄'),
+    cmds: [
+      ['👃', L4('नाक छुओ', 'touch your nose', 'naak chhuo', 'নাক ছোঁও')], ['👏', L4('ताली बजाओ', 'clap your hands', 'taali bajao', 'তালি দাও')],
+      ['🦘', L4('कूदो', 'jump', 'koodo', 'লাফাও')], ['🙆', L4('सिर छुओ', 'touch your head', 'sir chhuo', 'মাথা ছোঁও')],
+      ['🙌', L4('हाथ ऊपर करो', 'put your hands up', 'haath upar karo', 'হাত ওপরে তোলো')], ['🦶', L4('पैर की उँगलियाँ छुओ', 'touch your toes', 'pair ki ungliyan chhuo', 'পায়ের আঙুল ছোঁও')],
+      ['🌀', L4('गोल घूमो', 'spin around', 'gol ghoomo', 'গোল করে ঘোরো')], ['👋', L4('हाथ हिलाओ', 'wave your hand', 'haath hilao', 'হাত নাড়ো')],
+      ['👂', L4('कान पकड़ो', 'hold your ears', 'kaan pakdo', 'কান ধরো')], ['😊', L4('बड़ी सी मुस्कान दो', 'give a big smile', 'badi si muskaan do', 'বড় করে হাসো')],
+    ],
+  },
+};
+
+// ---------------- Feelings & habits
+const F = [['😊', L4('खुश', 'happy', 'khush', 'খুশি')], ['😢', L4('दुखी', 'sad', 'dukhi', 'দুঃখী')], ['😠', L4('गुस्सा', 'angry', 'gussa', 'রাগী')], ['😨', L4('डरा हुआ', 'scared', 'dara hua', 'ভয় পাওয়া')], ['😲', L4('हैरान', 'surprised', 'hairaan', 'অবাক')], ['😴', L4('नींद वाला', 'sleepy', 'neend wala', 'ঘুমঘুম')]];
+export const MANN = {
+  bhavna: {
+    faces: F,
+    pick: [(n) => `${n} वाला चेहरा छुओ`, (n) => `Touch the ${n} face`, (n) => `${n} wala chehra chhuo`, (n) => `${n} মুখটা ছোঁও`],
+    how: L4('कैसा लगेगा?', 'How would you feel?', 'Kaisa lagega?', 'কেমন লাগবে?'),
+    sits: [
+      [L4('तुम्हारी आइसक्रीम गिर गई।', 'Your ice cream fell down.', 'Tumhari ice cream gir gayi.', 'তোমার আইসক্রিম পড়ে গেল।'), 1],
+      [L4('आज तुम्हारा जन्मदिन है!', 'It is your birthday today!', 'Aaj tumhara janamdin hai!', 'আজ তোমার জন্মদিন!'), 0],
+      [L4('किसी ने तुम्हारा खिलौना छीन लिया।', 'Someone grabbed your toy.', 'Kisi ne tumhara khilauna chheen liya.', 'কেউ তোমার খেলনা কেড়ে নিল।'), 2],
+      [L4('अँधेरे में ज़ोर की आवाज़ आई।', 'A loud bang in the dark!', 'Andhere mein zor ki aawaaz aayi.', 'অন্ধকারে জোরে একটা শব্দ হলো।'), 3],
+      [L4('डिब्बा खोला तो अंदर एक पिल्ला था!', 'You opened a box and found a puppy inside!', 'Dibba khola to andar ek pilla tha!', 'বাক্স খুলে দেখলে, ভেতরে একটা কুকুরছানা!'), 4],
+      [L4('बहुत खेल लिया, अब रात हो गई।', 'You played a lot and now it is night.', 'Bahut khel liya, ab raat ho gayi.', 'অনেক খেলেছ, এখন রাত হয়ে গেছে।'), 5],
+      [L4('दोस्त ने तुम्हें गले लगाया।', 'Your friend gave you a hug.', 'Dost ne tumhe gale lagaya.', 'বন্ধু তোমাকে জড়িয়ে ধরল।'), 0],
+      [L4('तुम्हारा गुब्बारा उड़ गया।', 'Your balloon flew away.', 'Tumhara gubbaara ud gaya.', 'তোমার বেলুন উড়ে গেল।'), 1],
+    ],
+    tips: {
+      1: L4('दुखी हो तो मम्मी-पापा को बताओ 💛', 'When you feel sad, tell Mummy or Papa 💛', 'Dukhi ho to Mummy-Papa ko batao 💛', 'মন খারাপ হলে মা-বাবাকে বলো 💛'),
+      2: L4('गुस्सा आए तो 5 लंबी साँस लो 🎈', 'When you feel angry, take 5 big breaths 🎈', 'Gussa aaye to 5 lambi saans lo 🎈', 'রাগ হলে ৫ বার লম্বা শ্বাস নাও 🎈'),
+      3: L4('डर लगे तो किसी बड़े का हाथ पकड़ो 🤝', 'When you feel scared, hold a grown-up’s hand 🤝', 'Dar lage to kisi bade ka haath pakdo 🤝', 'ভয় পেলে কোনো বড়র হাত ধরো 🤝'),
+    },
+  },
+  brush: {
+    hint: L4('टूथब्रश लो और तारा के साथ 2 मिनट ब्रश करो!', 'Get your toothbrush and brush for 2 minutes with Taara!', 'Toothbrush lo aur Taara ke saath 2 minute brush karo!', 'টুথব্রাশ নাও আর তারার সঙ্গে ২ মিনিট দাঁত মাজো!'),
+    parts: [L4('ऊपर, बाईं तरफ़', 'Top, left side', 'Upar, baayin taraf', 'ওপরে, বাঁ দিকে'), L4('ऊपर, दाईं तरफ़', 'Top, right side', 'Upar, daayin taraf', 'ওপরে, ডান দিকে'), L4('नीचे, बाईं तरफ़', 'Bottom, left side', 'Neeche, baayin taraf', 'নিচে, বাঁ দিকে'), L4('नीचे, दाईं तरफ़', 'Bottom, right side', 'Neeche, daayin taraf', 'নিচে, ডান দিকে')],
+    how: L4('छोटे-छोटे गोल घुमाओ, आगे और पीछे भी!', 'Little circles, front and back too!', 'Chhote-chhote gol ghumao, aage aur peeche bhi!', 'ছোট ছোট গোল করে ঘোরাও, সামনে আর পেছনেও!'),
+    done: L4('अब कुल्ला करो! चमकते दाँत ✨', 'Now rinse! Shiny teeth ✨', 'Ab kulla karo! Chamakte daant ✨', 'এবার কুলকুচি করো! ঝকঝকে দাঁত ✨'),
+  },
+  haath: { steps: [
+    ['💧', L4('हाथ गीले करो', 'Wet your hands', 'Haath geele karo', 'হাত ভেজাও')], ['🧼', L4('साबुन लगाओ', 'Put on soap', 'Saabun lagao', 'সাবান লাগাও')],
+    ['🤲', L4('हथेलियाँ रगड़ो', 'Rub your palms', 'Hatheliyan ragdo', 'হাতের তালু ঘষো')], ['🖐️', L4('उँगलियों के बीच साफ़ करो', 'Clean between your fingers', 'Ungliyon ke beech saaf karo', 'আঙুলের ফাঁকে পরিষ্কার করো')],
+    ['🚿', L4('पानी से धो लो', 'Rinse with water', 'Paani se dho lo', 'জল দিয়ে ধুয়ে ফেলো')], ['🧻', L4('तौलिये से सुखाओ', 'Dry with a towel', 'Tauliye se sukhao', 'তোয়ালে দিয়ে মোছো')],
+  ], end: L4('साफ़ हाथ, खुश तारा! खाने से पहले हाथ ज़रूर धोना 🧼', 'Clean hands, happy Taara! Always wash before you eat 🧼', 'Saaf haath, khush Taara! Khaane se pehle haath zaroor dhona 🧼', 'পরিষ্কার হাত, খুশি তারা! খাওয়ার আগে হাত ধুতে ভুলো না 🧼') },
+  sona: { steps: [
+    ['🛁', L4('नहाओ या हाथ-मुँह धोओ', 'Bath, or wash your face and hands', 'Nahao ya haath-munh dhoo', 'স্নান করো বা হাত-মুখ ধোও')], ['👕', L4('रात के कपड़े पहनो', 'Put on night clothes', 'Raat ke kapde pehno', 'রাতের জামা পরো')],
+    ['🦷', L4('ब्रश करो', 'Brush your teeth', 'Brush karo', 'দাঁত মাজো')], ['📖', L4('कहानी सुनो', 'Listen to a story', 'Kahani suno', 'গল্প শোনো')],
+    ['💡', L4('बत्ती बंद, शुभ रात्रि!', 'Lights off, good night!', 'Batti band, shubh raatri!', 'আলো নেভাও, শুভ রাত্রি!')],
+  ], end: L4('शुभ रात्रि! मीठे सपने 🌙', 'Good night! Sweet dreams 🌙', 'Shubh raatri! Meethe sapne 🌙', 'শুভ রাত্রি! মিষ্টি স্বপ্ন 🌙') },
+  baantna: {
+    hint: L4('सबको बराबर दो! दोस्त को छूकर एक-एक दो।', 'Share equally! Touch a friend to give one.', 'Sabko baraabar do! Dost ko chhookar ek-ek do.', 'সবাইকে সমান দাও! বন্ধুকে ছুঁয়ে একটা একটা দাও।'),
+    first: L4('पहले बाकी दोस्तों को दो 🙂', 'Give the others first 🙂', 'Pehle baaki doston ko do 🙂', 'আগে অন্য বন্ধুদের দাও 🙂'),
+    fair: L4('सबको बराबर मिला! बाँटना अच्छा है 💛', 'Everyone got the same! Sharing is kind 💛', 'Sabko baraabar mila! Baantna achha hai 💛', 'সবাই সমান পেল! ভাগ করে নেওয়া ভালো 💛'),
+  },
+  shukriya: {
+    q: L4('क्या बोलोगे?', 'What will you say?', 'Kya bologe?', 'কী বলবে?'),
+    words: [['🙏', L4('धन्यवाद', 'Thank you', 'Dhanyavaad', 'ধন্যবাদ')], ['😔', L4('सॉरी', 'Sorry', 'Sorry', 'দুঃখিত')], ['🥺', L4('प्लीज़', 'Please', 'Please', 'দয়া করে')]],
+    items: [
+      [L4('नानी ने तुम्हें तोहफ़ा दिया।', 'Nani gave you a present.', 'Nani ne tumhe tohfa diya.', 'দিদা তোমাকে উপহার দিল।'), 0],
+      [L4('तुमसे दोस्त का खिलौना टूट गया।', 'You broke your friend’s toy by mistake.', 'Tumse dost ka khilauna toot gaya.', 'তোমার হাতে বন্ধুর খেলনা ভেঙে গেল।'), 1],
+      [L4('तुम्हें पानी चाहिए। मम्मी से माँगो।', 'You want some water. Ask Mummy.', 'Tumhe paani chahiye. Mummy se maango.', 'তোমার জল চাই। মাকে বলো।'), 2],
+      [L4('दोस्त ने तुम्हें अपनी पेंसिल दी।', 'A friend lent you a pencil.', 'Dost ne tumhe apni pencil di.', 'বন্ধু তোমাকে পেন্সিল দিল।'), 0],
+      [L4('तुमने गलती से किसी को धक्का दे दिया।', 'You bumped into someone by mistake.', 'Tumne galti se kisi ko dhakka de diya.', 'ভুল করে কাউকে ধাক্কা দিয়ে ফেললে।'), 1],
+      [L4('तुम्हें झूला झूलना है। दोस्त से बारी माँगो।', 'You want a turn on the swing. Ask your friend.', 'Tumhe jhoola jhoolna hai. Dost se baari maango.', 'দোলনায় চড়তে চাও। বন্ধুর কাছে পালা চাও।'), 2],
+      [L4('दादा जी ने तुम्हें कहानी सुनाई।', 'Grandpa told you a story.', 'Dada ji ne tumhe kahani sunaayi.', 'দাদু তোমাকে গল্প শোনাল।'), 0],
+      [L4('तुमने दूध गिरा दिया।', 'You spilled the milk.', 'Tumne doodh gira diya.', 'তুমি দুধ ফেলে দিলে।'), 1],
+    ],
+  },
+  sadak: { items: [
+    [L4('लाल बत्ती 🔴 हो तो क्या करें?', 'Red light 🔴. What do we do?', 'Laal batti 🔴 ho to kya karein?', 'লাল আলো 🔴 হলে কী করব?'), [['✋', L4('रुको', 'Stop', 'Ruko', 'থামো')], ['🏃', L4('दौड़ो', 'Run', 'Daudo', 'দৌড়াও')]]],
+    [L4('हरी बत्ती 🟢 हो तो?', 'Green light 🟢?', 'Hari batti 🟢 ho to?', 'সবুজ আলো 🟢 হলে?'), [['🚶', L4('देखकर चलो', 'Look, then go', 'Dekhkar chalo', 'দেখে চলো')], ['🛑', L4('हमेशा रुको', 'Stop forever', 'Hamesha ruko', 'সবসময় থামো')]]],
+    [L4('सड़क कहाँ से पार करें?', 'Where do we cross the road?', 'Sadak kahaan se paar karein?', 'রাস্তা কোথা দিয়ে পার হব?'), [['🦓', L4('ज़ेबरा क्रॉसिंग से', 'At the zebra crossing', 'Zebra crossing se', 'জেব্রা ক্রসিং দিয়ে')], ['🚗', L4('गाड़ियों के बीच से', 'Between the cars', 'Gaadiyon ke beech se', 'গাড়ির মাঝখান দিয়ে')]]],
+    [L4('सड़क पार करने से पहले क्या करें?', 'What do we do before crossing?', 'Sadak paar karne se pehle kya karein?', 'রাস্তা পার হওয়ার আগে কী করব?'), [['👀', L4('दोनों तरफ़ देखो', 'Look both ways', 'Dono taraf dekho', 'দুদিকে দেখো')], ['📱', L4('फ़ोन देखो', 'Look at a phone', 'Phone dekho', 'ফোন দেখো')]]],
+    [L4('सड़क पार करते समय किसका हाथ पकड़ें?', 'Whose hand do we hold when we cross?', 'Sadak paar karte samay kiska haath pakdein?', 'রাস্তা পার হওয়ার সময় কার হাত ধরব?'), [['🧑', L4('किसी बड़े का', 'A grown-up’s', 'Kisi bade ka', 'কোনো বড়র')], ['🧸', L4('टेडी का', 'Teddy’s', 'Teddy ka', 'টেডির')]]],
+    [L4('गाड़ी में बैठकर क्या लगाएँ?', 'What do we put on in the car?', 'Gaadi mein baithkar kya lagaayein?', 'গাড়িতে বসে কী লাগাব?'), [['🔒', L4('सीट बेल्ट', 'Seat belt', 'Seat belt', 'সিট বেল্ট')], ['🎈', L4('गुब्बारा', 'A balloon', 'Gubbaara', 'বেলুন')]]],
+    [L4('गेंद से कहाँ खेलें?', 'Where do we play ball?', 'Gend se kahaan khelein?', 'বল নিয়ে কোথায় খেলব?'), [['🏞️', L4('पार्क में', 'In the park', 'Park mein', 'পার্কে')], ['🛣️', L4('सड़क पर', 'On the road', 'Sadak par', 'রাস্তায়')]]],
+  ] },
+};
+
+// ---------------- Science
+export const VIGYAN = {
+  chumbak: {
+    q: L4('क्या यह चुंबक से चिपकेगा?', 'Will it stick to the magnet?', 'Kya yeh chumbak se chipkega?', 'এটা কি চুম্বকে আটকাবে?'),
+    a: ['🧲', L4('चिपकेगा', 'Sticks', 'Chipkega', 'আটকাবে')], b: ['🚫', L4('नहीं चिपकेगा', 'Won’t stick', 'Nahin chipkega', 'আটকাবে না')],
+    items: [
+      ['📎', 'a', L4('पेपर क्लिप', 'Paper clip', 'Paper clip', 'পেপার ক্লিপ')], ['🧷', 'a', L4('सेफ़्टी पिन', 'Safety pin', 'Safety pin', 'সেফটিপিন')], ['🔩', 'a', L4('नट-बोल्ट', 'Nut and bolt', 'Nut-bolt', 'নাট-বল্টু')], ['🔧', 'a', L4('पाना', 'Spanner', 'Paana', 'রেঞ্চ')], ['⚙️', 'a', L4('लोहे का पहिया', 'Iron gear', 'Lohe ka pahiya', 'লোহার চাকা')],
+      ['🍎', 'b', L4('सेब', 'Apple', 'Seb', 'আপেল')], ['✏️', 'b', L4('पेंसिल', 'Pencil', 'Pencil', 'পেন্সিল')], ['🧸', 'b', L4('टेडी', 'Teddy', 'Teddy', 'টেডি')], ['📄', 'b', L4('कागज़', 'Paper', 'Kaagaz', 'কাগজ')], ['🍃', 'b', L4('पत्ता', 'Leaf', 'Patta', 'পাতা')], ['🧦', 'b', L4('मोज़ा', 'Sock', 'Moza', 'মোজা')],
+    ],
+    end: L4('चुंबक लोहे की चीज़ों को अपनी ओर खींचता है! 🧲', 'A magnet pulls things made of iron! 🧲', 'Chumbak lohe ki cheezon ko apni or kheenchta hai! 🧲', 'চুম্বক লোহার জিনিস নিজের দিকে টানে! 🧲'),
+  },
+  tairna: {
+    q: L4('पानी में डालें तो… तैरेगा या डूबेगा?', 'Into the water… will it float or sink?', 'Paani mein daalein to… tairega ya doobega?', 'জলে দিলে… ভাসবে না ডুববে?'),
+    a: ['⛵', L4('तैरेगा', 'Floats', 'Tairega', 'ভাসবে')], b: ['⚓', L4('डूबेगा', 'Sinks', 'Doobega', 'ডুববে')], water: true,
+    items: [
+      ['🦆', 'a', L4('रबर की बत्तख', 'Rubber duck', 'Rubber ki battakh', 'রবারের হাঁস')], ['🍃', 'a', L4('पत्ता', 'Leaf', 'Patta', 'পাতা')], ['⚽', 'a', L4('गेंद', 'Ball', 'Gend', 'বল')], ['🍎', 'a', L4('सेब', 'Apple', 'Seb', 'আপেল')], ['🥥', 'a', L4('नारियल', 'Coconut', 'Naariyal', 'নারকেল')], ['🧽', 'a', L4('स्पंज', 'Sponge', 'Sponge', 'স্পঞ্জ')],
+      ['🔑', 'b', L4('चाबी', 'Key', 'Chaabi', 'চাবি')], ['💍', 'b', L4('अँगूठी', 'Ring', 'Angoothi', 'আংটি')], ['🥄', 'b', L4('चम्मच', 'Spoon', 'Chammach', 'চামচ')], ['🧱', 'b', L4('ईंट', 'Brick', 'Eent', 'ইট')], ['🔩', 'b', L4('नट-बोल्ट', 'Nut and bolt', 'Nut-bolt', 'নাট-বল্টু')],
+    ],
+    end: L4('हल्की और हवा भरी चीज़ें तैरती हैं, भारी चीज़ें डूब जाती हैं।', 'Light things full of air float; heavy things sink.', 'Halki aur hawa bhari cheezein tairti hain, bhaari cheezein doob jaati hain.', 'হালকা আর হাওয়া-ভরা জিনিস ভাসে, ভারী জিনিস ডুবে যায়।'),
+  },
+  indradhanush: {
+    q: L4('इंद्रधनुष में रंग भरो! सबसे ऊपर लाल।', 'Colour the rainbow! Red goes on top.', 'Indradhanush mein rang bharo! Sabse upar laal.', 'রামধনুতে রং ভরো! সবার ওপরে লাল।'),
+    cols: [['#F03E3E', L4('लाल', 'Red', 'Laal', 'লাল')], ['#FD7E14', L4('नारंगी', 'Orange', 'Naarangi', 'কমলা')], ['#FCC419', L4('पीला', 'Yellow', 'Peela', 'হলুদ')], ['#40C057', L4('हरा', 'Green', 'Hara', 'সবুজ')], ['#339AF0', L4('नीला', 'Blue', 'Neela', 'আকাশি')], ['#4C3BCF', L4('जामुनी', 'Indigo', 'Jaamuni', 'গাঢ় নীল')], ['#9C36B5', L4('बैंगनी', 'Violet', 'Baingani', 'বেগুনি')]],
+    mixQ: L4('दोनों रंग मिलाएँ तो कौन सा रंग बनेगा?', 'Mix the two colours. Which colour do you get?', 'Dono rang milaayein to kaun sa rang banega?', 'দুটো রং মেশালে কোন রং হবে?'),
+    mix: [['#F03E3E', '#FCC419', '#FD7E14', L4('नारंगी', 'Orange', 'Naarangi', 'কমলা')], ['#339AF0', '#FCC419', '#40C057', L4('हरा', 'Green', 'Hara', 'সবুজ')], ['#F03E3E', '#339AF0', '#9C36B5', L4('बैंगनी', 'Purple', 'Baingani', 'বেগুনি')], ['#F03E3E', '#FFFFFF', '#F783AC', L4('गुलाबी', 'Pink', 'Gulaabi', 'গোলাপি')]],
+    end: L4('धूप और बारिश की बूँदें मिलकर इंद्रधनुष बनाती हैं! 🌈', 'Sunshine and raindrops together make a rainbow! 🌈', 'Dhoop aur baarish ki boondein milkar indradhanush banaati hain! 🌈', 'রোদ আর বৃষ্টির ফোঁটা মিলে রামধনু তৈরি করে! 🌈'),
+  },
+  titli: { steps: [
+    ['🥚', L4('अंडा', 'Egg', 'Anda', 'ডিম')], ['🐛', L4('इल्ली', 'Caterpillar', 'Illi', 'শুঁয়োপোকা')],
+    ['cocoon', L4('कोया', 'Cocoon', 'Koya', 'গুটি')], ['🦋', L4('तितली', 'Butterfly', 'Titli', 'প্রজাপতি')],
+  ], end: L4('अंडे से इल्ली निकली, खूब पत्ते खाए, कोये में सोई और तितली बनकर उड़ गई! 🦋', 'A caterpillar came out of the egg, ate lots of leaves, slept in a cocoon and flew away as a butterfly! 🦋', 'Ande se illi nikli, khoob patte khaaye, koye mein soyi aur titli bankar ud gayi! 🦋', 'ডিম থেকে শুঁয়োপোকা বেরোল, অনেক পাতা খেল, গুটিতে ঘুমোল, তারপর প্রজাপতি হয়ে উড়ে গেল! 🦋') },
+  dino: {
+    cards: [
+      ['🦖', L4('टी-रेक्स', 'T-Rex', 'T-Rex', 'টি-রেক্স'), L4('टी-रेक्स के बड़े-बड़े दाँत थे। वो मांस खाता था।', 'T-Rex had big, big teeth. It ate meat.', 'T-Rex ke bade-bade daant the. Woh maans khaata tha.', 'টি-রেক্সের বড় বড় দাঁত ছিল। সে মাংস খেত।')],
+      ['🦕', L4('लंबी गर्दन वाला', 'Long-neck dinosaur', 'Lambi gardan wala', 'লম্বা গলার ডাইনোসর'), L4('इसकी गर्दन बहुत लंबी थी। यह ऊँचे पेड़ों के पत्ते खाता था।', 'Its neck was very long. It ate leaves from tall trees.', 'Iski gardan bahut lambi thi. Yeh oonche pedon ke patte khaata tha.', 'এর গলা খুব লম্বা ছিল। সে উঁচু গাছের পাতা খেত।')],
+      ['🥚', L4('डायनासोर के अंडे', 'Dinosaur eggs', 'Dinosaur ke ande', 'ডাইনোসরের ডিম'), L4('डायनासोर के बच्चे अंडों से निकलते थे, चिड़िया की तरह!', 'Baby dinosaurs hatched from eggs, like birds!', 'Dinosaur ke bachche andon se nikalte the, chidiya ki tarah!', 'ডাইনোসরের ছানারা ডিম ফুটে বেরোত, পাখির মতো!')],
+      ['🦴', L4('हड्डियाँ', 'Bones', 'Haddiyan', 'হাড়'), L4('डायनासोर बहुत, बहुत पहले थे। हम उनकी हड्डियाँ ज़मीन में ढूँढते हैं।', 'Dinosaurs lived long, long ago. We find their bones in the ground.', 'Dinosaur bahut, bahut pehle the. Hum unki haddiyan zameen mein dhoondhte hain.', 'ডাইনোসর অনেক অনেক আগে ছিল। আমরা মাটিতে ওদের হাড় খুঁজে পাই।')],
+      ['🐦', L4('चिड़िया', 'Birds', 'Chidiya', 'পাখি'), L4('आज की चिड़िया डायनासोर की रिश्तेदार हैं!', 'Today’s birds are dinosaurs’ cousins!', 'Aaj ki chidiya dinosaur ki rishtedaar hain!', 'আজকের পাখিরা ডাইনোসরের আত্মীয়!')],
+    ],
+    quiz: [
+      [L4('कौन मांस खाता था?', 'Which one ate meat?', 'Kaun maans khaata tha?', 'কে মাংস খেত?'), ['🦖', '🦕'], 0],
+      [L4('कौन पेड़ों के पत्ते खाता था?', 'Which one ate leaves from trees?', 'Kaun pedon ke patte khaata tha?', 'কে গাছের পাতা খেত?'), ['🦕', '🦖'], 0],
+      [L4('डायनासोर के बच्चे कहाँ से निकलते थे?', 'Where did baby dinosaurs come from?', 'Dinosaur ke bachche kahaan se nikalte the?', 'ডাইনোসরের ছানারা কোথা থেকে বেরোত?'), ['🥚', '🍎', '🎁'], 0],
+      [L4('आज डायनासोर के रिश्तेदार कौन हैं?', 'Which animals today are dinosaurs’ cousins?', 'Aaj dinosaur ke rishtedaar kaun hain?', 'আজ ডাইনোসরের আত্মীয় কারা?'), ['🐦', '🐟', '🐘'], 0],
+      [L4('ज़मीन में खोदकर क्या मिलता है?', 'What do we dig up from the ground?', 'Zameen mein khodkar kya milta hai?', 'মাটি খুঁড়ে কী পাওয়া যায়?'), ['🦴', '🍕', '⚽'], 0],
+    ],
+  },
+  antariksh: { cards: [
+    ['☀️', L4('सूरज', 'Sun', 'Sooraj', 'সূর্য'), L4('सूरज एक बहुत बड़ा, बहुत गर्म तारा है।', 'The Sun is a very big, very hot star.', 'Sooraj ek bahut bada, bahut garam taara hai.', 'সূর্য একটা খুব বড়, খুব গরম তারা।')],
+    ['🌍', L4('धरती', 'Earth', 'Dharti', 'পৃথিবী'), L4('हम धरती पर रहते हैं। धरती सूरज के चारों ओर घूमती है।', 'We live on Earth. The Earth goes around the Sun.', 'Hum dharti par rehte hain. Dharti sooraj ke chaaron or ghoomti hai.', 'আমরা পৃথিবীতে থাকি। পৃথিবী সূর্যের চারদিকে ঘোরে।')],
+    ['🌙', L4('चाँद', 'Moon', 'Chaand', 'চাঁদ'), L4('चाँद धरती के चारों ओर घूमता है और रात में चमकता है।', 'The Moon goes around the Earth and shines at night.', 'Chaand dharti ke chaaron or ghoomta hai aur raat mein chamakta hai.', 'চাঁদ পৃথিবীর চারদিকে ঘোরে আর রাতে আলো দেয়।')],
+    ['🪐', L4('शनि ग्रह', 'Saturn', 'Shani grah', 'শনি গ্রহ'), L4('शनि ग्रह के चारों ओर सुंदर छल्ले हैं।', 'Saturn has beautiful rings around it.', 'Shani grah ke chaaron or sundar chhalle hain.', 'শনি গ্রহের চারদিকে সুন্দর বলয় আছে।')],
+    ['🚀', L4('रॉकेट', 'Rocket', 'Rocket', 'রকেট'), L4('रॉकेट अंतरिक्ष में जाता है। 3, 2, 1… उड़ान!', 'A rocket goes into space. 3, 2, 1… blast off!', 'Rocket antariksh mein jaata hai. 3, 2, 1… udaan!', 'রকেট মহাকাশে যায়। ৩, ২, ১… উড়ান!')],
+    ['🧑‍🚀', L4('अंतरिक्ष यात्री', 'Astronaut', 'Antariksh yaatri', 'মহাকাশচারী'), L4('अंतरिक्ष यात्री खास कपड़े पहनकर अंतरिक्ष में जाते हैं।', 'Astronauts wear special suits to go into space.', 'Antariksh yaatri khaas kapde pehenkar antariksh mein jaate hain.', 'মহাকাশচারীরা বিশেষ পোশাক পরে মহাকাশে যায়।')],
+    ['⭐', L4('तारे', 'Stars', 'Taare', 'তারা'), L4('रात के तारे बहुत, बहुत दूर के सूरज हैं।', 'The stars at night are suns very, very far away.', 'Raat ke taare bahut, bahut door ke sooraj hain.', 'রাতের তারারা অনেক অনেক দূরের সূর্য।')],
+  ] },
+};
+
+// ---------------- Our world
+export const DUNIYA = {
+  jhande: { cards: [
+    ['🇮🇳', L4('भारत', 'India', 'Bharat', 'ভারত'), null, '🐅'], ['🇧🇩', L4('बांग्लादेश', 'Bangladesh', 'Bangladesh', 'বাংলাদেশ'), null, '🛶'], ['🇳🇵', L4('नेपाल', 'Nepal', 'Nepal', 'নেপাল'), null, '🏔️'],
+    ['🇯🇵', L4('जापान', 'Japan', 'Japan', 'জাপান'), null, '🗻'], ['🇨🇳', L4('चीन', 'China', 'Cheen', 'চীন'), null, '🐼'], ['🇺🇸', L4('अमेरिका', 'USA', 'America', 'আমেরিকা'), null, '🗽'],
+    ['🇬🇧', L4('ब्रिटेन', 'UK', 'Britain', 'ব্রিটেন'), null, '💂'], ['🇫🇷', L4('फ़्रांस', 'France', 'France', 'ফ্রান্স'), null, '🗼'], ['🇧🇷', L4('ब्राज़ील', 'Brazil', 'Brazil', 'ব্রাজিল'), null, '⚽'],
+    ['🇦🇺', L4('ऑस्ट्रेलिया', 'Australia', 'Australia', 'অস্ট্রেলিয়া'), null, '🦘'], ['🇨🇦', L4('कनाडा', 'Canada', 'Canada', 'কানাডা'), null, '🍁'], ['🇰🇪', L4('केन्या', 'Kenya', 'Kenya', 'কেনিয়া'), null, '🦒'],
+    ['🇪🇬', L4('मिस्र', 'Egypt', 'Misr', 'মিশর'), null, '🐫'], ['🇸🇦', L4('सऊदी अरब', 'Saudi Arabia', 'Saudi Arab', 'সৌদি আরব'), null, '🌴'], ['🇦🇪', L4('यूएई', 'UAE', 'UAE', 'আমিরাত'), null, '🏙️'],
+    ['🇿🇦', L4('दक्षिण अफ़्रीका', 'South Africa', 'Dakshin Africa', 'দক্ষিণ আফ্রিকা'), null, '🦁'],
+  ] },
+  hello: {
+    hint: L4('दुनिया भर के बच्चे "हैलो" कैसे बोलते हैं? छूकर सुनो!', 'How do children around the world say "hello"? Touch to hear!', 'Duniya bhar ke bachche "hello" kaise bolte hain? Chhookar suno!', 'সারা পৃথিবীর ছোটরা কীভাবে "হ্যালো" বলে? ছুঁয়ে শোনো!'),
+    q: L4('यह किस भाषा का "हैलो" है?', 'Which language is this "hello" in?', 'Yeh kis bhasha ka "hello" hai?', 'এটা কোন ভাষার "হ্যালো"?'),
+    // [script letter, hello, how to say it, voice language, language name]
+    items: [
+      ['अ', 'नमस्ते', 'Namaste', 'hi-IN', L4('हिंदी', 'Hindi', 'Hindi', 'হিন্দি')], ['A', 'Hello', 'Hello', 'en-GB', L4('अंग्रेज़ी', 'English', 'Angrezi', 'ইংরেজি')],
+      ['অ', 'নমস্কার', 'Nomoshkar', 'bn-IN', L4('बांग्ला', 'Bangla', 'Bangla', 'বাংলা')], ['ا', 'السلام علیکم', 'Assalaam alaikum', 'ur-PK', L4('उर्दू', 'Urdu', 'Urdu', 'উর্দু')],
+      ['த', 'வணக்கம்', 'Vanakkam', 'ta-IN', L4('तमिल', 'Tamil', 'Tamil', 'তামিল')], ['Ñ', '¡Hola!', 'Ola', 'es-ES', L4('स्पेनिश', 'Spanish', 'Spanish', 'স্প্যানিশ')],
+      ['Ç', 'Bonjour', 'Bonzhoor', 'fr-FR', L4('फ़्रेंच', 'French', 'French', 'ফরাসি')], ['あ', 'こんにちは', 'Konnichiwa', 'ja-JP', L4('जापानी', 'Japanese', 'Japani', 'জাপানি')],
+      ['中', '你好', 'Ni hao', 'zh-CN', L4('चीनी', 'Chinese', 'Cheeni', 'চীনা')], ['ع', 'مرحبا', 'Marhaba', 'ar-SA', L4('अरबी', 'Arabic', 'Arabi', 'আরবি')],
+      ['J', 'Jambo', 'Jambo', 'sw-KE', L4('स्वाहिली', 'Swahili', 'Swahili', 'সোয়াহিলি')],
+    ],
+  },
+  mausam: {
+    names: [['☀️', L4('धूप', 'sunny', 'dhoop', 'রোদ')], ['🌧️', L4('बारिश', 'rainy', 'baarish', 'বৃষ্টি')], ['❄️', L4('बर्फ़', 'snowy', 'barf', 'বরফ')], ['☁️', L4('बादल', 'cloudy', 'baadal', 'মেঘলা')], ['🌬️', L4('तेज़ हवा', 'windy', 'tez hawa', 'ঝোড়ো হাওয়া')], ['⛈️', L4('तूफ़ान', 'stormy', 'toofaan', 'ঝড়')]],
+    pick: [(n) => `${n} वाली तस्वीर छुओ`, (n) => `Touch the ${n} picture`, (n) => `${n} wali tasveer chhuo`, (n) => `${n}-এর ছবিটা ছোঁও`],
+    items: [
+      [L4('धूप बहुत तेज़ है ☀️। क्या पहनें?', 'It is very sunny ☀️. What should we wear?', 'Dhoop bahut tez hai ☀️. Kya pehnein?', 'খুব রোদ ☀️। কী পরব?'), [['🧢', L4('टोपी', 'A cap', 'Topi', 'টুপি')], ['🧣', L4('मफ़लर', 'A scarf', 'Muffler', 'মাফলার')], ['🧤', L4('दस्ताने', 'Gloves', 'Dastaane', 'দস্তানা')]]],
+      [L4('बारिश हो रही है 🌧️। क्या लें?', 'It is raining 🌧️. What do we take?', 'Baarish ho rahi hai 🌧️. Kya lein?', 'বৃষ্টি পড়ছে 🌧️। কী নেব?'), [['☂️', L4('छाता', 'An umbrella', 'Chhaata', 'ছাতা')], ['🕶️', L4('धूप का चश्मा', 'Sunglasses', 'Dhoop ka chashma', 'রোদচশমা')], ['🪁', L4('पतंग', 'A kite', 'Patang', 'ঘুড়ি')]]],
+      [L4('बहुत ठंड है, बर्फ़ गिर रही है ❄️। क्या पहनें?', 'It is very cold and snowing ❄️. What do we wear?', 'Bahut thand hai, barf gir rahi hai ❄️. Kya pehnein?', 'খুব ঠান্ডা, বরফ পড়ছে ❄️। কী পরব?'), [['🧥', L4('गरम कोट', 'A warm coat', 'Garam coat', 'গরম কোট')], ['🩳', L4('निकर', 'Shorts', 'Nikar', 'হাফপ্যান্ট')]]],
+      [L4('तेज़ हवा चल रही है 🌬️। क्या उड़ाएँ?', 'It is very windy 🌬️. What can we fly?', 'Tez hawa chal rahi hai 🌬️. Kya udaayein?', 'জোরে হাওয়া দিচ্ছে 🌬️। কী ওড়াব?'), [['🪁', L4('पतंग', 'A kite', 'Patang', 'ঘুড়ি')], ['🛶', L4('नाव', 'A boat', 'Naav', 'নৌকা')]]],
+      [L4('बहुत गर्मी है। क्या पिएँ?', 'It is very hot. What should we drink?', 'Bahut garmi hai. Kya piyein?', 'খুব গরম। কী খাব?'), [['💧', L4('पानी', 'Water', 'Paani', 'জল')], ['☕', L4('गरम चाय', 'Hot tea', 'Garam chai', 'গরম চা')]]],
+      [L4('बारिश के बाद धूप निकली। आसमान में क्या दिखेगा?', 'Rain, then sunshine. What may we see in the sky?', 'Baarish ke baad dhoop nikli. Aasmaan mein kya dikhega?', 'বৃষ্টির পর রোদ উঠল। আকাশে কী দেখা যাবে?'), [['🌈', L4('इंद्रधनुष', 'A rainbow', 'Indradhanush', 'রামধনু')], ['⛄', L4('बर्फ़ का पुतला', 'A snowman', 'Barf ka putla', 'বরফের পুতুল')]]],
+    ],
+  },
+  aasmaan: {
+    q: L4('यह दिन में या रात में?', 'Day or night?', 'Yeh din mein ya raat mein?', 'এটা দিনে না রাতে?'),
+    a: ['☀️', L4('दिन', 'Day', 'Din', 'দিন')], b: ['🌙', L4('रात', 'Night', 'Raat', 'রাত')],
+    items: [
+      ['🌞', 'a', L4('सूरज चमक रहा है', 'The Sun is shining', 'Sooraj chamak raha hai', 'সূর্য উঠেছে')], ['🐓', 'a', L4('मुर्ग़ा बोला कुकड़ूँ-कूँ', 'The rooster crows', 'Murga bola kukdoon-koon', 'মোরগ ডাকল কুকুরু-কু')], ['🏫', 'a', L4('स्कूल जाना', 'Going to school', 'School jaana', 'স্কুলে যাওয়া')], ['🌻', 'a', L4('सूरजमुखी खिला', 'Sunflower open', 'Soorajmukhi khila', 'সূর্যমুখী ফুটেছে')], ['🌈', 'a', L4('इंद्रधनुष', 'Rainbow', 'Indradhanush', 'রামধনু')],
+      ['🦉', 'b', L4('उल्लू जागा', 'The owl wakes up', 'Ullu jaaga', 'পেঁচা জেগেছে')], ['⭐', 'b', L4('तारे चमके', 'Stars shine', 'Taare chamke', 'তারা ঝলমল')], ['🦇', 'b', L4('चमगादड़ उड़े', 'Bats fly', 'Chamgaadad ude', 'বাদুড় ওড়ে')], ['🛌', 'b', L4('सोने का समय', 'Bedtime', 'Sone ka samay', 'ঘুমের সময়')], ['🌃', 'b', L4('शहर की बत्तियाँ', 'City lights', 'Shehar ki battiyan', 'শহরের আলো')],
+    ],
+    end: L4('दिन में सूरज, रात में चाँद और तारे! धरती घूमती है, इसलिए दिन-रात होते हैं।', 'The Sun by day, the Moon and stars by night! The Earth spins, so we get day and night.', 'Din mein sooraj, raat mein chaand aur taare! Dharti ghoomti hai, isliye din-raat hote hain.', 'দিনে সূর্য, রাতে চাঁদ আর তারা! পৃথিবী ঘোরে, তাই দিন-রাত হয়।'),
+  },
+  paudhe: { steps: [
+    ['🌰', L4('बीज', 'Seed', 'Beej', 'বীজ')], ['🌱', L4('अंकुर', 'Sprout', 'Ankur', 'অঙ্কুর')], ['🌿', L4('पौधा', 'Plant', 'Paudha', 'চারাগাছ')], ['🌻', L4('फूल', 'Flower', 'Phool', 'ফুল')],
+  ], end: L4('बीज को पानी और धूप मिली, अंकुर निकला, पौधा बड़ा हुआ और फूल खिल गया! 🌻', 'The seed got water and sunshine, a sprout came up, the plant grew and a flower bloomed! 🌻', 'Beej ko paani aur dhoop mili, ankur nikla, paudha bada hua aur phool khil gaya! 🌻', 'বীজ জল আর রোদ পেল, অঙ্কুর বেরোল, গাছ বড় হলো আর ফুল ফুটল! 🌻') },
+  janwar: {
+    q: L4('यह कहाँ रहता है?', 'Where does it live?', 'Yeh kahaan rehta hai?', 'এ কোথায় থাকে?'),
+    homes: [['🧊', L4('बर्फ़ में', 'Ice and snow', 'Barf mein', 'বরফে')], ['🏜️', L4('रेगिस्तान में', 'Desert', 'Registaan mein', 'মরুভূমিতে')], ['🌴', L4('जंगल में', 'Jungle', 'Jungle mein', 'জঙ্গলে')], ['🌊', L4('समुद्र में', 'Sea', 'Samundar mein', 'সমুদ্রে')]],
+    items: [
+      ['🐧', 0, L4('पेंगुइन', 'Penguin', 'Penguin', 'পেঙ্গুইন')], ['🐫', 1, L4('ऊँट', 'Camel', 'Oont', 'উট')], ['🦂', 1, L4('बिच्छू', 'Scorpion', 'Bichchhu', 'কাঁকড়াবিছে')],
+      ['🐒', 2, L4('बंदर', 'Monkey', 'Bandar', 'বানর')], ['🐅', 2, L4('बाघ', 'Tiger', 'Baagh', 'বাঘ')], ['🦜', 2, L4('तोता', 'Parrot', 'Tota', 'টিয়া')],
+      ['🐠', 3, L4('मछली', 'Fish', 'Machhli', 'মাছ')], ['🐙', 3, L4('ऑक्टोपस', 'Octopus', 'Octopus', 'অক্টোপাস')], ['🐳', 3, L4('व्हेल', 'Whale', 'Whale', 'তিমি')], ['🦈', 3, L4('शार्क', 'Shark', 'Shark', 'হাঙর')],
+    ],
+  },
+  paani: {
+    q: L4('यह अच्छी आदत है या पानी की बर्बादी?', 'Is this a good habit, or does it waste water?', 'Yeh achhi aadat hai ya paani ki barbaadi?', 'এটা ভালো অভ্যাস, না জল নষ্ট?'),
+    a: ['✅', L4('अच्छी आदत', 'Good habit', 'Achhi aadat', 'ভালো অভ্যাস')], b: ['❌', L4('पानी बर्बाद', 'Wastes water', 'Paani barbaad', 'জল নষ্ট')],
+    items: [
+      ['🚰', 'a', L4('ब्रश करते समय नल बंद', 'Tap off while brushing', 'Brush karte samay nal band', 'দাঁত মাজার সময় কল বন্ধ')], ['🌱', 'a', L4('बचा पानी पौधों को', 'Leftover water for the plants', 'Bacha paani paudhon ko', 'বাকি জল গাছকে')],
+      ['🔧', 'a', L4('टपकता नल ठीक कराओ', 'Get the dripping tap fixed', 'Tapakta nal theek karao', 'ফুটো কল সারাও')], ['🥛', 'a', L4('जितना पीना, उतना ही पानी लो', 'Pour only what you will drink', 'Jitna peena, utna hi paani lo', 'যতটা খাবে, ততটাই জল নাও')],
+      ['🚿', 'b', L4('बहुत देर तक शावर', 'A very long shower', 'Bahut der tak shower', 'অনেকক্ষণ ধরে শাওয়ার')], ['💦', 'b', L4('नल खुला छोड़ देना', 'Leaving the tap running', 'Nal khula chhod dena', 'কল খোলা রেখে দেওয়া')],
+      ['🚗', 'b', L4('खुले पाइप से गाड़ी धोना', 'Washing the car with a running hose', 'Khule pipe se gaadi dhona', 'খোলা পাইপে গাড়ি ধোয়া')],
+    ],
+    end: L4('पानी बहुत कीमती है। हर बूँद बचाओ! 💧', 'Water is precious. Save every drop! 💧', 'Paani bahut keemti hai. Har boond bachao! 💧', 'জল খুব দামি। প্রতিটি ফোঁটা বাঁচাও! 💧'),
+  },
+};

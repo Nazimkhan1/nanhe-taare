@@ -177,3 +177,54 @@ img.kshadow { width: 130px; height: 130px; }
 .kani span.bop { animation: bop .3s ease; }
 @keyframes bop { 40% { transform: translateY(-10px) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .crobot, .kg::after, .kjig { transition: none; } }
+/* ---- batch B (gyaan.js) ---- */
+.kfact { margin: 8px 0 0; font-size: 18px; font-weight: 700; line-height: 1.45; color: #4A3826; }
+.kname { display: block; font-size: 22px; text-align: center; margin-top: 4px; }
+.ksortitem { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 200px; }
+.kbasket2 { font-size: 60px; line-height: 1; }
+.ksortitem.wet > .kbig { display: none; }
+.kwater { position: relative; display: block; margin: 6px auto 0; width: 150px; height: 90px; border-radius: 0 0 26px 26px; background: linear-gradient(180deg, #A5D8FF, #4DABF7); overflow: hidden; animation: popIn .3s ease; }
+.kwater i { position: absolute; left: 50%; font-style: normal; font-size: 40px; transform: translateX(-50%); top: -40px; }
+.kwater.float i { animation: floatIn 1.2s ease forwards; } .kwater.sink i { animation: sinkIn 1.2s ease forwards; }
+@keyframes floatIn { 60% { top: 10px; } 100% { top: -6px; } } @keyframes sinkIn { 100% { top: 48px; } }
+.kslots { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 14px; }
+.kslot { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 74px; min-height: 92px; padding: 6px 2px; border-radius: 18px; border: 3px dashed #FFD8A8; background: rgba(255,255,255,.6); }
+.kslot i { position: absolute; top: 4px; left: 8px; font-style: normal; font-weight: 800; color: var(--muted); font-size: 14px; }
+.kslot.full { border: 3px solid #51CF66; background: #EBFBEE; animation: popIn .35s ease; } .kslot .kem { font-size: 36px; } .kslot b { font-size: 11px; line-height: 1.2; text-align: center; }
+.kslot .kcocoon { width: 30px; height: 40px; }
+.kcocoon { width: 56px; height: 74px; }
+.krain { width: min(90vw, 340px); height: auto; }
+.krain path { transition: stroke .4s; }
+.kswatch { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ksw { display: flex; align-items: flex-end; justify-content: center; width: 86px; height: 86px; border-radius: 24px; background: var(--c); box-shadow: 0 5px 0 rgba(0,0,0,.15); padding-bottom: 6px; }
+.ksw b { background: #fff; border-radius: 999px; padding: 1px 8px; font-size: 14px; }
+.ksw.wig { animation: wig .4s ease; } .ksw.hint { animation: hsHint 1s ease-in-out infinite; box-shadow: 0 0 0 4px var(--ink); }
+.kblob { display: inline-block; width: 64px; height: 56px; background: var(--c); border-radius: 46% 54% 48% 52% / 55% 45% 55% 45%; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 0 0 3px #EEE6DA; }
+.kmix { display: flex; align-items: center; justify-content: center; gap: 10px; } .kmix b { font-size: 34px; color: var(--muted); }
+.kcardbig { display: flex; flex-direction: column; align-items: center; width: 100%; background: #fff; border-radius: 28px; border: 3px solid #FFE3BF; padding: 18px 16px; margin: 0 0 6px; color: var(--ink); }
+.kcardbig .kbig { font-size: 110px; }
+.kcardbig p { margin: 10px 0 4px; font-size: 22px; font-weight: 800; line-height: 1.4; text-align: center; }
+.kcardbig.klearn .kbig small { font-size: 48px; margin-left: 8px; vertical-align: middle; }
+.kcardbig.klearn p { font-size: 19px; font-weight: 700; color: #4A3826; }
+.kmove { animation: float 2.4s ease-in-out infinite; display: inline-block; }
+.kring { width: 92px; height: 92px; margin-top: 6px; } #kringc { transition: stroke-dashoffset 1s linear; }
+.kdance { text-align: center; margin: 10px 0; } .kdance img { width: 180px; height: 180px; }
+.kdance p { font-size: 34px; font-weight: 800; margin: 6px 0 0; min-height: 44px; }
+.kdance.on img { animation: dance .5s ease-in-out infinite alternate; } .kdance.off img { filter: saturate(.3) brightness(1.1); } .kdance.off p { color: #1C7ED6; }
+@keyframes dance { from { transform: rotate(-12deg) translateY(0); } to { transform: rotate(12deg) translateY(-14px); } }
+.kteeth { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; border-radius: 40px; background: #FFC9C9; margin: 0 0 12px; }
+.kq4 { display: flex; flex-direction: column; align-items: center; padding: 10px 4px; border-radius: 22px; background: #fff; opacity: .55; transition: opacity .3s, transform .3s; }
+.kq4 span { font-size: 52px; } .kq4 b { font-size: 14px; text-align: center; }
+.kq4.on { opacity: 1; transform: scale(1.05); box-shadow: 0 0 0 4px var(--orange); } .kq4.on span { animation: wiggle .6s ease infinite; }
+.kbar { height: 18px; border-radius: 999px; background: #FFE3BF; overflow: hidden; } .kbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFA94D, #51CF66); transition: width 1s linear; }
+.ktray { min-height: 60px; padding: 10px; margin: 0 0 14px; border-radius: 24px; background: #fff; border: 3px dashed #FFD8A8; text-align: center; font-size: 36px; letter-spacing: 4px; line-height: 1.3; }
+.kfriends { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.kfr { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 150px; padding: 10px; border-radius: 26px; background: #fff; border: 4px solid #FFE3BF; box-shadow: 0 5px 0 rgba(0,0,0,.06); }
+.kfr span { font-size: 56px; line-height: 1; } .kfr i { font-style: normal; font-size: 26px; min-height: 36px; padding: 2px 6px; border-radius: 999px; background: #FFF4E0; word-break: break-all; }
+.kfr.wig { animation: wig .4s ease; } .kfr.boing { animation: boing .35s ease; }
+.khello { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.khi { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border-radius: 22px; background: #fff; border: 3px solid #FFE3BF; color: var(--ink); }
+.khi span { font-size: 30px; font-weight: 800; color: #1C7ED6; } .khi b { font-size: 22px; } .khi small { font-size: 12px; color: var(--muted); font-weight: 700; }
+.khi.heard { border-color: #51CF66; background: #F4FCE3; }
+.khi.big { border: 0; background: transparent; } .khi.big b { font-size: 40px; }
+.kscript { font-size: 40px !important; font-weight: 800; color: #1C7ED6; }

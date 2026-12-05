@@ -3,6 +3,8 @@
 // the level follows the child (nt-level, per game), +1 ⭐ when a game is done.
 // Games: khelo/gayab · dimaag/jigsaw, maze · coding/teer, loop, raasta, galti · ganit/ghadi, sikke, naap · likho/hindi, abc, bangla, ginti · inaam/certificate · sangeet/bansuri, band
 
+import { COMMON, YOGA, MANN, VIGYAN, DUNIYA } from './gyaan.js?v=1';
+
 const L4 = (hi, en, hinglish, bn) => [hi, en, hinglish, bn];
 let A, root, section = '', game = '', D = null, st = {}, timers = [], ivals = [], clip = null, ctx = null;
 const LI = () => ['hi', 'en', 'hinglish', 'bn'].indexOf(A.lang());
@@ -57,7 +59,7 @@ const UI = {
   // coding
   cTeer: L4('तीर लगाओ, फिर ▶ दबाओ। रोबोट को ⭐ तक पहुँचाओ!', 'Add arrows, then press ▶. Take the robot to the ⭐!', 'Teer lagao, phir ▶ dabao. Robot ko ⭐ tak pahunchao!', 'তীর বসাও, তারপর ▶ টেপো। রোবটকে ⭐ পর্যন্ত নিয়ে যাও!'),
   cLoop: [(n) => `सिर्फ़ ${n} डिब्बे! 🔁 से तीर को दोहराओ।`, (n) => `Only ${n} boxes! Use 🔁 to repeat an arrow.`, (n) => `Sirf ${n} dibbe! 🔁 se teer ko dohrao.`, (n) => `মাত্র ${BN(n)}টা বাক্স! 🔁 দিয়ে তীর আবার করো।`],
-  cRaasta: L4('रोबोट से ⭐ तक खाने छूकर रास्ता बनाओ। 🪨 से बचना!', 'Touch the squares from the robot to the ⭐. Go around the 🪨!', 'Robot se ⭐ tak khaane chhookar raasta banao. 🪨 se bachna!', 'রোবট থেকে ⭐ পর্যন্ত ঘর ছুঁয়ে পথ বানাও। 🪨 এড়িয়ে চলো!'),
+  cRaasta: L4('रोबोट से ⭐ तक खाने छूकर रास्ता बनाओ। 🧱 से बचना!', 'Touch the squares from the robot to the ⭐. Go around the 🧱!', 'Robot se ⭐ tak khaane chhookar raasta banao. 🧱 se bachna!', 'রোবট থেকে ⭐ পর্যন্ত ঘর ছুঁয়ে পথ বানাও। 🧱 এড়িয়ে চলো!'),
   cGalti: L4('एक तीर गलत है! उसे छूकर ठीक करो, फिर ▶ दबाओ।', 'One arrow is wrong! Touch it to fix it, then press ▶.', 'Ek teer galat hai! Use chhookar theek karo, phir ▶ dabao.', 'একটা তীর ভুল! ছুঁয়ে ঠিক করো, তারপর ▶ টেপো।'),
   cBump: L4('ओह! टकरा गया। फिर कोशिश करो!', 'Oops! Bump. Try again!', 'Oh! Takra gaya. Phir koshish karo!', 'উফ! ধাক্কা খেল। আবার চেষ্টা করো!'),
   cShort: L4('अभी ⭐ तक नहीं पहुँचा। और तीर लगाओ!', 'Not at the ⭐ yet. Add more arrows!', 'Abhi ⭐ tak nahin pahuncha. Aur teer lagao!', 'এখনও ⭐ পৌঁছায়নি। আরও তীর বসাও!'),
@@ -89,7 +91,7 @@ const UI = {
 
 // ---------------- the round engine (question + picture answers), as in khel.js
 const head = () => `<p class="hstep">${'⭐'.repeat(st.n)}${'☆'.repeat(st.N - st.n)}</p><div class="kq-row"><img class="qtaara" id="qtaara" src="img/taara/taara-happy.svg" alt=""></div>`;
-const rounds = (make, n = 5) => { st = { n: 0, N: n, make, miss: 0, streak: 0 }; drawR(); };
+const rounds = (make, n = 5, onDone) => { st = { n: 0, N: n, make, miss: 0, streak: 0, onDone }; drawR(); };
 const drawR = () => {
   const R = st.make(); st.R = R; st.miss = 0;
   box().innerHTML = `${head()}<button class="qhear" data-k="say" id="qtext">${esc(R.text)}</button>
@@ -113,7 +115,8 @@ const answer = (b, k) => {
   if (st.miss === 0 && ++st.streak >= 3) { st.streak = 0; nudge(1); }
   st.lock = true; b.classList.add('yes'); A.taaraFace(document.getElementById('qtaara'), 'laugh'); A.chime(); A.toast(u(UI.right));
   if (R.after) later(R.after, 250);
-  later(() => { st.lock = false; st.n++; if (st.n < st.N) drawR(); else finish(); }, 1800);
+  if (R.tip) later(() => A.toast(u(R.tip)), 900);
+  later(() => { st.lock = false; st.n++; if (st.n < st.N) drawR(); else if (st.onDone) st.onDone(); else finish(); }, R.tip ? 2600 : 1800);
 };
 
 // ---------------- Khelo: what's missing? (look, the curtain falls, one picture is gone)
@@ -242,7 +245,7 @@ const makeGrid = (N, rocksN, minLen) => {
   }
   return null;
 };
-const gridHtml = (G, extra = '') => `<div class="cgrid" id="cgrid" style="--n:${G.N}">${Array.from({ length: G.N * G.N }, (_, i) => `<span class="cc${G.road && G.road.has(i) ? ' road' : ''}" data-cell="${i}">${G.rocks.has(i) ? '🪨' : i === G.goal ? '⭐' : ''}</span>`).join('')}<span class="crobot" id="crobot" style="--r:${Math.floor(G.start / G.N)};--c:${G.start % G.N}">🤖</span>${extra}</div>`;
+const gridHtml = (G, extra = '') => `<div class="cgrid" id="cgrid" style="--n:${G.N}">${Array.from({ length: G.N * G.N }, (_, i) => `<span class="cc${G.road && G.road.has(i) ? ' road' : ''}" data-cell="${i}">${G.rocks.has(i) ? '🧱' : i === G.goal ? '⭐' : ''}</span>`).join('')}<span class="crobot" id="crobot" style="--r:${Math.floor(G.start / G.N)};--c:${G.start % G.N}">🤖</span>${extra}</div>`;
 const putRobot = (c) => { const r = document.getElementById('crobot'); if (r) { r.style.setProperty('--r', Math.floor(c / st.G.N)); r.style.setProperty('--c', c % st.G.N); } };
 const bumpRobot = () => { const r = document.getElementById('crobot'); if (r) { r.classList.remove('bump'); void r.offsetWidth; r.classList.add('bump'); } };
 const flat = (prog) => prog.flatMap((b) => Array(b.n || 1).fill(b.k));
@@ -377,7 +380,7 @@ const sikke = () => rounds(() => {
     opts: shuffle([...s]).map((v) => ({ k: String(v), html: `<span class="knum">${A.lang() === 'bn' ? BN(v) : v}</span>` })), ok: String(total), after: () => sayQ(String(total)) };
 });
 const RIB = ['#FF6B6B', '#FF922B', '#FCC419', '#51CF66', '#4DABF7', '#9775FA', '#F06595'];
-const HEAVY = [['🐘', '🐭'], ['🍉', '🍒'], ['🚚', '🚲'], ['🐻', '🐦'], ['🎃', '🍓'], ['🐄', '🐔'], ['🪨', '🪶']];
+const HEAVY = [['🐘', '🐭'], ['🍉', '🍒'], ['🚚', '🚲'], ['🐻', '🐦'], ['🎃', '🍓'], ['🐄', '🐔'], ['🧱', '🍃']];
 const naap = () => rounds(() => {
   const L = DL(); const kind = ['long', 'tall', 'heavy'][rnd(3)]; const n = L >= 2 ? 3 : 2;
   if (kind === 'long') {
@@ -593,21 +596,228 @@ const bandToggle = (i, b) => {
   if (!st.on.size && st.iv) { clearInterval(st.iv); st.iv = null; }
 };
 
+// ================= batch B (plan §23): yoga, feelings & habits, science, our world. All words are in gyaan.js.
+const deal = (arr) => { let pool = []; return () => { if (!pool.length) pool = shuffle(arr); return pool.pop(); }; };
+const optHtml = (e, l) => `<span class="kem">${e}</span>${l ? `<b>${esc(u(l))}</b>` : ''}`;
+const lim = (opts, okIdx) => { const n = Math.max(2, Math.min(opts.length, nOpts())); const others = shuffle(opts.map((_, i) => i).filter((i) => i !== okIdx)).slice(0, n - 1); return shuffle([okIdx, ...others]); };
+// a question with picture answers; q and say are [hi, en, hinglish, bn]
+const qRound = (q, opts, okIdx, extra = {}) => {
+  const idx = lim(opts, okIdx);
+  return Object.assign({ text: u(q), speak: () => sayQ(uv(q)), opts: idx.map((i) => ({ k: String(i), html: opts[i] })), ok: String(okIdx) }, extra);
+};
+// ---- quizzes
+const shukriya = () => { const S = MANN.shukriya; const next = deal(S.items); rounds(() => { const [sit, ok] = next(); return qRound([0, 1, 2, 3].map((i) => `${sit[i]} ${S.q[i]}`), S.words.map(([e, l]) => optHtml(e, l)), ok, { after: () => sayQ(uv(S.words[ok][1])) }); }); };
+const sadak = () => { const next = deal(MANN.sadak.items); rounds(() => { const [q, os] = next(); return qRound(q, os.map(([e, l]) => optHtml(e, l)), 0, { after: () => sayQ(uv(os[0][1])) }); }); };
+const bhavna = () => {
+  const S = MANN.bhavna; const next = deal(S.sits);
+  rounds(() => {
+    const opts = S.faces.map(([e, l]) => optHtml(e, l));
+    if (Math.random() < 0.4) { const k = rnd(S.faces.length); const q = S.pick.map((f, i) => f(S.faces[k][1][i])); return qRound(q, opts, k, { prompt: '' }); }
+    const [sit, k] = next(); const q = [0, 1, 2, 3].map((i) => `${sit[i]} ${S.how[i]}`);
+    return qRound(q, opts, k, { tip: S.tips[k], after: () => sayQ(uv(S.faces[k][1])) });
+  });
+};
+const mausam = () => {
+  const S = DUNIYA.mausam; const next = deal(S.items);
+  rounds(() => {
+    if (Math.random() < 0.35) { const k = rnd(S.names.length); const q = S.pick.map((f, i) => f(S.names[k][1][i])); return qRound(q, S.names.map(([e, l]) => optHtml(e, l)), k); }
+    const [q, os] = next(); return qRound(q, os.map(([e, l]) => optHtml(e, l)), 0, { after: () => sayQ(uv(os[0][1])) });
+  });
+};
+const janwar = () => {
+  const S = DUNIYA.janwar; const next = deal(S.items);
+  rounds(() => { const [e, h, l] = next(); return qRound(S.q, S.homes.map(([he, hl]) => optHtml(he, hl)), h, { prompt: `<span class="kbig">${e}</span><b class="kname">${esc(u(l))}</b>`, speak: () => sayQ(`${uv(l)}. ${uv(S.q)}`), after: () => sayQ(uv(S.homes[h][1])) }); }, 6);
+};
+// ---- sort into two baskets
+const sortGame = (S) => {
+  const next = deal(S.items);
+  rounds(() => {
+    const [e, side, l] = next(); const ok = side === 'a' ? 0 : 1;
+    const opts = [S.a, S.b].map(([be, bl]) => `<span class="kbasket2">${be}</span><b>${esc(u(bl))}</b>`);
+    return { prompt: `<div class="ksortitem" id="ksi"><span class="kbig">${e}</span><b class="kname">${esc(u(l))}</b></div>`, text: u(S.q), speak: () => sayQ(`${uv(l)}. ${uv(S.q)}`), opts: opts.map((h, i) => ({ k: String(i), html: h })), ok: String(ok), fixed: true,
+      after: () => { if (S.water) { const p = document.getElementById('ksi'); if (p) { p.classList.add('wet'); p.insertAdjacentHTML('beforeend', `<span class="kwater ${ok ? 'sink' : 'float'}"><i>${e}</i></span>`); } } sayQ(uv([S.a, S.b][ok][1])); } };
+  }, 6, () => finish(null, S.end));
+};
+// ---- put steps in order
+const COCOON = '<svg viewBox="0 0 60 80" class="kcocoon"><path d="M8 6h44" stroke="#8B5E34" stroke-width="5" stroke-linecap="round"/><path d="M30 6v8" stroke="#8B5E34" stroke-width="3"/><ellipse cx="30" cy="44" rx="15" ry="30" fill="#A9845A"/><path d="M18 34q12 6 24 0M17 46q13 6 26 0M19 58q11 5 22 0" stroke="#7A5A36" stroke-width="2.5" fill="none"/></svg>';
+const stepPic = (e) => (e === 'cocoon' ? COCOON : `<span class="kem">${e}</span>`);
+const orderGame = (S, then) => {
+  st = { n: 0, N: 1, miss: 0, at: 0, steps: S.steps, order: shuffle(S.steps.map((_, i) => i)), then, S };
+  drawOrder(); later(() => sayQ(uv(COMMON.orderQ)), 350);
+};
+const drawOrder = () => {
+  const { steps, order, at } = st;
+  box().innerHTML = `${head()}<button class="qhear" data-k="say">${esc(u(COMMON.orderQ))}</button>
+    <div class="kslots">${steps.map((s, i) => `<div class="kslot${i < at ? ' full' : ''}"><i>${i + 1}</i>${i < at ? `${stepPic(s[0])}<b>${esc(u(s[1]))}</b>` : ''}</div>`).join('')}</div>
+    <div class="kopts n${Math.min(3, steps.length - at)}">${order.filter((i) => i >= at).map((i) => `<button class="kopt" data-st="${i}">${stepPic(steps[i][0])}<b>${esc(u(steps[i][1]))}</b></button>`).join('')}</div>`;
+};
+const tapStep = (b, i) => {
+  if (st.lock) return;
+  if (i !== st.at) { wrong(b); if (st.miss >= 2) { const h = document.querySelector(`[data-st="${st.at}"]`); if (h) h.classList.add('hint'); } return; }
+  st.lock = true; b.classList.add('yes'); A.tone([[523, 0.08], [659, 0.12]]); sayQ(uv(st.steps[i][1]));
+  later(() => { st.lock = false; st.at++; st.miss = 0; drawOrder(); if (st.at >= st.steps.length) { A.chime(); later(() => (st.then ? st.then() : finish(null, st.S.end)), 900); } }, 700);
+};
+// ---- rainbow: colour the bands in order, then mix colours
+const rainbow = () => {
+  const S = VIGYAN.indradhanush; st = { at: 0, miss: 0, n: 0, N: 1, order: shuffle(S.cols.map((_, i) => i)) };
+  const draw = () => {
+    const arcs = S.cols.map((c, i) => { const r = 92 - i * 9; return `<path d="M${100 - r} 104 A${r} ${r} 0 0 1 ${100 + r} 104" fill="none" stroke="${i < st.at ? c[0] : '#EEE6DA'}" stroke-width="8.4"/>`; }).join('');
+    box().innerHTML = `${head()}<button class="qhear" data-k="say">${esc(u(S.q))}</button><div class="kprompt"><svg class="krain" viewBox="0 0 200 110">${arcs}<text x="18" y="104" font-size="18">☁️</text><text x="160" y="104" font-size="18">☁️</text></svg></div>
+      <div class="kswatch">${st.order.filter((i) => i >= st.at).map((i) => `<button class="ksw" data-rb="${i}" style="--c:${S.cols[i][0]}"><b>${esc(u(S.cols[i][1]))}</b></button>`).join('')}</div>`;
+  };
+  st.drawRain = draw; draw(); later(() => sayQ(uv(S.q)), 350);
+};
+const tapRain = (b, i) => {
+  const S = VIGYAN.indradhanush; if (st.lock) return;
+  if (i !== st.at) { wrong(b); if (st.miss >= 2) { const h = document.querySelector(`[data-rb="${st.at}"]`); if (h) h.classList.add('hint'); } return; }
+  st.lock = true; A.tone([[392 + i * 50, 0.15]]); sayQ(uv(S.cols[i][1]));
+  later(() => { st.lock = false; st.at++; st.miss = 0; st.drawRain(); if (st.at >= S.cols.length) { A.chime(); later(mixQuiz, 1200); } }, 500);
+};
+const mixQuiz = () => {
+  const S = VIGYAN.indradhanush; const next = deal(S.mix); const blob = (c) => `<span class="kblob" style="--c:${c}"></span>`;
+  rounds(() => { const [a, b, c, l] = next(); const others = sample(S.mix.filter((m) => m[2] !== c), 2); const opts = [[c, l], ...others.map((m) => [m[2], m[3]])].map(([cc, ll]) => `${blob(cc)}<b>${esc(u(ll))}</b>`);
+    return qRound(S.mixQ, opts, 0, { prompt: `<div class="kmix">${blob(a)}<b>+</b>${blob(b)}<b>=</b><span class="kq">?</span></div>`, after: () => sayQ(uv(l)) }); }, 3, () => finish(null, S.end));
+};
+// ---- cards to do with your body (yoga, move like animals): Taara reads, then counts down
+const cardsGame = (S) => { st = { i: 0, S, n: 0, N: S.cards.length }; drawCard(); };
+const drawCard = () => {
+  const { S, i } = st; const [e, l] = S.cards[i]; st.n = i; st.cardId = (st.cardId || 0) + 1; const id = st.cardId;
+  box().innerHTML = `${head().replace(/<div class="kq-row">.*<\/div>/, '')}<div class="kcardbig"><span class="kbig kmove">${e}</span><p>${esc(u(l))}</p>
+    <svg class="kring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#FFE3BF" stroke-width="8"/><circle id="kringc" cx="50" cy="50" r="44" fill="none" stroke="#FF922B" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 50 50)"/><text id="kringt" x="50" y="58" text-anchor="middle" font-size="26" font-weight="800" fill="#3B2A1A"></text></svg></div>
+    <div class="wnav"><button class="btn" data-k="cardnext">${esc(u(COMMON.next))}</button></div>`;
+  sayQ(uv(l), () => {
+    if (st.cardId !== id) return; const T = S.secs; let t = 0; const c = document.getElementById('kringc'); const tx = document.getElementById('kringt');
+    const tick = () => { if (st.cardId !== id || !c) return; t++; c.style.strokeDashoffset = 276.5 * (1 - t / T); tx.textContent = A.lang() === 'bn' ? BN(T - t) : T - t; note(t === T ? 784 : 523, 0.12, 'sine', 0.12);
+      if (t === Math.floor(T / 2)) sayQ(uv(COMMON.holdOn)); if (t < T) later(tick, 1000); else later(nextCard, 1200); };
+    later(tick, 600);
+  });
+};
+const nextCard = () => { st.i++; if (st.i < st.S.cards.length) drawCard(); else finish(st.S.done); };
+// ---- freeze dance
+const freeze = () => {
+  const S = YOGA.naacho; st = { k: 0, n: 0, N: 6, on: false };
+  box().innerHTML = `${head().replace(/<div class="kq-row">.*<\/div>/, '')}<p class="sub">${esc(u(S.hint))}</p><div class="kdance" id="kdance"><img src="img/taara/taara-jump.svg" alt=""><p id="kdtext"></p></div><div class="wnav"><button class="btn" data-k="dancego" id="kdgo">${esc(u(COMMON.start))}</button></div>`;
+  later(() => sayQ(uv(S.hint)), 300);
+};
+const danceRun = () => {
+  const S = YOGA.naacho; const go = document.getElementById('kdgo'); if (go) go.hidden = true; audio();
+  const d = document.getElementById('kdance'); const tx = document.getElementById('kdtext'); const mix = [0, 1, 3, 4];
+  const play = () => {
+    d.className = 'kdance on'; tx.textContent = u(S.dance); st.s = 0;
+    const iv = setInterval(() => { const s = st.s; st.s = (st.s + 1) % 16; mix.forEach((i) => BAND[i][2](s)); }, 150); ivals.push(iv);
+    later(() => { clearInterval(iv); d.className = 'kdance off'; tx.textContent = u(S.freeze); sayQ(uv(S.freeze)); st.n++; const h = document.querySelector('.hstep'); if (h) h.textContent = '⭐'.repeat(st.n) + '☆'.repeat(st.N - st.n);
+      later(() => (st.n < st.N ? play() : finish(S.done)), 3200); }, 4000 + rnd(5000));
+  };
+  play();
+};
+// ---- Taara says
+const simon = () => {
+  const S = YOGA.kehti; st = { n: 0, N: 8, last: -1 };
+  box().innerHTML = `<p class="sub">${esc(u(S.rule))}</p><div class="wnav"><button class="btn" data-k="simongo">${esc(u(COMMON.start))}</button></div>`;
+  later(() => sayQ(uv(S.rule)), 300);
+};
+const simonRound = () => {
+  const S = YOGA.kehti; let k; do { k = rnd(S.cmds.length); } while (k === st.last); st.last = k; st.says = Math.random() < 0.68; st.lock = false;
+  const [e, l] = S.cmds[k]; const line = (i) => `${st.says ? S.says[i] : ''}${l[i]}${st.says ? '' : '!'}`;
+  box().innerHTML = `${head()}<div class="kcardbig"><span class="kbig kmove">${e}</span><p>${esc(line(LI()))}</p></div>
+    <div class="wnav"><button class="btn" data-k="sdid">${esc(u(S.did))}</button><button class="btn ghost" data-k="sdidnt">${esc(u(S.didnt))}</button></div>`;
+  sayQ(line(VI()));
+};
+const simonAnswer = (did) => {
+  const S = YOGA.kehti; if (st.lock) return; st.lock = true; const ok = did === st.says;
+  if (ok) { A.chime(); A.toast(u(UI.right)); A.taaraFace(document.getElementById('qtaara'), 'laugh'); } else { A.tone([[330, 0.12], [294, 0.16]]); A.toast(u(st.says ? S.missed : S.trick)); sayQ(uv(st.says ? S.missed : S.trick)); }
+  st.n++; later(() => (st.n < st.N ? simonRound() : finish()), ok ? 1300 : 2600);
+};
+// ---- brushing timer: 2 minutes, 4 parts
+const brush = () => {
+  const S = MANN.brush; st = {};
+  box().innerHTML = `<p class="sub">${esc(u(S.hint))}</p><div class="kteeth" id="kteeth">${[0, 1, 2, 3].map((i) => `<div class="kq4" data-q="${i}"><span>🦷</span><b>${esc(u(S.parts[i]))}</b></div>`).join('')}</div>
+    <div class="kbar"><i id="kbarf"></i></div><p class="kbtext" id="kbt">&nbsp;</p><div class="wnav"><button class="btn" data-k="brushgo" id="kbgo">${esc(u(COMMON.start))}</button></div>`;
+  later(() => sayQ(uv(S.hint)), 300);
+};
+const brushRun = (secs = 120) => {
+  const S = MANN.brush; const go = document.getElementById('kbgo'); if (go) go.hidden = true; let t = 0; const part = secs / 4;
+  const tick = () => {
+    const q = Math.min(3, Math.floor(t / part)); document.querySelectorAll('.kq4').forEach((x) => x.classList.toggle('on', +x.dataset.q === q));
+    if (t % part === 0 && t < secs) { sayQ(`${uv(S.parts[q])}. ${t === 0 ? uv(S.how) : ''}`); document.getElementById('kbt').textContent = u(S.parts[q]); }
+    const f = document.getElementById('kbarf'); if (f) f.style.width = `${(t / secs) * 100}%`;
+    if (t % 2 === 0) note([523, 587, 659, 587][(t / 2) % 4], 0.25, 'sine', 0.06);
+    if (++t <= secs) later(tick, 1000); else finish(S.done);
+  };
+  tick();
+};
+// ---- sharing equally
+const FRIENDS = ['🐻', '🐰', '🐱', '🐶'];
+const share = () => { st = { n: 0, N: 3 }; shareOne(); };
+const shareOne = () => {
+  const n = [2, 2, 3, 4][DL()]; const k = [2, 3, 3, 3][DL()] + rnd(2); const food = sample(['🍪', '🍎', '🍬', '🍌', '🧁', '🍊'], 1)[0];
+  Object.assign(st, { fr: FRIENDS.slice(0, n), got: Array(n).fill(0), left: n * k, food, lock: false });
+  const S = MANN.baantna;
+  box().innerHTML = `${head()}<button class="qhear" data-k="say">${esc(u(S.hint))}</button><div class="ktray" id="ktray">${food.repeat(st.left)}</div>
+    <div class="kfriends">${st.fr.map((f, i) => `<button class="kfr" data-fr="${i}"><span>${f}</span><i id="kplate${i}"></i></button>`).join('')}</div>`;
+  later(() => sayQ(uv(S.hint)), 300);
+};
+const giveTo = (b, i) => {
+  const S = MANN.baantna; if (st.lock || !st.left) return;
+  if (st.got[i] > Math.min(...st.got)) { b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); A.toast(u(S.first)); A.tone([[330, 0.12]]); return; }
+  st.got[i]++; st.left--; document.getElementById(`kplate${i}`).textContent = st.food.repeat(st.got[i]); document.getElementById('ktray').textContent = st.food.repeat(st.left);
+  A.tone([[440 + st.got[i] * 60, 0.08]]); b.classList.remove('boing'); void b.offsetWidth; b.classList.add('boing');
+  if (!st.left) { st.lock = true; const fair = st.got.every((g) => g === st.got[0]); A.chime(); A.toast(u(fair ? S.fair : UI.right)); sayQ(uv(fair ? S.fair : UI.right)); later(() => { st.n++; if (st.n < st.N) shareOne(); else finish(); }, 2600); }
+};
+// ---- learn cards, then a quiz (dinosaurs, space, flags)
+const learn = (S) => { st = { i: 0, S }; drawLearn(); };
+const drawLearn = () => {
+  const { S, i } = st; const [e, name, fact, extra] = S.cards[i];
+  box().innerHTML = `<p class="hstep">${S.cards.map((_, j) => (j <= i ? '●' : '○')).join(' ')}</p><button class="kcardbig klearn" data-k="lsay"><span class="kbig">${e}${extra ? `<small>${extra}</small>` : ''}</span><b class="kname">${esc(u(name))}</b>${fact ? `<p>${esc(u(fact))}</p>` : ''}</button>
+    <div class="wnav">${i > 0 ? '<button class="btn ghost" data-k="lprev">◀</button>' : ''}${i < S.cards.length - 1 ? `<button class="btn" data-k="lnext">${esc(u(COMMON.next))}</button>` : `<button class="btn" data-k="lquiz">${esc(u(COMMON.play))}</button>`}</div>`;
+  sayLearn();
+};
+const sayLearn = () => { const [, name, fact] = st.S.cards[st.i]; sayQ(fact ? `${uv(name)}. ${uv(fact)}` : uv(name)); };
+const learnQuiz = () => {
+  const S = st.S;
+  if (S.quiz) { const next = deal(S.quiz); rounds(() => { const [q, os, ok] = next(); return qRound(q, os.map((e) => `<span class="kem">${e}</span>`), ok); }); return; }
+  const next = deal(S.cards.map((_, i) => i));
+  rounds(() => { const k = next(); const nm = S.cards[k][1]; return qRound(COMMON.hearPick, S.cards.map((c) => `<span class="kem">${c[0]}</span>`), k, { prompt: '<span class="kbig">🔊</span>', speak: () => sayQ(uv(nm)), after: () => sayQ(uv(nm)) }); });
+};
+// ---- hello around the world (each in its own voice, if the phone has it)
+const speakHello = (it) => {
+  if (!A.settings().sound) return; try { speechSynthesis.cancel(); } catch (e) { /* none */ }
+  const v = (speechSynthesis.getVoices() || []).find((x) => x.lang && x.lang.replace('_', '-').toLowerCase().startsWith(it[3].slice(0, 2).toLowerCase()));
+  if (!v) { A.say(it[2], { lang: 'en' }); return; }
+  const m = new SpeechSynthesisUtterance(it[1]); m.voice = v; m.lang = v.lang; m.rate = 0.85; speechSynthesis.speak(m);
+};
+const hello = () => {
+  const S = DUNIYA.hello; st = { heard: new Set() };
+  box().innerHTML = `<p class="sub">${esc(u(S.hint))}</p><div class="khello">${S.items.map((it, i) => `<button class="khi" data-hi="${i}"><span>${esc(it[0])}</span><b>${esc(it[1])}</b><small>${esc(it[2])} · ${esc(u(it[4]))}</small></button>`).join('')}</div>
+    <div class="wnav"><button class="btn" data-k="hquiz" id="khq" hidden>${esc(u(COMMON.play))}</button></div>`;
+  later(() => sayQ(uv(S.hint)), 300);
+};
+const tapHello = (b, i) => { const S = DUNIYA.hello; speakHello(S.items[i]); b.classList.add('heard'); st.heard.add(i); if (st.heard.size >= 5) document.getElementById('khq').hidden = false; };
+const helloQuiz = () => {
+  const S = DUNIYA.hello; const next = deal(S.items.map((_, i) => i));
+  rounds(() => { const k = next(); const it = S.items[k]; return qRound(S.q, S.items.map((x) => `<span class="kem kscript">${esc(x[0])}</span><b>${esc(u(x[4]))}</b>`), k, { prompt: `<button class="khi big" data-k="hagain"><b>${esc(it[1])}</b><small>${esc(it[2])}</small></button>`, speak: () => { sayQ(uv(S.q), () => later(() => speakHello(it), 200)); }, after: () => sayQ(uv(it[4])) }); });
+};
+
 // ---------------- screen
 const GAMES = {
   gayab: () => rounds(gayab), jigsaw, maze, teer: coding, loop: coding, raasta: coding, galti: coding,
   ghadi, sikke, naap, hindi: likho, abc: likho, bangla: likho, ginti: likho, certificate, bansuri, band,
+  asan: () => cardsGame(YOGA.asan), chalo: () => cardsGame(YOGA.chalo), naacho: freeze, kehti: simon,
+  bhavna, brush, haath: () => orderGame(MANN.haath), baantna: share, shukriya, raat: () => orderGame(MANN.sona), sadak,
+  chumbak: () => sortGame(VIGYAN.chumbak), tairna: () => sortGame(VIGYAN.tairna), indradhanush: rainbow, titli: () => orderGame(VIGYAN.titli), dino: () => learn(VIGYAN.dino), antariksh: () => learn(VIGYAN.antariksh),
+  jhande: () => learn(DUNIYA.jhande), hello, mausam, aasmaan: () => sortGame(DUNIYA.aasmaan), paudhe: () => orderGame(DUNIYA.paudhe), janwar, paani: () => sortGame(DUNIYA.paani),
 };
 export const GAME_IDS = Object.keys(GAMES);
 const bar = (title) => `<div class="bar"><button class="round" data-k="up" aria-label="${esc(u(UI.back))}">⬅️</button><h1>${esc(title)}</h1><button class="round" data-k="say" aria-label="${esc(u(UI.listen))}">🔊</button></div>`;
-const finish = (title) => {
+const finish = (title, note) => {
+  const tl = Array.isArray(title) ? title : null; if (tl) title = u(tl);
   const P = A.store.get('nt-khel', {}); P[game] = (P[game] || 0) + 1; A.store.set('nt-khel', P);
   A.addStar(1);
   const b = document.getElementById('kdone');
   b.innerHTML = `<div class="donebox"><div class="burst">${['⭐', '✨', '🌟', '💛', '⭐', '✨', '🎉', '🌟'].map((e, i) => `<i style="--a:${i * 45}deg">${e}</i>`).join('')}</div>
-    <img class="doneTaara" src="img/taara/taara-jump.svg" alt=""><h2>${esc(title || u(UI.done))}</h2><p class="plus">+1 ⭐</p>
+    <img class="doneTaara" src="img/taara/taara-jump.svg" alt=""><h2>${esc(title || u(UI.done))}</h2>${note ? `<p class="kfact">${esc(u(note))}</p>` : ''}<p class="plus">+1 ⭐</p>
     <div class="wnav"><button class="btn" data-k="again">${esc(u(UI.again))}</button><button class="btn ghost" data-k="up">${esc(u(UI.more))}</button></div></div>`;
-  b.hidden = false; A.chime(); sayQ(title || uv(UI.done));
+  b.hidden = false; A.chime(); sayQ(note ? uv(note) : tl ? uv(tl) : title || uv(UI.done));
 };
 const start = () => { document.getElementById('kdone').hidden = true; taps = 0; starGiven = false; GAMES[game](); };
 export const unmount = () => { timers.forEach(clearTimeout); timers = []; ivals.forEach(clearInterval); ivals = []; fluteKill(); if (clip) { clip.pause(); clip = null; } if (A) A.stopSay(); };
@@ -625,6 +835,10 @@ export const mount = (api, el, sec, g, title) => {
     if (d.b != null) { fixBlock(+d.b); return; }
     if (d.ani != null) { bandToggle(+d.ani, t); return; }
     if (d.hole != null) return;
+    if (d.st != null) { tapStep(t, +d.st); return; }
+    if (d.rb != null) { tapRain(t, +d.rb); return; }
+    if (d.fr != null) { giveTo(t, +d.fr); return; }
+    if (d.hi != null) { tapHello(t, +d.hi); return; }
     A.pop();
     if (d.o != null) { answer(t, d.o); return; }
     if (d.k === 'up') { unmount(); A.up(section); return; }
@@ -634,11 +848,22 @@ export const mount = (api, el, sec, g, title) => {
     if (d.k === 'skipL') { st.i = (st.i + 1) % st.list.length; traceOne(); return; }
     if (d.k === 'savecert') { (A.gate || ((f) => f()))(saveCert); return; }
     if (d.k === 'fdemo') { fluteDemo(); return; }
+    if (d.k === 'cardnext') { st.cardId++; nextCard(); return; }
+    if (d.k === 'dancego') { danceRun(); return; }
+    if (d.k === 'simongo') { simonRound(); return; }
+    if (d.k === 'sdid' || d.k === 'sdidnt') { simonAnswer(d.k === 'sdid'); return; }
+    if (d.k === 'brushgo') { brushRun(); return; }
+    if (d.k === 'lsay') { sayLearn(); return; }
+    if (d.k === 'lprev') { st.i--; drawLearn(); return; }
+    if (d.k === 'lnext') { st.i++; drawLearn(); return; }
+    if (d.k === 'lquiz') { learnQuiz(); return; }
+    if (d.k === 'hquiz') { helloQuiz(); return; }
+    if (d.k === 'hagain') { if (st.R) st.R.speak(); return; }
     if (d.k === 'bandstop') { st.on.clear(); document.querySelectorAll('.kani').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); if (st.iv) { clearInterval(st.iv); st.iv = null; } return; }
     if (d.k === 'say') {
       if (st.R) st.R.speak();
       else if (st.cur) sayItem(st.cur.it);
-      else { const s = document.querySelector('#kbox .qhear, #kbox .sub'); if (s) sayQ(s.textContent.replace(/[👆🔴▶💛⭐🪨🔁]/gu, '')); }
+      else { const s = document.querySelector('#kbox .qhear, #kbox .sub'); if (s) sayQ(s.textContent.replace(/[👆🔴▶💛⭐🧱🔁]/gu, '')); }
     }
   };
 };
