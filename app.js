@@ -8,10 +8,16 @@
   const HTML_LANG = { hi: 'hi', en: 'en-IN', hinglish: 'hi-Latn', bn: 'bn' };
   const VOICE_LANG = { hi: 'hi-IN', en: 'en-IN', hinglish: 'hi-IN', bn: 'bn-IN', es: 'es-ES', fr: 'fr-FR' };
 
+  // Up to 4 children on one phone. Child 1 keeps the plain keys (so old data and the cloud save keep working);
+  // children 2–4 get their own copy of every per-child key: nt-k2-stars, nt-k3-profile, ... Language, settings and login are shared.
+  const SHARED_KEY = /^nt-(lang|settings|cloud|cloud-at|kid)$/;
+  let KID = 0; try { KID = Math.min(3, Math.max(0, +JSON.parse(localStorage.getItem('nt-kid')) || 0)); } catch (e) { /* first visit */ }
+  const kkey = (k, i = KID) => (i === 0 || SHARED_KEY.test(k) || !k.startsWith('nt-') ? k : `nt-k${i + 1}-${k.slice(3)}`);
   const store = {
-    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: works for this visit only */ } if (window.NTCloud && /^nt-(profile|stars|seen|rdone|settings|hindi)$/.test(k)) window.NTCloud.changed(); },
-    del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
+    get(k, d) { try { const v = localStorage.getItem(kkey(k)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    kidGet(i, k, d) { try { const v = localStorage.getItem(kkey(k, i)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(kkey(k), JSON.stringify(v)); } catch (e) { /* private mode: works for this visit only */ } if (window.NTCloud && kkey(k) === k && /^nt-(profile|stars|seen|rdone|settings|hindi)$/.test(k)) window.NTCloud.changed(); },
+    del(k) { try { localStorage.removeItem(kkey(k)); } catch (e) { /* ignore */ } },
   };
 
   // ---- language: ?lang= wins, then the saved choice, then the phone's language
@@ -62,6 +68,15 @@
     wrong: ['फिर से कोशिश करें', 'Try again', 'Phir se koshish karein', 'আবার চেষ্টা করুন'],
     pLang: ['ऐप की भाषा', 'App language', 'App ki bhasha', 'অ্যাপের ভাষা'],
     pChild: ['बच्चे की जानकारी', "Child's profile", 'Bachche ki jaankari', 'শিশুর তথ্য'],
+    pKids: ['बच्चे (4 तक)', 'Children (up to 4)', 'Bachche (4 tak)', 'শিশুরা (৪ জন পর্যন্ত)'],
+    kidNow: ['अभी खेल रहा है', 'playing now', 'abhi khel raha hai', 'এখন খেলছে'],
+    kidAdd: ['➕ एक और बच्चा जोड़ें', '➕ Add another child', '➕ Ek aur bachcha jodein', '➕ আরেকজন শিশু যোগ করুন'],
+    kidUse: ['▶️ चुनें', '▶️ Choose', '▶️ Chuno', '▶️ বেছে নিন'],
+    kidDel: ['🗑️ हटाएँ', '🗑️ Remove', '🗑️ Hatayein', '🗑️ সরান'],
+    kidDelQ: ['इस बच्चे के तारे, स्टिकर और सब कुछ इस फ़ोन से हट जाएगा। पक्का?', "This child's stars, stickers and everything else will be removed from this phone. Sure?", 'Is bachche ke taare, sticker aur sab kuch is phone se hat jayega. Pakka?', 'এই শিশুর তারা, স্টিকার আর সবকিছু এই ফোন থেকে মুছে যাবে। নিশ্চিত?'],
+    kidCloud: ['क्लाउड सेव अभी पहले बच्चे का होता है; बाकी बच्चों का सब इसी फ़ोन में रहता है।', 'Cloud save is for the first child for now; the other children’s progress stays on this phone.', 'Cloud save abhi pehle bachche ka hota hai; baaki bachchon ka sab isi phone mein rehta hai.', 'ক্লাউড সেভ এখন শুধু প্রথম শিশুর; বাকিদের সব এই ফোনেই থাকে।'],
+    kidBack: ['↩️ वापस', '↩️ Back', '↩️ Wapas', '↩️ ফিরে যাও'],
+    kidWho: ['कौन खेल रहा है?', "Who's playing?", 'Kaun khel raha hai?', 'কে খেলছে?'],
     pEdit: ['नाम / साथी / उम्र बदलें', 'Change name / buddy / age', 'Naam / saathi / umar badlein', 'নাম / বন্ধু / বয়স বদলান'],
     pSound: ['आवाज़ और बोलना', 'Sounds and voice', 'Awaaz aur bolna', 'শব্দ আর কথা'],
     on: ['चालू', 'On', 'On', 'চালু'],
@@ -76,11 +91,8 @@
     pSoonH: ['मम्मी-पापा के लिए जल्द', 'Coming for parents', 'Mummy-Papa ke liye jald', 'মা-বাবার জন্য শিগগির'],
     pSoonL: [['👶 गोदी मोड (18 महीने+, आपके साथ): छूकर देखो, जानवरों की आवाज़, लोरी', '👶 Lap mode (18 months+, with you): touch and see, animal sounds, lullabies', '👶 Godi mode (18 mahine+, aapke saath): chhoo kar dekho, janwaron ki awaaz, lori', '👶 কোলের মোড (১৮ মাস+, আপনার সঙ্গে): ছুঁয়ে দেখো, পশুর ডাক, ঘুমপাড়ানি গান'],
       ['🏡 घर पर करो: फ़ोन के बिना 2 मिनट के खेल', '🏡 Do it at home: 2-minute games without the phone', '🏡 Ghar par karo: phone ke bina 2 minute ke khel', '🏡 বাড়িতে করো: ফোন ছাড়া ২ মিনিটের খেলা'],
-      ['🎙️ नानी की आवाज़: नाना-नानी अपनी आवाज़ में शब्द, कहानी या लोरी रिकॉर्ड करें (सिर्फ़ इसी फ़ोन में)', '🎙️ Nani’s voice: grandparents record words, a story or a lullaby in their own voice (stays on this phone)', '🎙️ Nani ki awaaz: Nana-Nani apni awaaz mein shabd, kahani ya lori record karein (sirf isi phone mein)', '🎙️ দিদার গলা: দাদু-দিদা নিজের গলায় শব্দ, গল্প বা ঘুমপাড়ানি রেকর্ড করবেন (শুধু এই ফোনে)'],
-      ['📹 नानी से बात: वीडियो कॉल पर खेलने के कार्ड', '📹 Nani call game: cards to play on a video call with grandparents', '📹 Nani se baat: video call par khelne ke card', '📹 দিদার সঙ্গে কথা: ভিডিও কলে খেলার কার্ড'],
       ['🎁 तोहफ़े में Plus: नाना-नानी या रिश्तेदार बच्चे को साल भर का Plus दे सकें', '🎁 Gift Plus: grandparents or relatives can give a child a year of Plus', '🎁 Gift Plus: Nana-Nani ya rishtedaar bachche ko saal bhar ka Plus de sakein', '🎁 উপহারে Plus: দাদু-দিদা বা আত্মীয়রা শিশুকে এক বছরের Plus দিতে পারবেন'],
       ['🖨️ हर हफ़्ते घर पर करने वाले कार्ड (A4 प्रिंट)', '🖨️ Weekly do-it-together cards (A4 print)', '🖨️ Har hafte ghar par karne wale card (A4 print)', '🖨️ প্রতি সপ্তাহে একসঙ্গে করার কার্ড (A4 প্রিন্ট)'],
-      ['👧👦 4 बच्चों तक की अलग प्रोफ़ाइल', '👧👦 Separate profiles for up to 4 children', '👧👦 4 bachchon tak ki alag profile', '👧👦 ৪ জন শিশু পর্যন্ত আলাদা প্রোফাইল'],
       ['🗣️ उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम सीखना', '🗣️ Learn Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam', '🗣️ Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam seekhna', '🗣️ উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম শেখা']],
     pTime: ['खेलने का समय', 'Play time', 'Khelne ka samay', 'খেলার সময়'],
     pTimeP: ['इतने मिनट लगातार खेलने के बाद तारा प्यार से "आराम का समय 😴" कहेगी। आगे खेलने के लिए मम्मी-पापा का सवाल हल करना होगा।', 'After this many minutes in a row, Taara gently says "rest time 😴". To keep playing, a grown-up answers the parent question.', 'Itne minute lagaataar khelne ke baad Taara pyaar se "aaram ka time 😴" kahegi. Aage khelne ke liye Mummy-Papa ka sawaal hal karna hoga.', 'এত মিনিট টানা খেলার পর তারা আদর করে বলবে "বিশ্রামের সময় 😴"। আরও খেলতে বড়দের প্রশ্নের উত্তর দিতে হবে।'],
@@ -400,6 +412,11 @@
 
   // ---- screens
   const profile = () => store.get('nt-profile', null);
+  const kids = () => [0, 1, 2, 3].map((i) => ({ i, p: store.kidGet(i, 'nt-profile', null) })).filter((x) => x.i === KID || (x.p && x.p.done));
+  const kidKeys = (i) => { const pre = `nt-k${i + 1}-`; const out = []; for (let j = 0; j < localStorage.length; j++) { const k = localStorage.key(j); if (k && k.startsWith(pre)) out.push(k); } return out; };
+  const useKid = (i, hash = '#ghar') => { try { localStorage.setItem('nt-kid', JSON.stringify(i)); } catch (e) { /* ignore */ } location.hash = hash; location.reload(); };
+  const addKid = () => { const free = [1, 2, 3].find((i) => !(store.kidGet(i, 'nt-profile', null) || {}).done); if (free == null) return; kidKeys(free).forEach((k) => localStorage.removeItem(k)); useKid(free, '#welcome'); };
+  const delKid = (i) => { if (!i) return; kidKeys(i).forEach((k) => localStorage.removeItem(k)); if (i === KID) useKid(0, '#mummy-papa'); else render(); };
   const learnLangs = () => { const p = profile() || {}; const l = Array.isArray(p.learn) ? p.learn.filter((x) => LEARN.includes(x)) : []; return l.length ? l : (lang === 'bn' ? ['bn', 'en'] : ['hi', 'en']); };
   const setVisible = (slug) => !LETTER_SET[slug] || learnLangs().includes(LETTER_SET[slug]);
   const toggleLearn = (arr, l) => (arr.includes(l) ? (arr.length > 1 ? arr.filter((x) => x !== l) : arr) : [...arr, l].slice(-2));
@@ -427,7 +444,7 @@
     }
     $app.innerHTML = `<div class="bar"><span class="brand"><img src="icons/taara.svg" alt="" width="44" height="44">${esc(t('app'))}</span><button class="starpill" data-w="skip">${esc(t('skip'))} ⏭</button></div>
       <button class="taara" data-act="taara" aria-label="Taara"><img src="img/taara/taara-happy.svg" alt=""></button>
-      <div class="wbox">${body}${dots}</div>`;
+      <div class="wbox">${body}${dots}</div>${KID && !(profile() || {}).done ? `<button class="btn ghost" style="width:100%;margin-top:14px" data-kid="0">${esc(t('kidBack'))}</button>` : ''}`;
   };
 
   const finishWelcome = () => {
@@ -450,7 +467,8 @@
     dailyStar();
     const p = profile() || {};
     const name = p.name ? `, ${p.name}` : '';
-    $app.innerHTML = `<button class="taara" data-act="taara" aria-label="Taara"><img src="img/taara/taara-happy.svg" alt=""></button>
+    const ks = kids();
+    $app.innerHTML = `${ks.length > 1 ? `<div class="kidrow" role="group" aria-label="${esc(t('kidWho'))}">${ks.map((k) => `<button class="kidb${k.i === KID ? ' on' : ''}" data-kid="${k.i}"><span>${(k.p && k.p.av) || '🧒'}</span><small>${esc((k.p && k.p.name) || String(k.i + 1))}</small></button>`).join('')}</div>` : ''}<button class="taara" data-act="taara" aria-label="Taara"><img src="img/taara/taara-happy.svg" alt=""></button>
       <p class="hello">${esc(t('hello'))}${esc(name)}! ${p.av || '👋'}</p>
       <p class="sub">${esc(t('helloSub'))}</p>
       ${learnLangs().includes('hi') && p.age !== '2–3' ? `<button class="hbanner" data-go="hindi"><span class="hb-l" aria-hidden="true">अ आ</span><span class="hb-t"><b>${esc(t('hTitle'))}</b><small>${esc(t('hBanner'))}</small></span><span class="hb-p">${hindiDone()}/9 ✓</span></button>` : ''}
@@ -521,7 +539,8 @@
       ${weekPanel()}
       ${cloudPanel()}
       <div class="panel"><h3>🌐 ${esc(t('pLang'))}</h3><div class="row">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-plang="${l}">${esc(LNAME[l])}</button>`).join('')}</div></div>
-      <div class="panel"><h3>🧒 ${esc(t('pChild'))}</h3><p style="font-size:20px">${p.av || ''} ${esc(p.name || '—')} ${p.age ? `· ${esc(p.age)} ${esc(t('years'))}` : ''}</p><div class="row"><button class="choice" data-act="edit">✏️ ${esc(t('pEdit'))}</button></div></div>
+      <div class="panel"><h3>🧒 ${esc(t('pKids'))}</h3>${kids().map((k) => { const q = k.p || {}; return `<div class="kidline${k.i === KID ? ' on' : ''}"><span class="kidav">${q.av || '🧒'}</span><span class="kidtx"><b>${esc(q.name || '—')}</b><small>${q.age ? `${esc(q.age)} ${esc(t('years'))} · ` : ''}⭐ ${(store.kidGet(k.i, 'nt-stars', {}) || {}).total || 0}${k.i === KID ? ` · ${esc(t('kidNow'))}` : ''}</small></span>${k.i === KID ? `<button class="choice" data-act="edit">✏️</button>` : `<button class="choice" data-kid="${k.i}">${esc(t('kidUse'))}</button>`}${k.i ? `<button class="choice danger" data-kiddel="${k.i}" aria-label="${esc(t('kidDel'))}">🗑️</button>` : ''}</div>`; }).join('')}
+        <p><small>✏️ ${esc(t('pEdit'))}</small></p>${kids().length < 4 ? `<div class="row"><button class="choice on" data-act="addkid">${esc(t('kidAdd'))}</button></div>` : ''}${kids().length > 1 ? `<p><small>☁️ ${esc(t('kidCloud'))}</small></p>` : ''}</div>
       <div class="panel"><h3>🗣️ ${esc(t('pLearn'))}</h3><p>${esc(t('wLearnSub'))}</p>${learnRow(learnLangs(), 'data-plearn')}</div>
       ${ageUpPanel(p)}
       <div class="panel"><h3>🔊 ${esc(t('pSound'))}</h3><div class="row"><button class="choice${snd ? ' on' : ''}" data-snd="1">${esc(t('on'))}</button><button class="choice${snd ? '' : ' on'}" data-snd="0">${esc(t('off'))}</button></div></div>
@@ -1049,6 +1068,9 @@
     if (d.plang) { setLang(d.plang); render(); return; }
     if (d.limit != null) { store.set('nt-settings', Object.assign(settings(), { limit: +d.limit })); calm.reset(); render(); return; }
     if (d.snd) { store.set('nt-settings', Object.assign(settings(), { sound: d.snd === '1' })); render(); return; }
+    if (d.kid != null) { const i = +d.kid; if (i !== KID) useKid(i); return; }
+    if (d.kiddel != null) { if (confirm(t('kidDelQ'))) delKid(+d.kiddel); return; }
+    if (d.act === 'addkid') { addKid(); return; }
     if (d.act === 'edit') { wDraft = null; wStep = 0; location.hash = 'welcome'; return; }
     if (d.act === 'install' && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); return; }
     if (d.act === 'login') { const c = document.getElementById('consent'); if (c && !c.checked) { toast(t('pConsentNeed')); c.focus(); return; } }
