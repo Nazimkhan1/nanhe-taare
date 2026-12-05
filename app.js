@@ -80,7 +80,6 @@
       ['📹 नानी से बात: वीडियो कॉल पर खेलने के कार्ड', '📹 Nani call game: cards to play on a video call with grandparents', '📹 Nani se baat: video call par khelne ke card', '📹 দিদার সঙ্গে কথা: ভিডিও কলে খেলার কার্ড'],
       ['🎁 तोहफ़े में Plus: नाना-नानी या रिश्तेदार बच्चे को साल भर का Plus दे सकें', '🎁 Gift Plus: grandparents or relatives can give a child a year of Plus', '🎁 Gift Plus: Nana-Nani ya rishtedaar bachche ko saal bhar ka Plus de sakein', '🎁 উপহারে Plus: দাদু-দিদা বা আত্মীয়রা শিশুকে এক বছরের Plus দিতে পারবেন'],
       ['🖨️ हर हफ़्ते घर पर करने वाले कार्ड (A4 प्रिंट)', '🖨️ Weekly do-it-together cards (A4 print)', '🖨️ Har hafte ghar par karne wale card (A4 print)', '🖨️ প্রতি সপ্তাহে একসঙ্গে করার কার্ড (A4 প্রিন্ট)'],
-      ['📈 हर हफ़्ते बच्चे की प्रगति', '📈 Weekly progress report', '📈 Har hafte bachche ki pragati', '📈 প্রতি সপ্তাহের অগ্রগতি'],
       ['👧👦 4 बच्चों तक की अलग प्रोफ़ाइल', '👧👦 Separate profiles for up to 4 children', '👧👦 4 bachchon tak ki alag profile', '👧👦 ৪ জন শিশু পর্যন্ত আলাদা প্রোফাইল'],
       ['🗣️ उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम सीखना', '🗣️ Learn Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam', '🗣️ Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam seekhna', '🗣️ উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম শেখা']],
     pTime: ['खेलने का समय', 'Play time', 'Khelne ka samay', 'খেলার সময়'],
@@ -98,6 +97,16 @@
     pInstalled: ['✅ ऐप फ़ोन पर लगा हुआ है', '✅ The app is installed', '✅ App phone par laga hua hai', '✅ অ্যাপটি ফোনে বসানো আছে'],
     pPrivacy: ['निजता', 'Privacy', 'Privacy', 'গোপনীয়তা'],
     pPrivacyP: ['लॉग-इन ज़रूरी नहीं, इस ऐप में कोई विज्ञापन नहीं। बिना लॉग-इन बच्चे का नाम, उम्र और तारे सिर्फ़ इसी फ़ोन में रहते हैं। मम्मी-पापा चाहें तो Google से लॉग-इन करके सिर्फ़ प्रगति अपने खाते में सेव कर सकते हैं, और कभी भी मिटा सकते हैं। बच्चों वाले हिस्से में बाहर का कोई लिंक नहीं है।', "Login is optional and there are no ads in this app. Without login the child's name, age and stars stay only on this phone. Parents may log in with Google to save just the progress to their own account, and can delete it any time. The children's part has no links that leave the app.", 'Login zaroori nahi, is app mein koi ad nahi. Bina login bachche ka naam, umar aur taare sirf isi phone mein rehte hain. Mummy-Papa chahein to Google se login karke sirf pragati apne account mein save kar sakte hain, aur kabhi bhi mita sakte hain. Bachchon wale hisse mein bahar ka koi link nahi hai.', 'লগইন জরুরি নয়, এই অ্যাপে কোনো বিজ্ঞাপন নেই। লগইন ছাড়া শিশুর নাম, বয়স আর তারা শুধু এই ফোনেই থাকে। মা-বাবা চাইলে Google দিয়ে লগইন করে শুধু অগ্রগতি নিজের অ্যাকাউন্টে সেভ করতে পারেন, যখন খুশি মুছতে পারেন। শিশুদের অংশে বাইরের কোনো লিংক নেই।'],
+    wkH: ['📅 इस हफ़्ते', '📅 This week', '📅 Is hafte', '📅 এই সপ্তাহে'],
+    wkMin: ['मिनट खेला', 'minutes played', 'minute khela', 'মিনিট খেলেছে'],
+    wkStars: ['तारे मिले', 'stars earned', 'taare mile', 'তারা পেয়েছে'],
+    wkDays: ['दिन आया', 'days active', 'din aaya', 'দিন এসেছে'],
+    wkTop: ['सबसे ज़्यादा', 'Liked most', 'Sabse zyada', 'সবচেয়ে বেশি'],
+    wkUp: ['पिछले हफ़्ते से ज़्यादा', 'more than last week', 'pichhle hafte se zyada', 'গত সপ্তাহের চেয়ে বেশি'],
+    wkDown: ['पिछले हफ़्ते से कम', 'less than last week', 'pichhle hafte se kam', 'গত সপ্তাহের চেয়ে কম'],
+    wkNone: ['इस हफ़्ते अभी कुछ नहीं खेला। आज साथ बैठकर 10 मिनट खेलें?', 'Nothing played yet this week. Sit together for 10 minutes today?', 'Is hafte abhi kuch nahi khela. Aaj saath baith kar 10 minute khelein?', 'এই সপ্তাহে এখনও কিছু খেলেনি। আজ একসাথে ১০ মিনিট খেলবেন?'],
+    wkTip: ['सुझाव: इस हफ़्ते "{s}" नहीं खोला। आज साथ में आज़माएँ?', 'Idea: "{s}" was not opened this week. Try it together today?', 'Sujhaav: is hafte "{s}" nahi khola. Aaj saath mein aazmaayein?', 'পরামর্শ: এই সপ্তাহে "{s}" খোলা হয়নি। আজ একসাথে চেষ্টা করবেন?'],
+    wkLong: ['रोज़ थोड़ा-थोड़ा सबसे अच्छा है: 15–30 मिनट काफ़ी हैं।', 'A little every day is best: 15–30 minutes is plenty.', 'Roz thoda-thoda sabse achha hai: 15–30 minute kaafi hain.', 'রোজ একটু একটু সবচেয়ে ভালো: ১৫–৩০ মিনিটই যথেষ্ট।'],
     pProg: ['📈 बच्चे की प्रगति', '📈 Your child’s progress', '📈 Bachche ki pragati', '📈 শিশুর অগ্রগতি'],
     pStars: ['कुल तारे', 'Total stars', 'Kul taare', 'মোট তারা'], pStreak: ['दिन लगातार', 'Day streak', 'Din lagataar', 'টানা দিন'],
     pSets: ['सीखे हुए सेट', 'Sets learned', 'Seekhe hue set', 'শেখা সেট'], pPics: ['रंगी तस्वीरें', 'Pictures coloured', 'Rangi tasveerein', 'রং করা ছবি'],
@@ -360,6 +369,15 @@
 
   // ---- stars: one for coming each day (real stars come with the games in later phases)
   const stars = () => store.get('nt-stars', { date: '', today: 0, total: 0, streak: 0, last: '' });
+  // ---- daily log for the parents' weekly report: { 'Y-M-D': { m: minutes, s: stars, a: { section: opens } } }, last 35 days, this phone only
+  const logDay = (fn) => {
+    const L = store.get('nt-log', {}); const d = today(); L[d] = L[d] || { m: 0, s: 0, a: {} }; fn(L[d]);
+    const keys = Object.keys(L); if (keys.length > 35) { const cut = new Date(); cut.setDate(cut.getDate() - 35); keys.forEach((k) => { const [y, m, dd] = k.split('-').map(Number); if (new Date(y, m - 1, dd) < cut) delete L[k]; }); }
+    store.set('nt-log', L);
+  };
+  let lastTap = 0;
+  window.addEventListener('pointerdown', () => { lastTap = Date.now(); }, { passive: true });
+  setInterval(() => { if (document.hidden || Date.now() - lastTap > 120e3) return; const r = route(); if (r === 'welcome' || r === 'mummy-papa') return; logDay((x) => { x.m += 1; }); }, 60e3);
   const dailyStar = () => {
     const s = stars(); const d = today();
     if (s.date === d) return;
@@ -367,11 +385,11 @@
     const yd = `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}`;
     s.streak = s.last === yd ? s.streak + 1 : 1;
     s.last = d; s.date = d; s.today = 1; s.total += 1;
-    store.set('nt-stars', s);
+    store.set('nt-stars', s); logDay((x) => { x.s += 1; });
     setTimeout(() => { toast(t('dailyStar')); chime(); say(speakText(T.dailyStarSay)); }, 500);
   };
   const streakNow = () => { const s = stars(); const y = new Date(); y.setDate(y.getDate() - 1); return s.last === today() || s.last === `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}` ? s.streak : 0; };
-  const addStar = (n = 1) => { const s = stars(); if (s.date !== today()) { s.date = today(); s.today = 0; } s.today += n; s.total += n; store.set('nt-stars', s); };
+  const addStar = (n = 1) => { const s = stars(); if (s.date !== today()) { s.date = today(); s.today = 0; } s.today += n; s.total += n; store.set('nt-stars', s); logDay((x) => { x.s += n; }); };
   const todayStars = () => { const s = stars(); return s.date === today() ? s.today : 0; };
 
   // ---- pieces
@@ -500,6 +518,7 @@
     }
     const p = profile() || {}; const snd = settings().sound;
     $app.innerHTML = `${secHead(t('lockTitle'))}
+      ${weekPanel()}
       ${cloudPanel()}
       <div class="panel"><h3>🌐 ${esc(t('pLang'))}</h3><div class="row">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-plang="${l}">${esc(LNAME[l])}</button>`).join('')}</div></div>
       <div class="panel"><h3>🧒 ${esc(t('pChild'))}</h3><p style="font-size:20px">${p.av || ''} ${esc(p.name || '—')} ${p.age ? `· ${esc(p.age)} ${esc(t('years'))}` : ''}</p><div class="row"><button class="choice" data-act="edit">✏️ ${esc(t('pEdit'))}</button></div></div>
@@ -517,6 +536,28 @@
 
   // ---- progress summary + optional cloud login (cloud.js is loaded only when needed) ----
   let cloudBusy = false;
+  const weekPanel = () => {
+    const L = store.get('nt-log', {}); const key = (dt) => `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
+    const days = Array.from({ length: 14 }, (_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - 13 + i); return { dt, x: L[key(dt)] || { m: 0, s: 0, a: {} } }; });
+    const wk = days.slice(7); const prev = days.slice(0, 7);
+    const sum = (arr, f) => arr.reduce((n, d) => n + f(d.x), 0);
+    const mins = sum(wk, (x) => x.m); const pmins = sum(prev, (x) => x.m); const st = sum(wk, (x) => x.s); const act = wk.filter((d) => d.x.m || d.x.s || Object.keys(d.x.a).length).length;
+    const opens = {}; wk.forEach((d) => Object.entries(d.x.a).forEach(([k, v]) => { opens[k] = (opens[k] || 0) + v; }));
+    const sec = (id) => SCREENS.find((x) => x.id === id);
+    const top = Object.entries(opens).filter(([k]) => sec(k) && k !== 'inaam').sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const ageList = (AGE_HOME[(profile() || {}).age] || HOME).filter((id) => sec(id) && id !== 'inaam');
+    const miss = ageList.find((id) => !opens[id]);
+    const maxM = Math.max(30, ...wk.map((d) => d.x.m));
+    const dl = lang === 'hinglish' ? 'en-IN' : HTML_LANG[lang] || 'hi';
+    const bars = wk.map((d, i) => `<div class="wkday${i === 6 ? ' now' : ''}"><i style="height:${Math.round((d.x.m / maxM) * 100)}%"${d.x.m ? '' : ' class="z"'}></i><b>${d.x.m || ''}</b><small>${esc(d.dt.toLocaleDateString(dl, { weekday: 'narrow' }))}</small></div>`).join('');
+    const trend = pmins && mins !== pmins ? `<span class="wktrend ${mins > pmins ? 'up' : 'down'}">${mins > pmins ? '▲' : '▼'} ${esc(t(mins > pmins ? 'wkUp' : 'wkDown'))}</span>` : '';
+    return `<div class="panel wkp"><h3>${esc(t('wkH'))}</h3>
+      ${act ? `<div class="wkstats"><div><b>${mins}</b><span>${esc(t('wkMin'))}</span></div><div><b>⭐ ${st}</b><span>${esc(t('wkStars'))}</span></div><div><b>${act}/7</b><span>${esc(t('wkDays'))}</span></div></div>${trend}
+      <div class="wkbars" aria-hidden="true">${bars}</div>
+      ${top.length ? `<p><b>${esc(t('wkTop'))}:</b> ${top.map(([k]) => `${sec(k).e} ${esc(pick(sec(k).n))}`).join(' · ')}</p>` : ''}
+      ${miss ? `<p class="wktip">💡 ${esc(t('wkTip').replace('{s}', pick(sec(miss).n)))}</p>` : ''}${mins / Math.max(act, 1) > 45 ? `<p class="wktip">🌙 ${esc(t('wkLong'))}</p>` : ''}`
+      : `<p>${esc(t('wkNone'))}</p>`}</div>`;
+  };
   const progressPanel = () => {
     const st = stars(), seenMap = store.get('nt-seen', {}), rd = store.get('nt-rdone', {});
     const pics = Array.isArray(rd) ? rd.length : Object.keys(rd).length;
@@ -906,12 +947,15 @@
   const curHash = () => location.hash || '#ghar';
   const navStack = []; // hashes we came from inside the app, so 🏠 / ⬅️ can use the real Back (Android back button stays in step)
 
+  let lastSec = '';
   function render() {
     document.documentElement.lang = HTML_LANG[lang];
     document.title = t('title');
     let r = route();
     if (r !== 'welcome' && !(profile() || {}).done) r = 'welcome';
     if (r !== 'mummy-papa') { unlocked = false; lockQ = null; }
+    if (r !== lastSec && SCREENS.some((x) => x.id === r)) logDay((x) => { x.a[r] = (x.a[r] || 0) + 1; });
+    lastSec = r;
     if (navStack.length && navStack[navStack.length - 1] === curHash()) navStack.pop();
     if (r !== 'seekho' || !subRoute()) stopCard();
     if (!TRACKS[r] || !subRoute()) stopLesson();
