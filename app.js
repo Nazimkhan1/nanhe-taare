@@ -10,7 +10,7 @@
 
   // Up to 4 children on one phone. Child 1 keeps the plain keys (so old data and the cloud save keep working);
   // children 2–4 get their own copy of every per-child key: nt-k2-stars, nt-k3-profile, ... Language, settings and login are shared.
-  const SHARED_KEY = /^nt-(lang|settings|cloud|cloud-at|kid)$/;
+  const SHARED_KEY = /^nt-(lang|settings|cloud|cloud-at|kid|offline-at)$/;
   let KID = 0; try { KID = Math.min(3, Math.max(0, +JSON.parse(localStorage.getItem('nt-kid')) || 0)); } catch (e) { /* first visit */ }
   const kkey = (k, i = KID) => (i === 0 || SHARED_KEY.test(k) || !k.startsWith('nt-') ? k : `nt-k${i + 1}-${k.slice(3)}`);
   const store = {
@@ -106,6 +106,13 @@
     pInstalled: ['✅ ऐप फ़ोन पर लगा हुआ है', '✅ The app is installed', '✅ App phone par laga hua hai', '✅ অ্যাপটি ফোনে বসানো আছে'],
     pPrivacy: ['निजता', 'Privacy', 'Privacy', 'গোপনীয়তা'],
     pPrivacyP: ['लॉग-इन ज़रूरी नहीं, इस ऐप में कोई विज्ञापन नहीं। बिना लॉग-इन बच्चे का नाम, उम्र और तारे सिर्फ़ इसी फ़ोन में रहते हैं। मम्मी-पापा चाहें तो Google से लॉग-इन करके सिर्फ़ प्रगति अपने खाते में सेव कर सकते हैं, और कभी भी मिटा सकते हैं। बच्चों वाले हिस्से में बाहर का कोई लिंक नहीं है।', "Login is optional and there are no ads in this app. Without login the child's name, age and stars stay only on this phone. Parents may log in with Google to save just the progress to their own account, and can delete it any time. The children's part has no links that leave the app.", 'Login zaroori nahi, is app mein koi ad nahi. Bina login bachche ka naam, umar aur taare sirf isi phone mein rehte hain. Mummy-Papa chahein to Google se login karke sirf pragati apne account mein save kar sakte hain, aur kabhi bhi mita sakte hain. Bachchon wale hisse mein bahar ka koi link nahi hai.', 'লগইন জরুরি নয়, এই অ্যাপে কোনো বিজ্ঞাপন নেই। লগইন ছাড়া শিশুর নাম, বয়স আর তারা শুধু এই ফোনেই থাকে। মা-বাবা চাইলে Google দিয়ে লগইন করে শুধু অগ্রগতি নিজের অ্যাকাউন্টে সেভ করতে পারেন, যখন খুশি মুছতে পারেন। শিশুদের অংশে বাইরের কোনো লিংক নেই।'],
+    offH: ['📥 बिना इंटरनेट के चलाएँ', '📥 Use without internet', '📥 Bina internet ke chalayein', '📥 ইন্টারনেট ছাড়া চালান'],
+    offP: ['एक बार Wi-Fi पर सब डाउनलोड कर लें: सारी आवाज़ें, तस्वीरें, पाठ और सैर। फिर सफ़र में या नेट न होने पर भी सब चलेगा।', 'Download everything once on Wi-Fi: all voices, pictures, lessons and trips. Then it all works on a journey or with no network.', 'Ek baar Wi-Fi par sab download kar lein: saari awaazein, tasveerein, paath aur sair. Phir safar mein ya net na hone par bhi sab chalega.', 'একবার Wi-Fi-তে সব ডাউনলোড করে নিন: সব আওয়াজ, ছবি, পাঠ আর ভ্রমণ। তারপর যাত্রায় বা নেট না থাকলেও সব চলবে।'],
+    offBtn: ['📥 सब डाउनलोड करें', '📥 Download everything', '📥 Sab download karein', '📥 সব ডাউনলোড করুন'],
+    offBusy: ['डाउनलोड हो रहा है…', 'Downloading…', 'Download ho raha hai…', 'ডাউনলোড হচ্ছে…'],
+    offDone: ['बिना इंटरनेट के तैयार', 'Ready without internet', 'Bina internet ke taiyaar', 'ইন্টারনেট ছাড়া তৈরি'],
+    offSome: ['कुछ फ़ाइलें नहीं आईं, Wi-Fi पर फिर से दबाएँ', 'Some files did not come; tap again on Wi-Fi', 'Kuch files nahi aayin, Wi-Fi par phir se dabayein', 'কিছু ফাইল আসেনি, Wi-Fi-তে আবার চাপুন'],
+    offNo: ['इस ब्राउज़र में यह नहीं चलता', 'This browser cannot do this', 'Is browser mein yeh nahi chalta', 'এই ব্রাউজারে এটা চলে না'],
     godiH: ['👶 गोदी मोड (18 महीने+)', '👶 Lap mode (18 months+)', '👶 Godi mode (18 mahine+)', '👶 কোলের মোড (১৮ মাস+)'],
     godiP: ['छोटे बच्चे के लिए आपकी गोदी में: बस छूओ और देखो, जानवरों की आवाज़, लोरी। कोई मेन्यू नहीं, बाहर निकलने पर आपका सवाल।', 'For the littlest, on your lap: just touch and see, animal sounds, lullabies. No menus; leaving asks your question.', 'Chhote bachche ke liye aapki godi mein: bas chhoo aur dekho, janwaron ki awaaz, lori. Koi menu nahi, bahar nikalne par aapka sawaal.', 'সবচেয়ে ছোটদের জন্য আপনার কোলে: শুধু ছুঁয়ে দেখো, পশুর ডাক, ঘুমপাড়ানি গান। কোনো মেনু নেই, বেরোতে আপনার প্রশ্ন।'],
     godiOpen: ['👶 गोदी मोड खोलें', '👶 Open lap mode', '👶 Godi mode kholein', '👶 কোলের মোড খুলুন'],
@@ -551,6 +558,7 @@
       ${weekPanel()}
       ${gpPanel()}
       ${godiPanel()}
+      ${offPanel()}
       ${cloudPanel()}
       <div class="panel"><h3>🌐 ${esc(t('pLang'))}</h3><div class="row">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-plang="${l}">${esc(LNAME[l])}</button>`).join('')}</div></div>
       <div class="panel"><h3>🧒 ${esc(t('pKids'))}</h3>${kids().map((k) => { const q = k.p || {}; return `<div class="kidline${k.i === KID ? ' on' : ''}"><span class="kidav">${q.av || '🧒'}</span><span class="kidtx"><b>${esc(q.name || '—')}</b><small>${q.age ? `${esc(q.age)} ${esc(t('years'))} · ` : ''}⭐ ${(store.kidGet(k.i, 'nt-stars', {}) || {}).total || 0}${k.i === KID ? ` · ${esc(t('kidNow'))}` : ''}</small></span>${k.i === KID ? `<button class="choice" data-act="edit">✏️</button>` : `<button class="choice" data-kid="${k.i}">${esc(t('kidUse'))}</button>`}${k.i ? `<button class="choice danger" data-kiddel="${k.i}" aria-label="${esc(t('kidDel'))}">🗑️</button>` : ''}</div>`; }).join('')}
@@ -640,6 +648,32 @@
     godiMode = m; renderGodi(); if (m === 'animals') say(speakText(GODI_ANIMALS[godiI % GODI_ANIMALS.length][1]));
   };
   $app.addEventListener('pointerdown', godiTouch);
+  // ---- Download for offline: the service worker fetches every file in data/offline.json (+ the Learn voices for this child's languages)
+  let offProg = null;
+  const offPanel = () => {
+    const at = store.get('nt-offline-at', null);
+    const btn = offProg ? `${t('offBusy')} ${Math.round((offProg.done / Math.max(offProg.total, 1)) * 100)}%` : t('offBtn');
+    return `<div class="panel"><h3>${esc(t('offH'))}</h3><p>${esc(t('offP'))}</p><div class="row"><button class="choice on" id="offbtn" data-act="offline"${offProg ? ' disabled' : ''}>${esc(btn)}</button></div>${at && !offProg ? `<p><small>✅ ${esc(t('offDone'))} · ${esc(new Date(at).toLocaleDateString())}</small></p>` : ''}</div>`;
+  };
+  const goOffline = async () => {
+    const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!sw) { toast(t('offNo')); return; }
+    offProg = { done: 0, total: 1 }; render();
+    try {
+      const [list, seek] = await Promise.all([fetch(`data/offline.json?t=${Date.now()}`).then((r) => r.json()), loadSeekho()]);
+      const voices = new Set([...learnLangs(), lang === 'bn' ? 'bn' : lang === 'en' ? 'en' : 'hi']);
+      const remote = [...new Set((JSON.stringify(seek).match(/https:\/\/nextgrade\.in\/assets\/kids-audio\/[a-z]+\/[^"]+?\.mp3/g) || []))].filter((u) => voices.has(u.split('/')[5]));
+      const urls = [...list.app, ...Object.values(list.audio).flat(), ...remote];
+      offProg = { done: 0, total: urls.length }; render();
+      sw.postMessage({ type: 'offline', urls });
+    } catch (e) { offProg = null; toast(t('offSome')); render(); }
+  };
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => {
+    const d = e.data || {}; if (d.type !== 'offline' || !offProg) return;
+    offProg = { done: d.done, total: d.total };
+    const b = document.getElementById('offbtn'); if (b) b.textContent = `${t('offBusy')} ${Math.round((d.done / Math.max(d.total, 1)) * 100)}%`;
+    if (d.end) { offProg = null; if (d.bad) toast(t('offSome')); else { store.set('nt-offline-at', Date.now()); toast(`✅ ${t('offDone')}`); chime(); } if (route() === 'mummy-papa') render(); }
+  });
   const godiPanel = () => `<div class="panel"><h3>${esc(t('godiH'))}</h3><p>${esc(t('godiP'))}</p><div class="row"><button class="choice on" data-go="godi">${esc(t('godiOpen'))}</button></div></div>`;
   const weekPanel = () => {
     const L = store.get('nt-log', {}); const key = (dt) => `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
@@ -1159,6 +1193,7 @@
     if (d.kiddel != null) { if (confirm(t('kidDelQ'))) delKid(+d.kiddel); return; }
     if (d.act === 'addkid') { addKid(); return; }
     if (d.godi) { godiAct(d.godi); return; }
+    if (d.act === 'offline') { goOffline(); return; }
     if (d.act === 'gpnext') { gpOff += 1; render(); return; }
     if (d.act === 'gpprint') { gpPrint(); return; }
     if (d.act === 'edit') { wDraft = null; wStep = 0; location.hash = 'welcome'; return; }
