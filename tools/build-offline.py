@@ -12,7 +12,7 @@ trv = re.search(r"data/trips/\$\{id\}\.json\?v=(\d+)", src).group(1)
 data = [f'data/{t}.json?v={tv}' for t in ('hindi', 'bangla', 'english', 'spanish', 'french')]
 data += [f'data/trips/{os.path.basename(f)[:-5]}.json?v={trv}' for f in files('data/trips', '.json')]
 data += ['data/seekho.json', 'data/gharpar.json?v=1']
-data += files('audio/trips', 'index.json')
+data += files('audio/trips', 'index.json') + ['audio/say/index.json']
 audio = {}
 for f in files('audio', '.mp3'):
     audio.setdefault(f.split('/')[1], []).append(f)

@@ -348,13 +348,18 @@
   // voice (Web Speech; a female voice where the phone has one)
   const FEMALE = /lekha|piya|veena|tara|kalpana|swara|heera|neerja|google (हिन्दी|বাংলা)|female/i;
   let sayClip = null; // o.clip: a recorded mp3 to play instead of the phone voice (the phone voice is the fallback)
+  // recorded lines for gyaan.js content (tools/build-say-audio.mjs): any say() whose exact text has a clip plays it
+  let SAYIX = null;
+  fetch('audio/say/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) SAYIX = { hi: new Set(j.hi || []), en: new Set(j.en || []), bn: new Set(j.bn || []) }; }).catch(() => {});
+  const clipHash = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); };
   const say = (text, o = {}) => { // o.lang: 'hi' | 'en' | 'bn' to pick the voice; o.onend runs when it finishes (or at once with no voice)
     const done = () => { if (o.onend) o.onend(); };
     if (sayClip) { sayClip.onended = sayClip.onerror = null; sayClip.pause(); sayClip = null; }
+    if (!o.clip && !o.noClip && SAYIX && text) { const v = o.lang || (lang === 'hinglish' ? 'hi' : lang); const h = clipHash(String(text).trim()); if (SAYIX[v] && SAYIX[v].has(h)) o = Object.assign({}, o, { clip: `audio/say/${v}-${h}.mp3` }); }
     if (o.clip && settings().sound) {
       try { speechSynthesis.cancel(); } catch (e) { /* none */ }
       const a = new Audio(o.clip); sayClip = a; let fired = false;
-      const fallback = () => { if (sayClip === a) { sayClip = null; say(text, Object.assign({}, o, { clip: null })); } };
+      const fallback = () => { if (sayClip === a) { sayClip = null; say(text, Object.assign({}, o, { clip: null, noClip: true })); } };
       a.onended = () => { if (sayClip === a) sayClip = null; if (!fired) { fired = true; done(); } };
       a.onerror = fallback; a.play().catch(fallback);
       return;
