@@ -6,7 +6,7 @@
   const LANGS = ['hi', 'en', 'hinglish', 'bn'];
   const LNAME = { hi: 'हिंदी', en: 'English', hinglish: 'Hinglish', bn: 'বাংলা' };
   const HTML_LANG = { hi: 'hi', en: 'en-IN', hinglish: 'hi-Latn', bn: 'bn' };
-  const VOICE_LANG = { hi: 'hi-IN', en: 'en-IN', hinglish: 'hi-IN', bn: 'bn-IN' };
+  const VOICE_LANG = { hi: 'hi-IN', en: 'en-IN', hinglish: 'hi-IN', bn: 'bn-IN', es: 'es-ES', fr: 'fr-FR' };
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -68,7 +68,7 @@
     off: ['बंद', 'Off', 'Off', 'বন্ধ'],
     wLearn: ['बच्चा कौन-सी भाषा सीखे?', 'Which language should your child learn?', 'Bachcha kaun-si bhasha seekhe?', 'শিশু কোন ভাষা শিখবে?'],
     wLearnSub: ['1 या 2 चुनें — पहली मुख्य भाषा, दूसरी साथ में (जैसे "गाय · cow")', 'Pick 1 or 2 — the first is the main one, the second comes along (like "cow · गाय")', '1 ya 2 chunein — pehli mukhya bhasha, doosri saath mein (jaise "गाय · cow")', '১ বা ২টি বাছুন — প্রথমটি মূল, দ্বিতীয়টি সঙ্গে (যেমন "গরু · cow")'],
-    wLearnMore: ['उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम, स्पेनिश, फ़्रेंच, अरबी, चीनी जल्द 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam, Spanish, French, Arabic, Chinese coming soon 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam, Spanish, French, Arabi, Chinese jald 🌱', 'উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম, স্প্যানিশ, ফরাসি, আরবি, চীনা শিগগির 🌱'],
+    wLearnMore: ['उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम, अरबी, चीनी जल्द 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam, Arabic, Chinese coming soon 🌱', 'Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam, Arabi, Chinese jald 🌱', 'উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম, আরবি, চীনা শিগগির 🌱'],
     pLearn: ['बच्चा क्या सीखे', 'What your child learns', 'Bachcha kya seekhe', 'শিশু কী শিখবে'],
     seeAll: ['सब कुछ देखो', 'See everything', 'Sab kuch dekho', 'সব দেখো'],
     ageUp: ['एक साल हो गया! क्या बच्चा अब {A} साल का है?', 'It has been a year! Is your child {A} now?', 'Ek saal ho gaya! Kya bachcha ab {A} saal ka hai?', 'এক বছর হয়ে গেল! শিশুর বয়স কি এখন {A}?'],
@@ -141,6 +141,8 @@
     hTitle: ['हिंदी सीखो', 'Learn Hindi', 'Hindi seekho', 'হিন্দি শেখো'],
     bTitle: ['बांग्ला सीखो', 'Learn Bangla', 'Bangla seekho', 'বাংলা শেখো'],
     eTitle: ['अंग्रेज़ी पढ़ो', 'Read English', 'English padho', 'ইংরেজি পড়ো'],
+    sTitle: ['स्पेनिश सीखो', 'Learn Spanish', 'Spanish seekho', 'স্প্যানিশ শেখো'],
+    fTitle: ['फ़्रेंच सीखो', 'Learn French', 'French seekho', 'ফরাসি শেখো'],
     hBanner: ['अक्षर से शब्द तक, एक-एक कदम', 'Letters to words, one step at a time', 'Akshar se shabd tak, ek-ek kadam', 'অক্ষর থেকে শব্দ, এক পা এক পা করে'],
     hPick: ['एक पाठ चुनो', 'Pick a lesson', 'Ek paath chuno', 'একটা পাঠ বাছো'],
     hNextUp: ['अगला', 'Next', 'Agla', 'পরের'],
@@ -189,7 +191,7 @@
       ['अ', N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), '', 'hindi'], ['অ', N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা'), '', 'bangla'], ['ا ب', N('उर्दू', 'Urdu', 'Urdu', 'উর্দু')],
       ['ਪ', N('पंजाबी', 'Punjabi', 'Punjabi', 'পাঞ্জাবি')], ['த', N('तमिल', 'Tamil', 'Tamil', 'তামিল')], ['ગ', N('गुजराती', 'Gujarati', 'Gujarati', 'গুজরাটি')],
       ['తె', N('तेलुगु', 'Telugu', 'Telugu', 'তেলুগু')], ['മ', N('मलयालम', 'Malayalam', 'Malayalam', 'মালয়ালম')], ['Ab', N('अंग्रेज़ी पढ़ो (फ़ोनिक्स)', 'English phonics', 'English padho (phonics)', 'ইংরেজি পড়ো (ফোনিক্স)'), '', 'english'],
-      ['Ñ', N('स्पेनिश', 'Spanish', 'Spanish', 'স্প্যানিশ')], ['Ç', N('फ़्रेंच', 'French', 'French', 'ফরাসি')], ['ع', N('अरबी', 'Arabic', 'Arabi', 'আরবি')],
+      ['Ñ', N('स्पेनिश', 'Spanish', 'Spanish', 'স্প্যানিশ'), '', 'spanish'], ['Ç', N('फ़्रेंच', 'French', 'French', 'ফরাসি'), '', 'french'], ['ع', N('अरबी', 'Arabic', 'Arabi', 'আরবি')],
       ['中', N('चीनी', 'Chinese', 'Chinese', 'চীনা')], ['🤟', N('इशारों की भाषा', 'Sign language', 'Isharon ki bhasha', 'ইশারা ভাষা')]] },
     { id: 'ganit', e: '➕', c: 0, n: N('गणित', 'Maths', 'Ganit', 'অঙ্ক'), s: N('जोड़ो · पैटर्न · घड़ी', 'Add · patterns · clock', 'Jodo · pattern · ghadi', 'যোগ · নকশা · ঘড়ি'), items: [
       ['➕', N('जोड़ना', 'Adding', 'Jodna', 'যোগ'), '', 'ganit/add'], ['➖', N('घटाना', 'Taking away', 'Ghatana', 'বিয়োগ'), '', 'ganit/sub'], ['🔁', N('पैटर्न', 'Patterns', 'Pattern', 'নকশা মেলাও'), '', 'ganit/pattern'],
@@ -629,12 +631,12 @@
   const taaraFace = (img, face, ms = 0) => { if (!img) return; img.src = `img/taara/taara-${face}.svg`; clearTimeout(img._t); if (ms) img._t = setTimeout(() => { img.src = 'img/taara/taara-happy.svg'; }, ms); };
   // ---- Learn Hindi track (data/hindi.json, recorded Hindi voice in audio/hi): lesson cards → "listen and pick" quiz
   // the same lesson player also runs the Bangla track (data/bangla.json) and English word families (data/english.json)
-  const TRACKS = { hindi: { key: 'nt-hindi', title: 'hTitle' }, bangla: { key: 'nt-bangla', title: 'bTitle' }, english: { key: 'nt-english', title: 'eTitle' } };
+  const TRACKS = { hindi: { key: 'nt-hindi', title: 'hTitle' }, bangla: { key: 'nt-bangla', title: 'bTitle' }, english: { key: 'nt-english', title: 'eTitle' }, spanish: { key: 'nt-spanish', title: 'sTitle' }, french: { key: 'nt-french', title: 'fTitle' } };
   const TR = () => (TRACKS[route()] ? route() : 'hindi');
   const TRC = {}; let les = null; let hclip = null;
   const hprog = () => store.get(TRACKS[TR()].key, {});
   const hindiDone = () => Object.keys(store.get('nt-hindi', {})).length;
-  const loadHindi = () => { const k = TR(); return TRC[k] ? Promise.resolve(TRC[k]) : fetch(`data/${k}.json?v=1`).then((r) => r.json()).then((j) => (TRC[k] = j)); };
+  const loadHindi = () => { const k = TR(); return TRC[k] ? Promise.resolve(TRC[k]) : fetch(`data/${k}.json?v=2`).then((r) => r.json()).then((j) => (TRC[k] = j)); };
   const stopLesson = () => { les = null; if (hclip) { hclip.pause(); hclip = null; } };
   const hplay = (c) => { if (!settings().sound || !c) return; if (hclip) hclip.pause(); try { speechSynthesis.cancel(); } catch (e) { /* none */ } if (!c.a) { say(c.s, { lang: c.vl || 'hi' }); return; } hclip = new Audio(c.a); hclip.play().catch(() => say(c.s, { lang: c.vl || 'hi' })); };
   const mean = (c) => c.m[lang] || (lang === 'bn' ? c.m.bn : c.m.en) || c.m.en;
@@ -843,7 +845,7 @@
   });
 
   // ---- router
-  const ROUTES = ['welcome', 'ghar', 'mummy-papa', 'hindi', 'bangla', 'english', ...SCREENS.map((s) => s.id)];
+  const ROUTES = ['welcome', 'ghar', 'mummy-papa', 'hindi', 'bangla', 'english', 'spanish', 'french', ...SCREENS.map((s) => s.id)];
   const route = () => { const h = location.hash.slice(1).split('/')[0]; return ROUTES.includes(h) ? h : 'ghar'; };
   const subRoute = () => location.hash.slice(1).split('/')[1] || '';
   const curHash = () => location.hash || '#ghar';
