@@ -274,3 +274,25 @@ body.hasnav .app { padding-top: 6px; }
 .kidline.on { box-shadow: inset 0 0 0 2px #FFA94D; }
 .kidav { font-size: 34px; } .kidtx { flex: 1; display: flex; flex-direction: column; min-width: 0; } .kidtx b { font-size: 19px; } .kidtx small { font-size: 13px; color: var(--muted); font-weight: 700; }
 .kidline .choice { min-height: 44px; padding: 6px 12px; font-size: 15px; flex: none; }
+
+/* parents: Ghar par karo + A4 print card */
+.gpcard { display: flex; gap: 12px; align-items: flex-start; background: #EBFBEE; border-radius: 18px; padding: 12px; margin-bottom: 10px; }
+.gpcard .gpe { font-size: 44px; line-height: 1; } .gpcard b { font-size: 19px; } .gpcard p { margin: 4px 0 8px; line-height: 1.45; }
+#printsheet { display: none; }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body > *:not(#printsheet) { display: none !important; }
+  body { background: #fff !important; }
+  html, body { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  #printsheet { display: block; color: #3B2A1A; font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Bengali', sans-serif; }
+  #printsheet header { display: flex; align-items: center; gap: 12px; border-bottom: 2px dashed #d9c9b0; padding-bottom: 6px; margin-bottom: 10px; }
+  #printsheet header div { flex: 1; } #printsheet h1 { font-size: 34px; margin: 0; line-height: 1.1; } #printsheet header p { margin: 0; font-size: 18px; } #printsheet header span { font-weight: 800; font-size: 16px; }
+  .psgrid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 45mm; gap: 3mm; }
+  .psbox { position: relative; border: 2px solid #e5d6bf; border-radius: 14px; padding: 10px 12px 10px 44px; break-inside: avoid; }
+  .psbox i { position: absolute; left: 10px; top: 6px; font-style: normal; font-size: 28px; }
+  .psbox small { font-size: 13px; font-weight: 800; color: #9a8a78; text-transform: uppercase; } .psbox b { display: block; font-size: 20px; line-height: 1.25; } .psbox p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+  .pspic { padding: 8px; text-align: center; display: flex; flex-direction: column; } .pspic svg { flex: 1; width: 100%; max-height: 36mm; display: block; margin: 0 auto; }
+  .pstrace { margin-top: 10px; border: 2px solid #e5d6bf; border-radius: 14px; padding: 8px 12px; } .pstrace small { font-size: 13px; font-weight: 800; color: #9a8a78; }
+  .pstrace div { display: flex; justify-content: space-around; } .pstrace svg { width: 30mm; height: 30mm; }
+  #printsheet footer { margin-top: 8px; font-size: 13px; color: #9a8a78; text-align: center; }
+}

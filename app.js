@@ -90,9 +90,7 @@
     ageUpBtn: ['हाँ, {A} कर दें', 'Yes, move to {A}', 'Haan, {A} kar dein', 'হ্যাঁ, {A} করে দিন'],
     pSoonH: ['मम्मी-पापा के लिए जल्द', 'Coming for parents', 'Mummy-Papa ke liye jald', 'মা-বাবার জন্য শিগগির'],
     pSoonL: [['👶 गोदी मोड (18 महीने+, आपके साथ): छूकर देखो, जानवरों की आवाज़, लोरी', '👶 Lap mode (18 months+, with you): touch and see, animal sounds, lullabies', '👶 Godi mode (18 mahine+, aapke saath): chhoo kar dekho, janwaron ki awaaz, lori', '👶 কোলের মোড (১৮ মাস+, আপনার সঙ্গে): ছুঁয়ে দেখো, পশুর ডাক, ঘুমপাড়ানি গান'],
-      ['🏡 घर पर करो: फ़ोन के बिना 2 मिनट के खेल', '🏡 Do it at home: 2-minute games without the phone', '🏡 Ghar par karo: phone ke bina 2 minute ke khel', '🏡 বাড়িতে করো: ফোন ছাড়া ২ মিনিটের খেলা'],
       ['🎁 तोहफ़े में Plus: नाना-नानी या रिश्तेदार बच्चे को साल भर का Plus दे सकें', '🎁 Gift Plus: grandparents or relatives can give a child a year of Plus', '🎁 Gift Plus: Nana-Nani ya rishtedaar bachche ko saal bhar ka Plus de sakein', '🎁 উপহারে Plus: দাদু-দিদা বা আত্মীয়রা শিশুকে এক বছরের Plus দিতে পারবেন'],
-      ['🖨️ हर हफ़्ते घर पर करने वाले कार्ड (A4 प्रिंट)', '🖨️ Weekly do-it-together cards (A4 print)', '🖨️ Har hafte ghar par karne wale card (A4 print)', '🖨️ প্রতি সপ্তাহে একসঙ্গে করার কার্ড (A4 প্রিন্ট)'],
       ['🗣️ उर्दू, पंजाबी, तमिल, गुजराती, तेलुगु, मलयालम सीखना', '🗣️ Learn Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam', '🗣️ Urdu, Punjabi, Tamil, Gujarati, Telugu, Malayalam seekhna', '🗣️ উর্দু, পাঞ্জাবি, তামিল, গুজরাটি, তেলুগু, মালয়ালম শেখা']],
     pTime: ['खेलने का समय', 'Play time', 'Khelne ka samay', 'খেলার সময়'],
     pTimeP: ['इतने मिनट लगातार खेलने के बाद तारा प्यार से "आराम का समय 😴" कहेगी। आगे खेलने के लिए मम्मी-पापा का सवाल हल करना होगा।', 'After this many minutes in a row, Taara gently says "rest time 😴". To keep playing, a grown-up answers the parent question.', 'Itne minute lagaataar khelne ke baad Taara pyaar se "aaram ka time 😴" kahegi. Aage khelne ke liye Mummy-Papa ka sawaal hal karna hoga.', 'এত মিনিট টানা খেলার পর তারা আদর করে বলবে "বিশ্রামের সময় 😴"। আরও খেলতে বড়দের প্রশ্নের উত্তর দিতে হবে।'],
@@ -109,6 +107,14 @@
     pInstalled: ['✅ ऐप फ़ोन पर लगा हुआ है', '✅ The app is installed', '✅ App phone par laga hua hai', '✅ অ্যাপটি ফোনে বসানো আছে'],
     pPrivacy: ['निजता', 'Privacy', 'Privacy', 'গোপনীয়তা'],
     pPrivacyP: ['लॉग-इन ज़रूरी नहीं, इस ऐप में कोई विज्ञापन नहीं। बिना लॉग-इन बच्चे का नाम, उम्र और तारे सिर्फ़ इसी फ़ोन में रहते हैं। मम्मी-पापा चाहें तो Google से लॉग-इन करके सिर्फ़ प्रगति अपने खाते में सेव कर सकते हैं, और कभी भी मिटा सकते हैं। बच्चों वाले हिस्से में बाहर का कोई लिंक नहीं है।', "Login is optional and there are no ads in this app. Without login the child's name, age and stars stay only on this phone. Parents may log in with Google to save just the progress to their own account, and can delete it any time. The children's part has no links that leave the app.", 'Login zaroori nahi, is app mein koi ad nahi. Bina login bachche ka naam, umar aur taare sirf isi phone mein rehte hain. Mummy-Papa chahein to Google se login karke sirf pragati apne account mein save kar sakte hain, aur kabhi bhi mita sakte hain. Bachchon wale hisse mein bahar ka koi link nahi hai.', 'লগইন জরুরি নয়, এই অ্যাপে কোনো বিজ্ঞাপন নেই। লগইন ছাড়া শিশুর নাম, বয়স আর তারা শুধু এই ফোনেই থাকে। মা-বাবা চাইলে Google দিয়ে লগইন করে শুধু অগ্রগতি নিজের অ্যাকাউন্টে সেভ করতে পারেন, যখন খুশি মুছতে পারেন। শিশুদের অংশে বাইরের কোনো লিংক নেই।'],
+    gpH: ['🏡 आज घर पर करो (2 मिनट, फ़ोन के बिना)', '🏡 Today at home (2 minutes, no phone)', '🏡 Aaj ghar par karo (2 minute, phone ke bina)', '🏡 আজ বাড়িতে করো (২ মিনিট, ফোন ছাড়া)'],
+    gpNext: ['🔁 दूसरा खेल', '🔁 Another game', '🔁 Doosra khel', '🔁 অন্য খেলা'],
+    gpPrint: ['🖨️ इस हफ़्ते का A4 कार्ड', "🖨️ This week's A4 card", '🖨️ Is hafte ka A4 card', '🖨️ এই সপ্তাহের A4 কার্ড'],
+    gpSheet: ['इस हफ़्ते घर पर', 'This week at home', 'Is hafte ghar par', 'এই সপ্তাহে বাড়িতে'],
+    gpFor: ['{n} के लिए', 'For {n}', '{n} ke liye', '{n}-এর জন্য'],
+    gpColour: ['रंग भरो', 'Colour me', 'Rang bharo', 'রং করো'],
+    gpTrace: ['बिंदुओं पर लिखो', 'Trace the dots', 'Binduon par likho', 'বিন্দুর ওপর লেখো'],
+    gpTip: ['हर खेल के बाद ☐ पर ✓ लगाओ। बच्चे के साथ बैठकर, बात करते हुए खेलें।', 'Tick ☐ after each game. Play sitting together and talking.', 'Har khel ke baad ☐ par ✓ lagao. Bachche ke saath baith kar, baat karte hue khelein.', 'প্রতিটা খেলার পর ☐-এ ✓ দিন। শিশুর পাশে বসে, কথা বলতে বলতে খেলুন।'],
     wkH: ['📅 इस हफ़्ते', '📅 This week', '📅 Is hafte', '📅 এই সপ্তাহে'],
     wkMin: ['मिनट खेला', 'minutes played', 'minute khela', 'মিনিট খেলেছে'],
     wkStars: ['तारे मिले', 'stars earned', 'taare mile', 'তারা পেয়েছে'],
@@ -537,6 +543,7 @@
     const p = profile() || {}; const snd = settings().sound;
     $app.innerHTML = `${secHead(t('lockTitle'))}
       ${weekPanel()}
+      ${gpPanel()}
       ${cloudPanel()}
       <div class="panel"><h3>🌐 ${esc(t('pLang'))}</h3><div class="row">${LANGS.map((l) => `<button class="choice${l === lang ? ' on' : ''}" data-plang="${l}">${esc(LNAME[l])}</button>`).join('')}</div></div>
       <div class="panel"><h3>🧒 ${esc(t('pKids'))}</h3>${kids().map((k) => { const q = k.p || {}; return `<div class="kidline${k.i === KID ? ' on' : ''}"><span class="kidav">${q.av || '🧒'}</span><span class="kidtx"><b>${esc(q.name || '—')}</b><small>${q.age ? `${esc(q.age)} ${esc(t('years'))} · ` : ''}⭐ ${(store.kidGet(k.i, 'nt-stars', {}) || {}).total || 0}${k.i === KID ? ` · ${esc(t('kidNow'))}` : ''}</small></span>${k.i === KID ? `<button class="choice" data-act="edit">✏️</button>` : `<button class="choice" data-kid="${k.i}">${esc(t('kidUse'))}</button>`}${k.i ? `<button class="choice danger" data-kiddel="${k.i}" aria-label="${esc(t('kidDel'))}">🗑️</button>` : ''}</div>`; }).join('')}
@@ -555,6 +562,34 @@
 
   // ---- progress summary + optional cloud login (cloud.js is loaded only when needed) ----
   let cloudBusy = false;
+  // ---- "Ghar par karo": a 2-minute game without the phone, and a printable A4 card for the week (data/gharpar.json, 21 games)
+  let GP = null; let gpOff = 0;
+  const gpPanel = () => {
+    if (!GP) { fetch('data/gharpar.json?v=1').then((r) => r.json()).then((d) => { GP = d; if (route() === 'mummy-papa' && unlocked) render(); }).catch(() => {}); return ''; }
+    const g = GP[(dayNo() + gpOff) % GP.length];
+    return `<div class="panel gpp"><h3>${esc(t('gpH'))}</h3><div class="gpcard"><span class="gpe" aria-hidden="true">${g.e}</span><div><b>${esc(pick(g.n))}</b><p>${esc(pick(g.d))}</p><span class="chip">${esc(pick(g.k))}</span></div></div>
+      <div class="row"><button class="choice" data-act="gpnext">${esc(t('gpNext'))}</button><button class="choice on" data-act="gpprint">${esc(t('gpPrint'))}</button></div></div>`;
+  };
+  const gpPrint = () => {
+    if (!GP) return;
+    const p = profile() || {}; const start = Math.floor(dayNo() / 7) * 7; const dl = lang === 'hinglish' ? 'en-IN' : HTML_LANG[lang] || 'hi';
+    const week = Array.from({ length: 7 }, (_, i) => { const dt = new Date(); dt.setDate(dt.getDate() + i); return { dt, g: GP[(start + i) % GP.length] }; });
+    const pics = PICS(); const pic = pics[Math.floor(dayNo() / 7) % pics.length];
+    const L = learnLangs()[0]; const first = (p.name || '').trim().charAt(0);
+    const letters = L === 'bn' ? ['অ', 'আ', 'ক', 'খ', 'গ'] : L === 'hi' ? ['अ', 'आ', 'क', 'ख', 'ग'] : ['A', 'B', 'C', 'a', 'b'];
+    const sameScript = { bn: /[\u0980-\u09FF]/, hi: /[\u0900-\u097F]/ }[L] || /[A-Za-z]/;
+    if (first && sameScript.test(first) && !letters.includes(first)) letters[0] = first.toUpperCase();
+    const trace = letters.map((c) => `<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="78" text-anchor="middle" font-size="80" font-family="'Baloo 2','Noto Sans Devanagari','Noto Sans Bengali',sans-serif" fill="none" stroke="#9a8a78" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round">${esc(c)}</text></svg>`).join('');
+    let el = document.getElementById('printsheet'); if (!el) { el = document.createElement('div'); el.id = 'printsheet'; document.body.appendChild(el); }
+    el.innerHTML = `<header><img src="icons/taara.svg" alt="" width="54" height="54"><div><h1>${esc(t('gpSheet'))}</h1><p>${p.name ? esc(t('gpFor').replace('{n}', p.name)) : ''} ${p.av || ''}</p></div><span>⭐ Nanhe Taare</span></header>
+      <div class="psgrid">${week.map((w) => `<div class="psbox"><i>☐</i><small>${esc(w.dt.toLocaleDateString(dl, { weekday: 'long' }))}</small><b>${w.g.e} ${esc(pick(w.g.n))}</b><p>${esc(pick(w.g.d))}</p></div>`).join('')}
+      <div class="psbox pspic"><small>${esc(t('gpColour'))}</small>${pic ? picSvg(pic, [], false) : ''}</div></div>
+      <div class="pstrace"><small>${esc(t('gpTrace'))}</small><div>${trace}</div></div>
+      <footer>${esc(t('gpTip'))} · nanhe-taare.nextgrade.in</footer>`;
+    const done = () => { el.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    setTimeout(() => window.print(), 300);
+  };
   const weekPanel = () => {
     const L = store.get('nt-log', {}); const key = (dt) => `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
     const days = Array.from({ length: 14 }, (_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - 13 + i); return { dt, x: L[key(dt)] || { m: 0, s: 0, a: {} } }; });
@@ -1071,6 +1106,8 @@
     if (d.kid != null) { const i = +d.kid; if (i !== KID) useKid(i); return; }
     if (d.kiddel != null) { if (confirm(t('kidDelQ'))) delKid(+d.kiddel); return; }
     if (d.act === 'addkid') { addKid(); return; }
+    if (d.act === 'gpnext') { gpOff += 1; render(); return; }
+    if (d.act === 'gpprint') { gpPrint(); return; }
     if (d.act === 'edit') { wDraft = null; wStep = 0; location.hash = 'welcome'; return; }
     if (d.act === 'install' && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); return; }
     if (d.act === 'login') { const c = document.getElementById('consent'); if (c && !c.checked) { toast(t('pConsentNeed')); c.focus(); return; } }
