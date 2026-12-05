@@ -1,0 +1,644 @@
+// Nanhe Taare games, part 2 (plan: MY-PLANS/kids-app/KIDS-APP-PLAN.md §23 batch A). Loaded only when one of these games opens.
+// Same rules as khel.js: big touch targets, every question spoken, kind errors (wiggle, a hint after 2 misses, never red),
+// the level follows the child (nt-level, per game), +1 ⭐ when a game is done.
+// Games: khelo/gayab · dimaag/jigsaw, maze · coding/teer, loop, raasta, galti · ganit/ghadi, sikke, naap · likho/hindi, abc, bangla, ginti · inaam/certificate · sangeet/bansuri, band
+
+const L4 = (hi, en, hinglish, bn) => [hi, en, hinglish, bn];
+let A, root, section = '', game = '', D = null, st = {}, timers = [], ivals = [], clip = null, ctx = null;
+const LI = () => ['hi', 'en', 'hinglish', 'bn'].indexOf(A.lang());
+const u = (a) => a[LI()];
+const VI = () => (A.lang() === 'en' ? 1 : A.lang() === 'bn' ? 3 : 0); // which text the voice reads (Hinglish is read in Hindi)
+const uv = (a) => a[VI()];
+const esc = (s) => A.esc(s);
+const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
+const box = () => document.getElementById('kbox');
+const age = () => ((A.profile() || {}).age || '4–5');
+const BASE = () => (age() === '2–3' ? 0 : age() === '6–7' ? 2 : 1);
+const lvl = () => (A.store.get('nt-level', {})[game] || 0);
+const DL = () => Math.max(0, Math.min(3, BASE() + lvl()));
+const nudge = (d) => { const L = A.store.get('nt-level', {}); const v = Math.max(-1, Math.min(2, (L[game] || 0) + d)); if (BASE() + v > 3 || BASE() + v < 0) return; L[game] = v; A.store.set('nt-level', L); };
+const nOpts = () => [2, 3, 4, 4][DL()];
+const rnd = (n) => Math.floor(Math.random() * n);
+const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rnd(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const sample = (a, n) => shuffle(a).slice(0, n);
+const vlang = () => (A.lang() === 'en' ? 'en' : A.lang() === 'bn' ? 'bn' : 'hi');
+const BN = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+
+const NEW_EMOJI = /🫐|🫛|🫚|🫑|🐦‍⬛|🪷|🩷|🩶|🩵|🫁|🪈|🪼|🫎/u;
+const setOf = (slug) => D.find((s) => s.slug === slug);
+const itemsOf = (slug, emojiOnly = false) => setOf(slug).items.filter((it) => (it.e || it.img) && !(it.e && NEW_EMOJI.test(it.e)) && (!emojiOnly || it.e)).map((it) => Object.assign({ set: slug }, it));
+const key = (it) => it.e || it.img;
+const word = (it) => { const l = A.learnLangs()[0]; return it[l] || it[A.lang()] || it.en; };
+const sayItem = (it, then) => {
+  if (!A.settings().sound) { if (then) later(then, 500); return; }
+  const w = word(it); if (clip) clip.pause();
+  try { speechSynthesis.cancel(); } catch (e) { /* none */ }
+  if (w.audio) { clip = new Audio(w.audio); clip.onended = () => then && then(); clip.play().catch(() => A.say(w.say, { lang: w.vl, onend: then })); }
+  else A.say(w.say || w.big, { lang: w.vl, onend: then });
+};
+const sayQ = (text, then) => { if (clip) clip.pause(); A.say(text, { lang: vlang(), onend: then }); };
+const POOL = () => (DL() === 0 ? ['animals', 'fruits', 'vehicles'] : ['animals', 'fruits', 'vehicles', 'birds', 'vegetables']);
+
+const UI = {
+  right: L4('शाबाश!', 'Well done!', 'Shaabaash!', 'দারুণ!'),
+  look: L4('फिर से देखो!', 'Look again!', 'Phir se dekho!', 'আবার দেখো!'),
+  done: L4('वाह! खेल पूरा!', 'Yay! Game done!', 'Waah! Khel poora!', 'বাহ! খেলা শেষ!'),
+  again: L4('🔁 फिर से खेलो', '🔁 Play again', '🔁 Phir se khelo', '🔁 আবার খেলো'),
+  more: L4('🎮 और खेल', '🎮 More games', '🎮 Aur khel', '🎮 আরও খেলা'),
+  back: L4('पीछे', 'Back', 'Peechhe', 'পিছনে'),
+  listen: L4('सुनो', 'Listen', 'Suno', 'শোনো'),
+  // what's missing
+  gLook: L4('ध्यान से देखो और याद करो!', 'Look carefully and remember!', 'Dhyaan se dekho aur yaad karo!', 'ভালো করে দেখো আর মনে রাখো!'),
+  gQ: L4('क्या गायब हुआ?', 'What went missing?', 'Kya gaayab hua?', 'কী হারিয়ে গেল?'),
+  // jigsaw, maze
+  jQ: L4('दो टुकड़े छूकर उनकी जगह बदलो। पूरी तस्वीर बनाओ!', 'Touch two pieces to swap them. Make the picture!', 'Do tukde chhookar unki jagah badlo. Poori tasveer banao!', 'দুটো টুকরো ছুঁয়ে জায়গা বদলাও। পুরো ছবি বানাও!'),
+  mQ: L4('उँगली से तारा को रास्ता दिखाओ!', 'Show Taara the way with your finger!', 'Ungli se Taara ko raasta dikhao!', 'আঙুল দিয়ে তারাকে পথ দেখাও!'),
+  mGot: L4('पहुँच गए!', 'You made it!', 'Pahunch gaye!', 'পৌঁছে গেছি!'),
+  // coding
+  cTeer: L4('तीर लगाओ, फिर ▶ दबाओ। रोबोट को ⭐ तक पहुँचाओ!', 'Add arrows, then press ▶. Take the robot to the ⭐!', 'Teer lagao, phir ▶ dabao. Robot ko ⭐ tak pahunchao!', 'তীর বসাও, তারপর ▶ টেপো। রোবটকে ⭐ পর্যন্ত নিয়ে যাও!'),
+  cLoop: [(n) => `सिर्फ़ ${n} डिब्बे! 🔁 से तीर को दोहराओ।`, (n) => `Only ${n} boxes! Use 🔁 to repeat an arrow.`, (n) => `Sirf ${n} dibbe! 🔁 se teer ko dohrao.`, (n) => `মাত্র ${BN(n)}টা বাক্স! 🔁 দিয়ে তীর আবার করো।`],
+  cRaasta: L4('रोबोट से ⭐ तक खाने छूकर रास्ता बनाओ। 🪨 से बचना!', 'Touch the squares from the robot to the ⭐. Go around the 🪨!', 'Robot se ⭐ tak khaane chhookar raasta banao. 🪨 se bachna!', 'রোবট থেকে ⭐ পর্যন্ত ঘর ছুঁয়ে পথ বানাও। 🪨 এড়িয়ে চলো!'),
+  cGalti: L4('एक तीर गलत है! उसे छूकर ठीक करो, फिर ▶ दबाओ।', 'One arrow is wrong! Touch it to fix it, then press ▶.', 'Ek teer galat hai! Use chhookar theek karo, phir ▶ dabao.', 'একটা তীর ভুল! ছুঁয়ে ঠিক করো, তারপর ▶ টেপো।'),
+  cBump: L4('ओह! टकरा गया। फिर कोशिश करो!', 'Oops! Bump. Try again!', 'Oh! Takra gaya. Phir koshish karo!', 'উফ! ধাক্কা খেল। আবার চেষ্টা করো!'),
+  cShort: L4('अभी ⭐ तक नहीं पहुँचा। और तीर लगाओ!', 'Not at the ⭐ yet. Add more arrows!', 'Abhi ⭐ tak nahin pahuncha. Aur teer lagao!', 'এখনও ⭐ পৌঁছায়নি। আরও তীর বসাও!'),
+  cGot: L4('रोबोट पहुँच गया! शाबाश!', 'The robot made it! Well done!', 'Robot pahunch gaya! Shaabaash!', 'রোবট পৌঁছে গেছে! দারুণ!'),
+  cFull: L4('डिब्बे भर गए!', 'The boxes are full!', 'Dibbe bhar gaye!', 'বাক্স ভরে গেছে!'),
+  // maths
+  clockQ: L4('घड़ी में कितने बजे हैं?', 'What time is it?', 'Ghadi mein kitne baje hain?', 'ঘড়িতে কটা বাজে?'),
+  coinQ: L4('कुल कितने पैसे हैं? गिनो!', 'How much money in all? Count!', 'Kul kitne paise hain? Gino!', 'মোট কত টাকা? গোনো!'),
+  coin1Q: L4('कितने सिक्के हैं? गिनो!', 'How many coins? Count!', 'Kitne sikke hain? Gino!', 'কটা কয়েন? গোনো!'),
+  longQ: L4('सबसे लंबा कौन है? छुओ!', 'Touch the longest one!', 'Sabse lamba kaun hai? Chhuo!', 'সবচেয়ে লম্বাটা ছোঁও!'),
+  shortQ: L4('सबसे छोटा कौन है? छुओ!', 'Touch the shortest one!', 'Sabse chhota kaun hai? Chhuo!', 'সবচেয়ে ছোটটা ছোঁও!'),
+  tallQ: L4('सबसे ऊँची मीनार छुओ!', 'Touch the tallest tower!', 'Sabse oonchi meenar chhuo!', 'সবচেয়ে উঁচু মিনার ছোঁও!'),
+  heavyQ: L4('तराज़ू देखो। कौन भारी है?', 'Look at the scale. Which is heavier?', 'Taraazu dekho. Kaun bhaari hai?', 'দাঁড়িপাল্লা দেখো। কোনটা ভারী?'),
+  lightQ: L4('तराज़ू देखो। कौन हल्का है?', 'Look at the scale. Which is lighter?', 'Taraazu dekho. Kaun halka hai?', 'দাঁড়িপাল্লা দেখো। কোনটা হালকা?'),
+  // writing
+  wQ: L4('उँगली से अक्षर के ऊपर लिखो!', 'Trace the letter with your finger!', 'Ungli se akshar ke upar likho!', 'আঙুল দিয়ে অক্ষরের ওপর লেখো!'),
+  wQn: L4('उँगली से गिनती के ऊपर लिखो!', 'Trace the number with your finger!', 'Ungli se ginti ke upar likho!', 'আঙুল দিয়ে সংখ্যার ওপর লেখো!'),
+  wMore: L4('थोड़ा और, पूरे अक्षर पर चलाओ!', 'A bit more, go over the whole letter!', 'Thoda aur, poore akshar par chalao!', 'আরেকটু, পুরো অক্ষরের ওপর দিয়ে চালাও!'),
+  wOut: L4('लाइन के ऊपर ही लिखो 🙂', 'Stay on the letter 🙂', 'Line ke upar hi likho 🙂', 'অক্ষরের ওপরেই লেখো 🙂'),
+  wipe: L4('🧽 मिटाओ', '🧽 Clear', '🧽 Mitaao', '🧽 মোছো'),
+  skip: L4('अगला ⏭', 'Next ⏭', 'Agla ⏭', 'পরেরটা ⏭'),
+  // music
+  fluteHint: L4('👆 छेद दबाकर रखो, बाँसुरी बजेगी! उँगली सरकाओ।', '👆 Hold a hole to play the flute. Slide your finger!', '👆 Chhed dabaakar rakho, baansuri bajegi! Ungli sarkao.', '👆 ফুটো চেপে ধরো, বাঁশি বাজবে! আঙুল সরাও।'),
+  demo: L4('▶ धुन सुनो', '▶ Hear a tune', '▶ Dhun suno', '▶ সুর শোনো'),
+  bandHint: L4('👆 जानवर छुओ, वो बजाने लगेगा! सबको मिलाकर बैंड बनाओ।', '👆 Touch an animal to make it play! Mix them into a band.', '👆 Janwar chhuo, woh bajaane lagega! Sabko milakar band banao.', '👆 পশু ছোঁও, সে বাজাবে! সবাইকে নিয়ে ব্যান্ড বানাও।'),
+  music: L4('वाह, क्या संगीत है! +1 ⭐', 'What music! +1 ⭐', 'Waah, kya sangeet hai! +1 ⭐', 'বাহ, কী সুন্দর সুর! +1 ⭐'),
+  stop: L4('⏹ सब रोको', '⏹ Stop all', '⏹ Sab roko', '⏹ সব থামাও'),
+};
+
+// ---------------- the round engine (question + picture answers), as in khel.js
+const head = () => `<p class="hstep">${'⭐'.repeat(st.n)}${'☆'.repeat(st.N - st.n)}</p><div class="kq-row"><img class="qtaara" id="qtaara" src="img/taara/taara-happy.svg" alt=""></div>`;
+const rounds = (make, n = 5) => { st = { n: 0, N: n, make, miss: 0, streak: 0 }; drawR(); };
+const drawR = () => {
+  const R = st.make(); st.R = R; st.miss = 0;
+  box().innerHTML = `${head()}<button class="qhear" data-k="say" id="qtext">${esc(R.text)}</button>
+    ${R.prompt ? `<div class="kprompt" id="kprompt">${R.prompt}</div>` : ''}
+    <div class="kopts n${R.opts.length}${R.nums ? ' nums' : ''}${R.rows ? ' rows' : ''}" id="kopts"${R.hideOpts ? ' hidden' : ''}>${R.opts.map((o) => `<button class="kopt" data-o="${esc(o.k)}">${o.html}</button>`).join('')}</div>`;
+  later(() => R.speak(), 350);
+  if (R.onShow) R.onShow(R);
+};
+const wrong = (b) => {
+  st.miss++; st.streak = 0; if (st.miss === 2) nudge(-1);
+  if (b) { b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); }
+  A.taaraFace(document.getElementById('qtaara'), 'curious', 1400); A.tone([[330, 0.12], [294, 0.16]]); A.toast(u(UI.look));
+};
+const answer = (b, k) => {
+  const R = st.R; if (!R || st.lock) return;
+  if (k !== R.ok) {
+    wrong(b);
+    if (st.miss >= 2) { const okb = [...document.querySelectorAll('.kopt')].find((x) => x.dataset.o === R.ok); if (okb) okb.classList.add('hint'); }
+    return;
+  }
+  if (st.miss === 0 && ++st.streak >= 3) { st.streak = 0; nudge(1); }
+  st.lock = true; b.classList.add('yes'); A.taaraFace(document.getElementById('qtaara'), 'laugh'); A.chime(); A.toast(u(UI.right));
+  if (R.after) later(R.after, 250);
+  later(() => { st.lock = false; st.n++; if (st.n < st.N) drawR(); else finish(); }, 1800);
+};
+
+// ---------------- Khelo: what's missing? (look, the curtain falls, one picture is gone)
+const gayab = () => {
+  const n = [3, 3, 4, 5][DL()]; const slug = POOL()[rnd(POOL().length)];
+  const its = sample(itemsOf(slug, true), n); const gone = rnd(n);
+  const others = sample(itemsOf(slug, true).filter((x) => !its.includes(x) && !its.some((y) => key(y) === key(x))), nOpts() - 1);
+  const ok = its[gone];
+  const R = {
+    prompt: `<div class="kgone" id="kgone">${its.map((it, i) => `<span class="kg" data-i="${i}">${it.e}</span>`).join('')}</div>`,
+    text: u(UI.gLook), speak: () => sayQ(uv(UI.gLook)), hideOpts: true,
+    opts: shuffle([ok, ...others]).map((it) => ({ k: key(it), html: `<span class="kem">${it.e}</span>` })), ok: key(ok), after: () => sayItem(ok),
+    onShow: () => {
+      const look = 2200 + 650 * n;
+      later(() => { const g = document.getElementById('kgone'); if (g) g.classList.add('cover'); A.tone([[392, 0.1], [330, 0.1], [262, 0.18]]); }, look);
+      later(() => {
+        const g = document.getElementById('kgone'); if (!g) return;
+        const s = g.querySelector(`[data-i="${gone}"]`); s.textContent = '?'; s.classList.add('kq');
+        g.classList.remove('cover'); document.getElementById('kopts').hidden = false;
+        document.getElementById('qtext').textContent = u(UI.gQ); R.speak = () => sayQ(uv(UI.gQ)); R.speak();
+      }, look + 1100);
+    },
+  };
+  return R;
+};
+
+// ---------------- Dimaag: jigsaw (tap two pieces to swap)
+const BG = ['#FFE3E3', '#FFF3BF', '#D3F9D8', '#D0EBFF', '#E5DBFF', '#FFE8CC', '#C5F6FA'];
+const emojiPic = (e) => {
+  const c = document.createElement('canvas'); c.width = c.height = 600; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 600, 600); const b = BG[rnd(BG.length)]; gr.addColorStop(0, '#fff'); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
+  g.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(rnd(600), rnd(600), 10 + rnd(30), 0, 7); g.fill(); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '420px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.fillText(e, 300, 330);
+  return c.toDataURL('image/png');
+};
+const jigsaw = () => { st = { n: 0, N: 3, miss: 0 }; jigOne(); };
+const jigOne = () => {
+  const [cols, rows] = [[2, 2], [3, 2], [3, 3], [4, 3]][DL()]; const P = cols * rows;
+  const it = sample(itemsOf(POOL()[rnd(POOL().length)], true), 1)[0]; const url = emojiPic(it.e);
+  let order; do { order = shuffle([...Array(P).keys()]); } while (order.every((p, i) => p === i));
+  Object.assign(st, { it, url, cols, rows, order, sel: null, lock: false });
+  const bgp = (p) => `background-image:url(${url});background-size:${cols * 100}% ${rows * 100}%;background-position:${cols > 1 ? ((p % cols) * 100) / (cols - 1) : 0}% ${rows > 1 ? (Math.floor(p / cols) * 100) / (rows - 1) : 0}%`;
+  st.bgp = bgp;
+  box().innerHTML = `${head()}<button class="qhear" data-k="say">${esc(u(UI.jQ))}</button>
+    <div class="kjhead"><img class="kjref" src="${url}" alt=""></div>
+    <div class="kjig" id="kjig" style="grid-template-columns:repeat(${cols},1fr)">${order.map((p, i) => `<button class="kpc${p === i ? ' ok' : ''}" data-pc="${i}" style="${bgp(p)}" aria-label="${i + 1}"></button>`).join('')}</div>`;
+  later(() => sayQ(uv(UI.jQ)), 350);
+};
+const tapPiece = (i) => {
+  if (st.lock) return;
+  const btns = [...document.querySelectorAll('.kpc')];
+  if (st.sel == null) { st.sel = i; btns[i].classList.add('sel'); A.pop(); return; }
+  const j = st.sel; st.sel = null; btns[j].classList.remove('sel'); if (i === j) return;
+  [st.order[i], st.order[j]] = [st.order[j], st.order[i]];
+  [i, j].forEach((x) => { btns[x].setAttribute('style', st.bgp(st.order[x])); btns[x].classList.toggle('ok', st.order[x] === x); btns[x].classList.remove('boing'); void btns[x].offsetWidth; btns[x].classList.add('boing'); });
+  if (st.order[i] === i || st.order[j] === j) A.tone([[523, 0.08], [659, 0.12]]); else A.pop();
+  if (st.order.every((p, x) => p === x)) {
+    st.lock = true; document.getElementById('kjig').classList.add('solved'); A.chime(); A.toast(u(UI.right)); later(() => sayItem(st.it), 300);
+    later(() => { st.n++; if (st.n < st.N) jigOne(); else { nudge(1); finish(); } }, 2200);
+  }
+};
+
+// ---------------- Dimaag: maze (drag Taara through the paths; a new maze each time)
+const makeMaze = (N) => {
+  const W = Array.from({ length: N * N }, () => [1, 1, 1, 1]); // top right bottom left
+  const seen = new Set([0]); const stack = [0];
+  const nb = (c) => { const r = Math.floor(c / N), q = c % N; return [[r - 1, q, 0, 2], [r, q + 1, 1, 3], [r + 1, q, 2, 0], [r, q - 1, 3, 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < N && b < N).map(([a, b, w, o]) => [a * N + b, w, o]); };
+  while (stack.length) {
+    const c = stack[stack.length - 1]; const free = nb(c).filter(([x]) => !seen.has(x));
+    if (!free.length) { stack.pop(); continue; }
+    const [x, w, o] = free[rnd(free.length)]; W[c][w] = 0; W[x][o] = 0; seen.add(x); stack.push(x);
+  }
+  return W;
+};
+const maze = () => { st = { n: 0, N: 3, miss: 0 }; mazeOne(); };
+const mazeOne = () => {
+  const N = [3, 4, 6, 8][DL()]; const W = makeMaze(N); const goal = sample(itemsOf('fruits', true), 1)[0];
+  Object.assign(st, { M: N, W, path: [0], goal, done: false });
+  const S = 10; const lines = [];
+  W.forEach((w, c) => { const x = (c % N) * S, y = Math.floor(c / N) * S; if (w[0]) lines.push(`M${x} ${y}h${S}`); if (w[3]) lines.push(`M${x} ${y}v${S}`); if (c % N === N - 1 && w[1]) lines.push(`M${x + S} ${y}v${S}`); if (c >= N * (N - 1) && w[2]) lines.push(`M${x} ${y + S}h${S}`); });
+  box().innerHTML = `${head()}<button class="qhear" data-k="say">${esc(u(UI.mQ))}</button>
+    <svg class="kmaze" id="kmaze" viewBox="-2 -2 ${N * S + 4} ${N * S + 4}"><rect x="-2" y="-2" width="${N * S + 4}" height="${N * S + 4}" rx="4" fill="#FFF4E0"/>
+      <polyline id="mtrail" fill="none" stroke="#FFA94D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".75" points="5 5"/>
+      <text x="${(N - 1) * S + 5}" y="${(N - 1) * S + 6.5}" font-size="7.5" text-anchor="middle" dominant-baseline="middle">${goal.e}</text>
+      <path d="${lines.join('')}" stroke="#8B5E34" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <image id="mtaara" href="img/taara/taara-happy.svg" x="0.6" y="0.6" width="8.8" height="8.8"/></svg>`;
+  const svg = document.getElementById('kmaze');
+  const cellAt = (e) => { const r = svg.getBoundingClientRect(); const k = (N * S + 4) / r.width; const x = (e.clientX - r.left) * k - 2, y = (e.clientY - r.top) * k - 2; const q = Math.floor(x / S), w = Math.floor(y / S); return q < 0 || w < 0 || q >= N || w >= N ? -1 : w * N + q; };
+  const open = (a, b) => { const d = b - a; return (d === -N && !W[a][0]) || (d === 1 && a % N !== N - 1 && !W[a][1]) || (d === N && !W[a][2]) || (d === -1 && a % N !== 0 && !W[a][3]); };
+  const draw = () => {
+    const pts = st.path.map((c) => `${(c % N) * S + 5} ${Math.floor(c / N) * S + 5}`).join(' ');
+    document.getElementById('mtrail').setAttribute('points', pts);
+    const c = st.path[st.path.length - 1]; const t = document.getElementById('mtaara'); t.setAttribute('x', (c % N) * S + 0.6); t.setAttribute('y', Math.floor(c / N) * S + 0.6);
+  };
+  const move = (e) => {
+    if (st.done) return; const c = cellAt(e); const cur = st.path[st.path.length - 1]; if (c < 0 || c === cur) return;
+    if (st.path.length > 1 && c === st.path[st.path.length - 2]) { st.path.pop(); draw(); return; }
+    if (!open(cur, c)) return;
+    st.path.push(c); draw(); A.tone([[440 + (st.path.length % 8) * 40, 0.05]]);
+    if (c === N * N - 1) {
+      st.done = true; A.chime(); A.toast(u(UI.mGot)); later(() => sayItem(goal), 300);
+      later(() => { st.n++; if (st.n < st.N) mazeOne(); else { nudge(1); finish(); } }, 2000);
+    }
+  };
+  svg.onpointerdown = (e) => { svg.setPointerCapture(e.pointerId); st.drag = true; move(e); };
+  svg.onpointermove = (e) => { if (st.drag) move(e); };
+  svg.onpointerup = svg.onpointercancel = () => { st.drag = false; };
+  later(() => sayQ(uv(UI.mQ)), 350);
+};
+
+// ---------------- Coding: a robot on a grid. teer = make a program, loop = with repeats, raasta = draw the path, galti = fix one wrong arrow
+const DIR = { U: [-1, 0, '⬆️'], D: [1, 0, '⬇️'], L: [0, -1, '⬅️'], R: [0, 1, '➡️'] };
+const DK = ['R', 'D', 'L', 'U'];
+const bfs = (G, from, to) => { // shortest list of moves avoiding rocks
+  const N = G.N; const prev = new Map([[from, null]]); const q = [from];
+  while (q.length) { const c = q.shift(); if (c === to) break; for (const k of DK) { const n = step(G, c, k); if (n >= 0 && !prev.has(n)) { prev.set(n, [c, k]); q.push(n); } } }
+  if (!prev.has(to)) return null; const mv = []; let c = to; while (prev.get(c)) { const [p, k] = prev.get(c); mv.unshift(k); c = p; } return mv;
+};
+const step = (G, c, k) => { const N = G.N; const r = Math.floor(c / N) + DIR[k][0], q = (c % N) + DIR[k][1]; if (r < 0 || q < 0 || r >= N || q >= N) return -1; const n = r * N + q; return G.rocks.has(n) ? -1 : n; };
+const makeGrid = (N, rocksN, minLen) => {
+  for (let t = 0; t < 200; t++) {
+    const start = rnd(N * N); const goal = rnd(N * N); if (start === goal) continue;
+    const rocks = new Set(); while (rocks.size < rocksN) { const x = rnd(N * N); if (x !== start && x !== goal) rocks.add(x); }
+    const G = { N, start, goal, rocks }; const p = bfs(G, start, goal);
+    if (p && p.length >= minLen && p.length <= minLen + N) { G.best = p; return G; }
+  }
+  return null;
+};
+const gridHtml = (G, extra = '') => `<div class="cgrid" id="cgrid" style="--n:${G.N}">${Array.from({ length: G.N * G.N }, (_, i) => `<span class="cc${G.road && G.road.has(i) ? ' road' : ''}" data-cell="${i}">${G.rocks.has(i) ? '🪨' : i === G.goal ? '⭐' : ''}</span>`).join('')}<span class="crobot" id="crobot" style="--r:${Math.floor(G.start / G.N)};--c:${G.start % G.N}">🤖</span>${extra}</div>`;
+const putRobot = (c) => { const r = document.getElementById('crobot'); if (r) { r.style.setProperty('--r', Math.floor(c / st.G.N)); r.style.setProperty('--c', c % st.G.N); } };
+const bumpRobot = () => { const r = document.getElementById('crobot'); if (r) { r.classList.remove('bump'); void r.offsetWidth; r.classList.add('bump'); } };
+const flat = (prog) => prog.flatMap((b) => Array(b.n || 1).fill(b.k));
+const runProg = (moves, onEnd) => {
+  st.running = true; let c = st.G.start; putRobot(c);
+  const blocks = document.querySelectorAll('.cblk'); let bi = 0, inBlock = 0;
+  const go = (i) => {
+    blocks.forEach((b, x) => b.classList.toggle('now', x === bi));
+    if (i >= moves.length) { st.running = false; blocks.forEach((b) => b.classList.remove('now')); onEnd(c === st.G.goal ? 'ok' : 'short', c); return; }
+    const n = step(st.G, c, moves[i]);
+    if (n < 0) { bumpRobot(); A.tone([[200, 0.15]]); st.running = false; later(() => { blocks.forEach((b) => b.classList.remove('now')); onEnd('bump', c); }, 500); return; }
+    c = n; putRobot(c); A.tone([[392 + i * 30, 0.06]]);
+    const prog = st.prog || []; inBlock++; if (prog[bi] && inBlock >= (prog[bi].n || 1)) { bi++; inBlock = 0; }
+    if (c === st.G.goal) { later(() => { st.running = false; blocks.forEach((b) => b.classList.remove('now')); onEnd('ok', c); }, 450); return; }
+    later(() => go(i + 1), 420);
+  };
+  later(() => go(0), 250);
+};
+const codeWin = () => {
+  st.lock = true; const g = document.getElementById('cgrid'); if (g) g.classList.add('win');
+  if (st.miss === 0 && ++st.streak >= 2) { st.streak = 0; nudge(1); }
+  A.taaraFace(document.getElementById('qtaara'), 'laugh'); A.chime(); A.toast(u(UI.cGot)); sayQ(uv(UI.cGot));
+  later(() => { st.lock = false; st.n++; if (st.n < st.N) codeOne(); else finish(); }, 2100);
+};
+const codeFail = (why) => {
+  wrong(null); A.toast(u(why === 'bump' ? UI.cBump : UI.cShort)); sayQ(uv(why === 'bump' ? UI.cBump : UI.cShort));
+  later(() => putRobot(st.G.start), 900);
+  if (st.miss >= 2) later(codeHint, 1000);
+};
+const codeHint = () => {
+  document.querySelectorAll('.hint').forEach((x) => x.classList.remove('hint'));
+  if (game === 'galti') { const b = document.querySelector(`.cblk[data-b="${st.bad}"]`); if (b && st.prog[st.bad].k !== st.fix) b.classList.add('hint'); return; }
+  if (game === 'raasta') { const nx = bfs(st.G, st.path[st.path.length - 1], st.G.goal); if (nx && nx.length) { const c = step(st.G, st.path[st.path.length - 1], nx[0]); const el = document.querySelector(`.cc[data-cell="${c}"]`); if (el) el.classList.add('hint'); } return; }
+  let c = st.G.start; for (const k of flat(st.prog)) { const n = step(st.G, c, k); if (n < 0) { const del = document.querySelector('[data-cb="del"]'); if (del) del.classList.add('hint'); return; } c = n; }
+  const rest = bfs(st.G, c, st.G.goal); if (!rest || !rest.length) { const del = document.querySelector('[data-cb="del"]'); if (del) del.classList.add('hint'); return; }
+  const b = document.querySelector(`[data-cb="${rest[0]}"]`); if (b) b.classList.add('hint');
+};
+const progHtml = () => {
+  const cap = st.cap; const p = st.prog;
+  return `${p.map((b, i) => `<button class="cblk" data-b="${i}">${DIR[b.k][2]}${b.n > 1 ? `<i>×${b.n}</i>` : ''}</button>`).join('')}${cap ? Array(Math.max(0, cap - p.length)).fill('<span class="cblk empty"></span>').join('') : ''}`;
+};
+const drawProg = () => { const el = document.getElementById('cprog'); if (el) el.innerHTML = progHtml(); document.querySelectorAll('.hint').forEach((x) => x.classList.remove('hint')); };
+const coding = () => { st = { n: 0, N: 4, miss: 0, streak: 0 }; box().classList.add('compact'); codeOne(); };
+const codeOne = () => {
+  const L = DL(); st.miss = 0; st.running = false; st.prog = []; st.cap = 0;
+  let text = '';
+  if (game === 'teer' || game === 'galti') {
+    const N = [3, 4, 5, 5][L]; st.G = makeGrid(N, [0, 1, 3, 5][L], [2, 3, 4, 5][L]) || makeGrid(3, 0, 2);
+    st.cap = st.G.best.length + 3;
+    if (game === 'galti') {
+      st.prog = st.G.best.map((k) => ({ k, n: 1 }));
+      for (let t = 0; t < 30; t++) { const i = rnd(st.prog.length); const k = DK[rnd(4)]; if (k === st.prog[i].k) continue; const p2 = st.prog.map((b, x) => (x === i ? k : b.k)); let c = st.G.start, ok = true; for (const m of p2) { c = step(st.G, c, m); if (c < 0) { ok = false; break; } } if (!ok || c !== st.G.goal) { st.bad = i; st.fix = st.prog[i].k; st.prog[i] = { k, n: 1 }; break; } }
+      st.cap = 0; text = u(UI.cGalti);
+    } else text = u(UI.cTeer);
+  } else if (game === 'loop') {
+    const N = 6; const segs = [1, 2, 2, 3][L]; let c, path;
+    for (let t = 0; t < 200; t++) {
+      c = rnd(N * N); path = [c]; const moves = []; let ok = true; let last = '';
+      for (let s = 0; s < segs; s++) {
+        const opts = DK.filter((k) => k !== last && !(DIR[k][0] === -DIR[last]?.[0] && DIR[k][1] === -DIR[last]?.[1]));
+        const k = opts[rnd(opts.length)]; const len = 2 + rnd(3); last = k;
+        for (let i = 0; i < len; i++) { const n = step({ N, rocks: new Set() }, c, k); if (n < 0 || path.includes(n)) { ok = false; break; } c = n; path.push(n); moves.push(k); }
+        if (!ok) break;
+      }
+      if (ok) { st.G = { N, start: path[0], goal: c, rocks: new Set(), road: new Set(path), best: moves }; break; }
+    }
+    st.cap = segs; text = UI.cLoop[LI()](segs);
+  } else { // raasta
+    const N = [4, 5, 6, 6][L]; st.G = makeGrid(N, [2, 4, 7, 10][L], [3, 4, 6, 7][L]) || makeGrid(4, 2, 3); st.path = [st.G.start]; text = u(UI.cRaasta);
+  }
+  st.say = text;
+  const pad = game === 'raasta' ? '' : game === 'galti'
+    ? '<div class="cpad"><button class="btn" data-cb="run">▶</button></div>'
+    : `<div class="cpad">${DK.map((k) => `<button class="cbtn" data-cb="${k}">${DIR[k][2]}</button>`).join('')}${game === 'loop' ? '<button class="cbtn" data-cb="rep">🔁</button>' : ''}<button class="cbtn" data-cb="del">⌫</button><button class="btn" data-cb="run">▶</button></div>`;
+  box().innerHTML = `${head()}<button class="qhear" data-k="say">${esc(text)}</button>${gridHtml(st.G, game === 'raasta' ? '<svg class="ctrail" id="ctrail" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="" /></svg>' : '')}
+    ${game === 'raasta' ? '' : `<div class="cprog${st.cap ? ' capped' : ''}" id="cprog">${progHtml()}</div>`}${pad}`;
+  later(() => sayQ(game === 'loop' ? UI.cLoop[VI()](st.cap) : uv(game === 'galti' ? UI.cGalti : game === 'raasta' ? UI.cRaasta : UI.cTeer)), 350);
+};
+const codeBtn = (k) => {
+  if (st.running || st.lock) return;
+  if (k === 'run') { if (!st.prog.length) { codeHint(); return; } A.pop(); runProg(flat(st.prog), (r) => (r === 'ok' ? codeWin() : codeFail(r))); return; }
+  if (k === 'del') { st.prog.pop(); A.pop(); drawProg(); putRobot(st.G.start); return; }
+  if (k === 'rep') { const b = st.prog[st.prog.length - 1]; if (!b) return; b.n = b.n >= 5 ? 1 : (b.n || 1) + 1; A.tone([[523, 0.08]]); drawProg(); return; }
+  if (st.cap && st.prog.length >= st.cap) { A.toast(u(UI.cFull)); A.tone([[262, 0.15]]); return; }
+  st.prog.push({ k, n: 1 }); A.tone([[440, 0.06]]); drawProg();
+};
+const fixBlock = (i) => { if (game !== 'galti' || st.running || st.lock) return; const b = st.prog[i]; b.k = DK[(DK.indexOf(b.k) + 1) % 4]; A.pop(); drawProg(); };
+const pathTap = (c) => {
+  if (game !== 'raasta' || st.lock || st.running) return; const p = st.path; const cur = p[p.length - 1];
+  const at = p.indexOf(c); if (at >= 0) { p.length = at + 1; drawTrail(); A.pop(); return; }
+  if (st.G.rocks.has(c)) { wrong(null); bumpRobot(); return; }
+  const adj = DK.some((k) => step(st.G, cur, k) === c); if (!adj) { A.tone([[300, 0.08]]); return; }
+  p.push(c); drawTrail(); A.tone([[440 + p.length * 25, 0.06]]);
+  if (c === st.G.goal) { st.running = true; let i = 0; const walk = () => { putRobot(p[i]); if (++i < p.length) later(walk, 300); else later(() => { st.running = false; codeWin(); }, 350); }; later(walk, 200); }
+};
+const drawTrail = () => { const N = st.G.N; const pl = document.querySelector('#ctrail polyline'); if (pl) pl.setAttribute('points', st.path.map((c) => `${((c % N) + 0.5) * (100 / N)} ${(Math.floor(c / N) + 0.5) * (100 / N)}`).join(' ')); document.querySelectorAll('.cc').forEach((el) => el.classList.toggle('on', st.path.includes(+el.dataset.cell))); document.querySelectorAll('.hint').forEach((x) => x.classList.remove('hint')); };
+
+// ---------------- Ganit: clock, coins, measuring
+const timeWords = (h, m, li) => {
+  const nh = (h % 12) + 1; const bn = (x) => BN(x);
+  if (m === 0) return [`${h} बजे`, `${h} o'clock`, `${h} baje`, `${bn(h)}টা`][li];
+  if (m === 30) return [h === 1 ? 'डेढ़ बजे' : h === 2 ? 'ढाई बजे' : `साढ़े ${h} बजे`, `half past ${h}`, h === 1 ? 'dedh baje' : h === 2 ? 'dhaai baje' : `saadhe ${h} baje`, h === 1 ? 'দেড়টা' : h === 2 ? 'আড়াইটা' : `সাড়ে ${bn(h)}টা`][li];
+  if (m === 15) return [`सवा ${h} बजे`, `quarter past ${h}`, `sawa ${h} baje`, `সোয়া ${bn(h)}টা`][li];
+  return [`पौने ${nh} बजे`, `quarter to ${nh}`, `paune ${nh} baje`, `পৌনে ${bn(nh)}টা`][li];
+};
+const clockSvg = (h, m) => {
+  const ha = ((h % 12) + m / 60) * 30, ma = m * 6;
+  const nums = Array.from({ length: 12 }, (_, i) => { const a = ((i + 1) * 30 - 90) * Math.PI / 180; return `<text x="${100 + 72 * Math.cos(a)}" y="${100 + 72 * Math.sin(a)}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="#3B2A1A">${A.lang() === 'bn' ? BN(i + 1) : i + 1}</text>`; }).join('');
+  const ticks = Array.from({ length: 60 }, (_, i) => { const a = (i * 6 - 90) * Math.PI / 180; const r1 = i % 5 ? 88 : 85; return `<line x1="${100 + r1 * Math.cos(a)}" y1="${100 + r1 * Math.sin(a)}" x2="${100 + 92 * Math.cos(a)}" y2="${100 + 92 * Math.sin(a)}" stroke="#C9B49A" stroke-width="${i % 5 ? 1 : 2.5}"/>`; }).join('');
+  return `<svg class="kclock" viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" fill="#FF922B"/><circle cx="100" cy="100" r="90" fill="#fff"/>${ticks}${nums}
+    <line x1="100" y1="100" x2="100" y2="52" stroke="#E8590C" stroke-width="9" stroke-linecap="round" transform="rotate(${ha} 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="26" stroke="#1C7ED6" stroke-width="5.5" stroke-linecap="round" transform="rotate(${ma} 100 100)"/><circle cx="100" cy="100" r="7" fill="#3B2A1A"/></svg>`;
+};
+const ghadi = () => rounds(() => {
+  const L = DL(); const mins = [[0], [0], [0, 30], [0, 15, 30, 45]][L];
+  const h = 1 + rnd(12); const m = mins[rnd(mins.length)]; const seen = new Set([`${h}:${m}`]); const opts = [[h, m]];
+  while (opts.length < nOpts()) { const hh = L >= 3 && Math.random() < 0.4 ? h : 1 + rnd(12); const mm = mins[rnd(mins.length)]; if (!seen.has(`${hh}:${mm}`)) { seen.add(`${hh}:${mm}`); opts.push([hh, mm]); } }
+  const lab = ([a, b]) => { const s = `${a}:${String(b).padStart(2, '0')}`; return A.lang() === 'bn' ? BN(s) : s; };
+  return { prompt: clockSvg(h, m), text: u(UI.clockQ), speak: () => sayQ(uv(UI.clockQ)), nums: true,
+    opts: shuffle(opts).map((o) => ({ k: `${o[0]}:${o[1]}`, html: `<span class="ktime">${lab(o)}</span><b>${esc(timeWords(o[0], o[1], LI()))}</b>` })),
+    ok: `${h}:${m}`, after: () => sayQ(timeWords(h, m, VI())) };
+});
+const coinHtml = (v) => `<span class="kcoin v${v}"><b>${A.lang() === 'bn' ? BN(v) : v}</b></span>`;
+const sikke = () => rounds(() => {
+  const L = DL(); const vals = [[1], [1, 2], [1, 2, 5], [1, 2, 5, 10]][L]; const maxT = [5, 10, 20, 30][L]; const k = L === 0 ? 1 + rnd(5) : 2 + rnd(L + 2);
+  let total = 0; const cs = [];
+  for (let i = 0; i < k; i++) { const ok = vals.filter((v) => total + v <= maxT); if (!ok.length) break; const v = ok[rnd(ok.length)]; cs.push(v); total += v; }
+  cs.sort((a, b) => b - a);
+  const s = new Set([total]); let t = 0; while (s.size < nOpts() && t++ < 60) { const v = total + (rnd(7) - 3); if (v > 0 && v <= maxT + 3) s.add(v); }
+  const q = L === 0 ? UI.coin1Q : UI.coinQ;
+  return { prompt: `<div class="kcoins">${cs.map(coinHtml).join('')}</div>`, text: u(q), speak: () => sayQ(uv(q)), nums: true,
+    opts: shuffle([...s]).map((v) => ({ k: String(v), html: `<span class="knum">${A.lang() === 'bn' ? BN(v) : v}</span>` })), ok: String(total), after: () => sayQ(String(total)) };
+});
+const RIB = ['#FF6B6B', '#FF922B', '#FCC419', '#51CF66', '#4DABF7', '#9775FA', '#F06595'];
+const HEAVY = [['🐘', '🐭'], ['🍉', '🍒'], ['🚚', '🚲'], ['🐻', '🐦'], ['🎃', '🍓'], ['🐄', '🐔'], ['🪨', '🪶']];
+const naap = () => rounds(() => {
+  const L = DL(); const kind = ['long', 'tall', 'heavy'][rnd(3)]; const n = L >= 2 ? 3 : 2;
+  if (kind === 'long') {
+    const lens = sample([30, 45, 60, 75, 95], n); const wantLong = Math.random() < 0.6; const ok = wantLong ? Math.max(...lens) : Math.min(...lens); const q = wantLong ? UI.longQ : UI.shortQ; const cols = sample(RIB, n);
+    return { prompt: '', text: u(q), speak: () => sayQ(uv(q)), rows: true, opts: lens.map((l, i) => ({ k: String(l), html: `<span class="krib" style="width:${l}%;--rc:${cols[i]}"><i>🐛</i></span>` })), ok: String(ok) };
+  }
+  if (kind === 'tall') {
+    const hs = sample([2, 3, 4, 5, 6], n); const ok = Math.max(...hs); const cols = sample(RIB, n);
+    return { prompt: '', text: u(UI.tallQ), speak: () => sayQ(uv(UI.tallQ)), opts: hs.map((h, i) => ({ k: String(h), html: `<span class="ktower">${Array(h).fill(`<i style="background:${cols[i]}"></i>`).join('')}</span>` })), ok: String(ok) };
+  }
+  let a, b; if (L >= 2) { const f = sample(itemsOf('fruits', true), 1)[0].e; const x = 1 + rnd(2), y = x + 1 + rnd(2); a = f.repeat(y); b = f.repeat(x); } else [a, b] = HEAVY[rnd(HEAVY.length)];
+  const heavyLeft = Math.random() < 0.5; const left = heavyLeft ? a : b, right = heavyLeft ? b : a; const wantHeavy = Math.random() < 0.65; const q = wantHeavy ? UI.heavyQ : UI.lightQ;
+  const tilt = heavyLeft ? -12 : 12;
+  const pan = (x, s) => `<g transform="translate(${x} ${s})"><path d="M-38 0 h76 l-10 16 h-56 z" fill="#FFD8A8" stroke="#8B5E34" stroke-width="2.5"/><text y="-8" text-anchor="middle" font-size="${left.length > 3 ? 20 : 30}">${x < 100 ? left : right}</text></g>`;
+  const dy = (s) => Math.sin(tilt * Math.PI / 180) * 70 * s;
+  const prompt = `<svg class="kscale" viewBox="0 0 200 150"><path d="M100 140 v-92" stroke="#8B5E34" stroke-width="6" stroke-linecap="round"/><path d="M70 140 h60" stroke="#8B5E34" stroke-width="8" stroke-linecap="round"/>
+    <line x1="30" y1="${48 - dy(1)}" x2="170" y2="${48 + dy(1)}" stroke="#8B5E34" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="48" r="6" fill="#FF922B"/>
+    ${pan(30, 88 - dy(1))}${pan(170, 88 + dy(1))}<line x1="30" y1="${48 - dy(1)}" x2="30" y2="${88 - dy(1)}" stroke="#8B5E34" stroke-width="1.5"/><line x1="170" y1="${48 + dy(1)}" x2="170" y2="${88 + dy(1)}" stroke="#8B5E34" stroke-width="1.5"/></svg>`;
+  const ok = wantHeavy ? a : b;
+  return { prompt, text: u(q), speak: () => sayQ(uv(q)), opts: [left, right].map((x) => ({ k: x, html: `<span class="kem${x.length > 3 ? ' sm' : ''}">${x}</span>` })), ok };
+});
+
+// ---------------- Likho: trace a letter with a finger (it checks you went over most of the letter and stayed on it)
+const LSETS = { hindi: ['hindi-varnamala', 'hi'], abc: ['abc', 'en'], bangla: ['bangla-bornomala', 'bn'], ginti: ['ginti', null] };
+const letters = () => {
+  const [slug, l] = LSETS[game]; const its = setOf(slug).items.map((it) => Object.assign({ set: slug }, it));
+  if (!l) return its.slice(0, DL() >= 2 ? 20 : 10).map((it) => ({ ch: A.lang() === 'bn' ? (it.bn.e || BN(it.e)) : it.e, it }));
+  return its.map((it) => ({ ch: it[l].big, it }));
+};
+const likho = () => { st = { n: 0, N: 5, list: letters(), miss: 0, streak: 0 }; const P = A.store.get('nt-likho', {}); st.i = (P[game] || 0) % st.list.length; traceOne(); };
+const traceOne = () => {
+  const L = st.list[st.i]; st.cur = L; st.ok = false;
+  const q = game === 'ginti' ? UI.wQn : UI.wQ;
+  box().innerHTML = `${head()}<button class="qhear" data-k="say">${esc(u(q))}</button>
+    <div class="ktrace"><canvas id="tguide"></canvas><canvas id="tink"></canvas></div>
+    <div class="wnav"><button class="btn ghost" data-k="wipe">${esc(u(UI.wipe))}</button><button class="btn ghost" data-k="hearL">🔊 ${esc(L.ch)}</button><button class="btn ghost" data-k="skipL">${esc(u(UI.skip))}</button></div>`;
+  const fam = '"Baloo 2","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif';
+  const ready = document.fonts && document.fonts.load ? document.fonts.load(`800 200px ${fam}`, L.ch).catch(() => null) : Promise.resolve();
+  ready.then(() => { if (st.cur === L) setupTrace(L, fam); });
+  later(() => sayItem(L.it), 300);
+};
+const setupTrace = (L, fam) => {
+  const gc = document.getElementById('tguide'); const ic = document.getElementById('tink'); if (!gc) return;
+  const r = gc.getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio || 1, 2); const W = r.width * dpr, H = r.height * dpr;
+  [gc, ic].forEach((c) => { c.width = W; c.height = H; });
+  // the letter: as big as fits
+  const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d');
+  let fs = H * 0.78; o.font = `800 ${fs}px ${fam}`; const mw = o.measureText(L.ch).width; if (mw > W * 0.86) fs *= (W * 0.86) / mw;
+  const font = `800 ${fs}px ${fam}`; const lay = (g) => { g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; };
+  const g = gc.getContext('2d'); lay(g);
+  g.fillStyle = '#FFE3BF'; g.fillText(L.ch, W / 2, H * 0.53);
+  g.setLineDash([3 * dpr, 6 * dpr]); g.lineWidth = 2.5 * dpr; g.strokeStyle = '#E0A458'; g.strokeText(L.ch, W / 2, H * 0.53);
+  // sample points of the letter, and a fattened copy to see if ink stayed on it
+  lay(o); o.fillStyle = '#000'; o.fillText(L.ch, W / 2, H * 0.53); const lp = o.getImageData(0, 0, W, H).data;
+  const fat = document.createElement('canvas'); fat.width = W; fat.height = H; const f = fat.getContext('2d'); lay(f); f.fillStyle = f.strokeStyle = '#000'; f.lineWidth = 34 * dpr; f.lineJoin = 'round'; f.fillText(L.ch, W / 2, H * 0.53); f.strokeText(L.ch, W / 2, H * 0.53); const fp = f.getImageData(0, 0, W, H).data;
+  const S = Math.round(7 * dpr); const pts = []; for (let y = 0; y < H; y += S) for (let x = 0; x < W; x += S) if (lp[(y * W + x) * 4 + 3] > 128) pts.push(y * W + x);
+  const ink = ic.getContext('2d'); ink.lineCap = 'round'; ink.lineJoin = 'round'; ink.lineWidth = Math.max(22 * dpr, fs * 0.13); ink.strokeStyle = '#FF922B';
+  let last = null;
+  const pos = (e) => { const b = ic.getBoundingClientRect(); return [(e.clientX - b.left) * dpr, (e.clientY - b.top) * dpr]; };
+  ic.onpointerdown = (e) => { if (st.ok) return; ic.setPointerCapture(e.pointerId); last = pos(e); ink.beginPath(); ink.arc(last[0], last[1], ink.lineWidth / 2, 0, 7); ink.fillStyle = ink.strokeStyle; ink.fill(); };
+  ic.onpointermove = (e) => { if (!last) return; const p = pos(e); ink.beginPath(); ink.moveTo(last[0], last[1]); ink.lineTo(p[0], p[1]); ink.stroke(); last = p; };
+  ic.onpointerup = ic.onpointercancel = () => { if (!last) return; last = null; check(); };
+  const check = () => {
+    const id = ink.getImageData(0, 0, W, H).data;
+    const hit = pts.filter((p) => id[p * 4 + 3] > 0).length / (pts.length || 1);
+    let inkN = 0, out = 0; for (let y = 0; y < H; y += S) for (let x = 0; x < W; x += S) { const p = y * W + x; if (id[p * 4 + 3] > 0) { inkN++; if (fp[p * 4 + 3] < 50) out++; } }
+    const need = [0.55, 0.65, 0.75, 0.8][DL()];
+    if (hit >= need && out / (inkN || 1) < 0.3) { done(); return; }
+    if (out / (inkN || 1) >= 0.3 && inkN > 40) { st.miss++; A.toast(u(UI.wOut)); if (st.miss === 2) { sayQ(uv(UI.wOut)); nudge(-1); } }
+    else if (hit > need * 0.5) A.toast(u(UI.wMore));
+  };
+  const done = () => {
+    st.ok = true; ink.globalCompositeOperation = 'source-in'; ink.fillStyle = '#51CF66'; ink.fillRect(0, 0, W, H); ink.globalCompositeOperation = 'source-over';
+    A.chime(); A.toast(u(UI.right)); A.taaraFace(document.getElementById('qtaara'), 'laugh'); later(() => sayItem(L.it), 250);
+    if (st.miss === 0 && ++st.streak >= 3) { st.streak = 0; nudge(1); }
+    const P = A.store.get('nt-likho', {}); P[game] = st.i + 1; A.store.set('nt-likho', P);
+    later(() => { st.n++; st.i = (st.i + 1) % st.list.length; st.miss = 0; if (st.n < st.N) traceOne(); else finish(); }, 1900);
+  };
+  st.wipe = () => { ink.clearRect(0, 0, W, H); };
+};
+
+// ---------------- Inaam: certificate (name, stars, a level that grows with the stars; save it as a picture)
+const LEVELS = [[0, L4('नन्हा तारा', 'Little Star', 'Nanha Taara', 'ছোট্ট তারা'), '⭐'], [25, L4('चमकता तारा', 'Shining Star', 'Chamakta Taara', 'ঝলমলে তারা'), '🌟'], [75, L4('सुपर तारा', 'Super Star', 'Super Taara', 'সুপার তারা'), '💫'], [150, L4('चाँद सितारा', 'Moon Star', 'Chaand Sitaara', 'চাঁদ তারা'), '🌙'], [300, L4('सूरज सितारा', 'Sun Star', 'Sooraj Sitaara', 'সূর্য তারা'), '☀️']];
+const CT = {
+  title: L4('शाबाशी पत्र', 'Certificate of Stars', 'Shaabaashi Patra', 'সাবাশি পত্র'),
+  to: L4('यह शाबाशी पत्र मिला है', 'This certificate goes to', 'Yeh shaabaashi patra mila hai', 'এই সাবাশি পত্র পেল'),
+  kid: L4('हमारे नन्हे तारे', 'our little star', 'Hamaare nanhe taare', 'আমাদের ছোট্ট তারা'),
+  for: [(n) => `${n} तारे जीतने के लिए!`, (n) => `for winning ${n} stars!`, (n) => `${n} taare jeetne ke liye!`, (n) => `${BN(n)}টা তারা জেতার জন্য!`],
+  from: L4('— तारा और NextGrade टीम', '— Taara and the NextGrade team', '— Taara aur NextGrade team', '— তারা আর NextGrade টিম'),
+  next: [(n, l) => `और ${n} तारे जीतो, फिर "${l}" बनोगे!`, (n, l) => `Win ${n} more stars to become "${l}"!`, (n, l) => `Aur ${n} taare jeeto, phir "${l}" banoge!`, (n, l) => `আর ${BN(n)}টা তারা জেতো, তাহলে "${l}" হবে!`],
+  top: L4('तुम सबसे ऊँचे स्तर पर हो! ☀️', 'You are at the top level! ☀️', 'Tum sabse oonche star par ho! ☀️', 'তুমি সবচেয়ে উঁচু ধাপে! ☀️'),
+  save: L4('💾 सेव करो / भेजो', '💾 Save / share', '💾 Save karo / bhejo', '💾 সেভ / পাঠাও'),
+  saved: L4('सेव हो गया ✓', 'Saved ✓', 'Save ho gaya ✓', 'সেভ হয়েছে ✓'),
+};
+const certificate = () => {
+  const s = A.store.get('nt-stars', { total: 0 }); const total = s.total || 0; const p = A.profile() || {};
+  let li = 0; LEVELS.forEach((l, i) => { if (total >= l[0]) li = i; }); const lv = LEVELS[li]; const nx = LEVELS[li + 1];
+  box().innerHTML = `<div class="kcert"><img id="kcimg" alt="${esc(u(CT.title))}"></div><p class="sub">${esc(nx ? CT.next[LI()](nx[0] - total, u(nx[1])) : u(CT.top))}</p><div class="wnav"><button class="btn" data-k="savecert">${esc(u(CT.save))}</button></div>`;
+  const W = 1080, H = 1440; const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const fam = '"Baloo 2","Noto Sans Devanagari","Noto Sans Bengali",sans-serif';
+  const draw = (taara) => {
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#FFF3D6'); gr.addColorStop(1, '#FFE3EC'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#FF922B'; g.lineWidth = 18; g.beginPath(); g.roundRect(40, 40, W - 80, H - 80, 60); g.stroke();
+    g.strokeStyle = '#FCC419'; g.lineWidth = 6; g.setLineDash([4, 22]); g.lineCap = 'round'; g.beginPath(); g.roundRect(78, 78, W - 156, H - 156, 44); g.stroke(); g.setLineDash([]);
+    g.font = '64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    [[150, 160], [930, 160], [150, 1280], [930, 1280]].forEach(([x, y], i) => g.fillText(['⭐', '🌟', '✨', '💫'][i], x, y));
+    g.fillStyle = '#E8590C'; g.font = `800 92px ${fam}`; g.fillText(u(CT.title), W / 2, 210);
+    if (taara) g.drawImage(taara, W / 2 - 170, 290, 340, 340);
+    g.fillStyle = '#7A6650'; g.font = `700 44px ${fam}`; g.fillText(u(CT.to), W / 2, 700);
+    const name = p.name || u(CT.kid); let fs = 120; g.font = `800 ${fs}px ${fam}`; while (g.measureText(name).width > W - 240 && fs > 50) { fs -= 6; g.font = `800 ${fs}px ${fam}`; }
+    g.fillStyle = '#3B2A1A'; g.fillText(name, W / 2, 820);
+    g.strokeStyle = '#FFC078'; g.lineWidth = 5; g.beginPath(); g.moveTo(220, 900); g.lineTo(W - 220, 900); g.stroke();
+    g.fillStyle = '#4A3826'; g.font = `700 52px ${fam}`; g.fillText(CT.for[LI()](total), W / 2, 980);
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(W / 2 - 300, 1050, 600, 120, 60); g.fill(); g.strokeStyle = '#FF922B'; g.lineWidth = 6; g.stroke();
+    g.fillStyle = '#E8590C'; g.font = `800 58px ${fam}`; g.fillText(`${lv[2]} ${u(lv[1])}`, W / 2, 1112);
+    const d = new Date(); g.fillStyle = '#7A6650'; g.font = `600 36px ${fam}`; g.fillText(`${u(CT.from)} · ${d.toLocaleDateString(A.lang() === 'bn' ? 'bn-IN' : A.lang() === 'en' ? 'en-GB' : 'hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`, W / 2, 1240);
+    g.font = `700 30px ${fam}`; g.fillText('⭐ Nanhe Taare · nanhe-taare.nextgrade.in', W / 2, 1330);
+    const im = document.getElementById('kcimg'); if (im) im.src = c.toDataURL('image/png');
+    st.cert = c;
+  };
+  const t = new Image(); t.onload = () => draw(t); t.onerror = () => draw(null); t.src = 'img/taara/taara-jump.svg';
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (st.cert) draw(t.complete ? t : null); });
+  st = { cert: null };
+  later(() => sayQ(`${uv(CT.to)} ${p.name || uv(CT.kid)}. ${CT.for[VI()](total)}`), 400);
+};
+const saveCert = () => {
+  if (!st.cert) return;
+  st.cert.toBlob((blob) => {
+    const name = 'nanhe-taare-certificate.png'; const file = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); A.toast(u(CT.saved));
+  }, 'image/png');
+};
+
+// ---------------- Sangeet: bansuri (flute) and the animal band. Sounds are made right here (Web Audio), no files.
+const audio = () => { if (!A.settings().sound) return null; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; } catch (e) { return null; } };
+const note = (f, d = 0.5, type = 'triangle', vol = 0.2, when = 0) => {
+  const c = audio(); if (!c) return; const t = c.currentTime + when; const o = c.createOscillator(); const g = c.createGain();
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+};
+const noise = (d, fType, fFreq, vol) => {
+  const c = audio(); if (!c) return; const n = Math.floor(c.sampleRate * d); const buf = c.createBuffer(1, n, c.sampleRate); const ch = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+  const src = c.createBufferSource(); src.buffer = buf; const f = c.createBiquadFilter(); f.type = fType; f.frequency.value = fFreq; const g = c.createGain(); g.gain.value = vol;
+  src.connect(f).connect(g).connect(c.destination); src.start();
+};
+const thump = (f0, f1, d, vol = 0.6) => {
+  const c = audio(); if (!c) return; const t = c.currentTime; const o = c.createOscillator(); const g = c.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+};
+let taps = 0, starGiven = false;
+const giveToyStar = () => { if (starGiven) return; starGiven = true; const P = A.store.get('nt-khel', {}); P[game] = (P[game] || 0) + 1; A.store.set('nt-khel', P); A.addStar(1); A.chime(); A.toast(u(UI.music)); };
+// flute: one breathy voice that follows the finger
+const HOLES = [['सा', 'Sa', 523.25], ['रे', 'Re', 587.33], ['ग', 'Ga', 659.25], ['प', 'Pa', 783.99], ['ध', 'Dha', 880.0], ['सां', 'Saa', 1046.5]];
+const holeName = (i) => (A.lang() === 'bn' ? ['সা', 'রে', 'গা', 'পা', 'ধা', 'র্সা'][i] : A.lang() === 'hi' ? HOLES[i][0] : HOLES[i][1]);
+let fl = null;
+const fluteOn = (f) => {
+  const c = audio(); if (!c) return;
+  if (!fl) {
+    const o = c.createOscillator(); o.type = 'sine'; const g = c.createGain(); g.gain.value = 0.0001;
+    const lfo = c.createOscillator(); lfo.frequency.value = 5.2; const lg = c.createGain(); lg.gain.value = 6; lfo.connect(lg).connect(o.frequency);
+    const o2 = c.createOscillator(); o2.type = 'triangle'; const g2 = c.createGain(); g2.gain.value = 0.25; o2.connect(g2).connect(g);
+    o.connect(g).connect(c.destination); o.start(); o2.start(); lfo.start(); fl = { o, o2, g, lfo };
+  }
+  const t = c.currentTime; fl.o.frequency.setTargetAtTime(f, t, 0.03); fl.o2.frequency.setTargetAtTime(f * 2, t, 0.03); fl.g.gain.cancelScheduledValues(t); fl.g.gain.setTargetAtTime(0.22, t, 0.04);
+  noise(0.12, 'bandpass', f * 2, 0.08);
+};
+const fluteOff = () => { if (!fl || !ctx) return; const t = ctx.currentTime; fl.g.gain.cancelScheduledValues(t); fl.g.gain.setTargetAtTime(0.0001, t, 0.06); };
+const fluteKill = () => { if (fl) { try { fl.o.stop(); fl.o2.stop(); fl.lfo.stop(); } catch (e) { /* stopped */ } fl = null; } };
+const bansuri = () => {
+  box().innerHTML = `<p class="sub">${esc(u(UI.fluteHint))}</p>
+    <div class="kflute" id="kflute"><span class="kfend"></span>${HOLES.map((h, i) => `<button class="khole" data-hole="${i}"><i></i><b>${esc(holeName(i))}</b></button>`).join('')}<span class="kfend r"></span></div>
+    <div class="kfbird" aria-hidden="true">🦚</div><div class="wnav"><button class="btn" data-k="fdemo">${esc(u(UI.demo))}</button></div>`;
+  const F = document.getElementById('kflute'); let cur = -1;
+  const holeAt = (e) => { const el = document.elementFromPoint(e.clientX, e.clientY); const h = el && el.closest('.khole'); return h ? +h.dataset.hole : -1; };
+  const set = (i) => { if (i === cur) return; document.querySelectorAll('.khole').forEach((b, x) => b.classList.toggle('on', x === i)); cur = i; if (i >= 0) { fluteOn(HOLES[i][2]); if (++taps >= 20) giveToyStar(); } else fluteOff(); };
+  F.onpointerdown = (e) => { e.preventDefault(); F.setPointerCapture(e.pointerId); set(holeAt(e)); };
+  F.onpointermove = (e) => { if (cur >= 0 || e.buttons) set(holeAt(e)); };
+  F.onpointerup = F.onpointercancel = () => set(-1);
+};
+// our own little tune: Sa Re Ga · Ga Pa Ga Re · Sa Re Ga Re Sa
+const FDEMO = [[0, 1], [1, 1], [2, 2], [-1, 1], [2, 1], [3, 1], [2, 1], [1, 2], [-1, 1], [0, 1], [1, 1], [2, 1], [1, 1], [0, 3]];
+const fluteDemo = () => {
+  timers.forEach(clearTimeout); timers = []; let t = 0;
+  FDEMO.forEach(([h, len]) => { const at = t; later(() => { document.querySelectorAll('.khole').forEach((b, x) => b.classList.toggle('on', x === h)); if (h >= 0) fluteOn(HOLES[h][2]); else fluteOff(); }, at); t += len * 330; later(fluteOff, t - 40); });
+  later(() => document.querySelectorAll('.khole').forEach((b) => b.classList.remove('on')), t);
+};
+// animal band: each animal plays its own part on a shared beat; tap to start or stop it
+const BAND = [
+  ['🐮', L4('ढोल', 'Drum', 'Dhol', 'ঢোল'), (s) => { if (s % 4 === 0) thump(140, 45, 0.45, 0.8); }, '#FF6B6B'],
+  ['🐶', L4('ताली', 'Claps', 'Taali', 'তালি'), (s) => { if (s % 8 === 4) noise(0.14, 'bandpass', 1500, 1.1); }, '#FF922B'],
+  ['🐸', L4('झुनझुना', 'Shaker', 'Jhunjhuna', 'ঝুমঝুমি'), (s) => { if (s % 2 === 0) noise(0.07, 'highpass', 6000, s % 4 === 2 ? 0.5 : 0.25); }, '#51CF66'],
+  ['🐘', L4('बाजा', 'Tuba', 'Baaja', 'বাজনা'), (s) => { const B = [130.81, 0, 0, 0, 98, 0, 0, 0, 110, 0, 0, 0, 98, 0, 116.54, 0]; if (B[s]) note(B[s], 0.35, 'square', 0.07); }, '#4DABF7'],
+  ['🐱', L4('घंटी', 'Bells', 'Ghanti', 'ঘণ্টা'), (s) => { const M = [784, 0, 659, 0, 784, 0, 880, 0, 784, 0, 659, 0, 587, 0, 523, 0]; if (M[s]) { note(M[s], 0.5, 'sine', 0.12); note(M[s] * 2, 0.3, 'sine', 0.03); } }, '#FCC419'],
+  ['🐦', L4('सीटी', 'Whistle', 'Seeti', 'বাঁশি'), (s) => { const M = [0, 0, 1047, 1175, 0, 0, 1319, 0, 0, 0, 1175, 1047, 0, 0, 880, 0]; if (M[s]) note(M[s], 0.18, 'sine', 0.09); }, '#9775FA'],
+];
+const band = () => {
+  st = { on: new Set(), s: 0, beats: 0 };
+  box().innerHTML = `<p class="sub">${esc(u(UI.bandHint))}</p><div class="kband">${BAND.map((b, i) => `<button class="kani" data-ani="${i}" style="--kc:${b[3]}" aria-pressed="false"><span>${b[0]}</span><b>${esc(u(b[1]))}</b></button>`).join('')}</div>
+    <div class="wnav"><button class="btn ghost" data-k="bandstop">${esc(u(UI.stop))}</button></div>`;
+};
+const bandTick = () => {
+  const s = st.s; st.s = (st.s + 1) % 16;
+  st.on.forEach((i) => { BAND[i][2](s); if (s % 2 === 0) { const el = document.querySelector(`.kani[data-ani="${i}"] span`); if (el) { el.classList.remove('bop'); void el.offsetWidth; el.classList.add('bop'); } } });
+  if (st.on.size >= 3 && ++st.beats >= 32) giveToyStar();
+};
+const bandToggle = (i, b) => {
+  audio(); if (st.on.has(i)) st.on.delete(i); else { st.on.add(i); A.say(u(BAND[i][1]), { lang: vlang() }); }
+  b.classList.toggle('on', st.on.has(i)); b.setAttribute('aria-pressed', st.on.has(i));
+  if (st.on.size && !st.iv) { st.iv = setInterval(bandTick, 150); ivals.push(st.iv); }
+  if (!st.on.size && st.iv) { clearInterval(st.iv); st.iv = null; }
+};
+
+// ---------------- screen
+const GAMES = {
+  gayab: () => rounds(gayab), jigsaw, maze, teer: coding, loop: coding, raasta: coding, galti: coding,
+  ghadi, sikke, naap, hindi: likho, abc: likho, bangla: likho, ginti: likho, certificate, bansuri, band,
+};
+export const GAME_IDS = Object.keys(GAMES);
+const bar = (title) => `<div class="bar"><button class="round" data-k="up" aria-label="${esc(u(UI.back))}">⬅️</button><h1>${esc(title)}</h1><button class="round" data-k="say" aria-label="${esc(u(UI.listen))}">🔊</button></div>`;
+const finish = (title) => {
+  const P = A.store.get('nt-khel', {}); P[game] = (P[game] || 0) + 1; A.store.set('nt-khel', P);
+  A.addStar(1);
+  const b = document.getElementById('kdone');
+  b.innerHTML = `<div class="donebox"><div class="burst">${['⭐', '✨', '🌟', '💛', '⭐', '✨', '🎉', '🌟'].map((e, i) => `<i style="--a:${i * 45}deg">${e}</i>`).join('')}</div>
+    <img class="doneTaara" src="img/taara/taara-jump.svg" alt=""><h2>${esc(title || u(UI.done))}</h2><p class="plus">+1 ⭐</p>
+    <div class="wnav"><button class="btn" data-k="again">${esc(u(UI.again))}</button><button class="btn ghost" data-k="up">${esc(u(UI.more))}</button></div></div>`;
+  b.hidden = false; A.chime(); sayQ(title || uv(UI.done));
+};
+const start = () => { document.getElementById('kdone').hidden = true; taps = 0; starGiven = false; GAMES[game](); };
+export const unmount = () => { timers.forEach(clearTimeout); timers = []; ivals.forEach(clearInterval); ivals = []; fluteKill(); if (clip) { clip.pause(); clip = null; } if (A) A.stopSay(); };
+export const mount = (api, el, sec, g, title) => {
+  A = api; unmount(); root = el; section = sec; game = g;
+  if (!GAMES[g]) { location.replace(`#${sec}`); return; }
+  el.innerHTML = `${bar(title)}<div id="kbox"><p class="sub" style="margin-top:60px">⏳</p></div><div class="done" id="kdone" hidden></div>`;
+  A.loadSeekho().then((d) => { D = d; if (root === el && el.isConnected) start(); }).catch(() => { el.querySelector('#kbox').innerHTML = '<p class="sub" style="margin-top:60px">📶</p>'; });
+  el.onclick = (ev) => {
+    const t = ev.target.closest('button, .cc'); if (!t) return;
+    const d = t.dataset;
+    if (d.cell != null) { pathTap(+d.cell); return; }
+    if (d.pc != null) { tapPiece(+d.pc); return; }
+    if (d.cb) { codeBtn(d.cb); return; }
+    if (d.b != null) { fixBlock(+d.b); return; }
+    if (d.ani != null) { bandToggle(+d.ani, t); return; }
+    if (d.hole != null) return;
+    A.pop();
+    if (d.o != null) { answer(t, d.o); return; }
+    if (d.k === 'up') { unmount(); A.up(section); return; }
+    if (d.k === 'again') { start(); return; }
+    if (d.k === 'wipe') { if (st.wipe) st.wipe(); return; }
+    if (d.k === 'hearL') { if (st.cur) sayItem(st.cur.it); return; }
+    if (d.k === 'skipL') { st.i = (st.i + 1) % st.list.length; traceOne(); return; }
+    if (d.k === 'savecert') { (A.gate || ((f) => f()))(saveCert); return; }
+    if (d.k === 'fdemo') { fluteDemo(); return; }
+    if (d.k === 'bandstop') { st.on.clear(); document.querySelectorAll('.kani').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); if (st.iv) { clearInterval(st.iv); st.iv = null; } return; }
+    if (d.k === 'say') {
+      if (st.R) st.R.speak();
+      else if (st.cur) sayItem(st.cur.it);
+      else { const s = document.querySelector('#kbox .qhear, #kbox .sub'); if (s) sayQ(s.textContent.replace(/[👆🔴▶💛⭐🪨🔁]/gu, '')); }
+    }
+  };
+};
