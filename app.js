@@ -139,6 +139,8 @@
     foot1: ['नन्हे तारों के लिए खेल-खेल में सीखना ⭐', 'Learning through play for little stars ⭐', 'Nanhe taaron ke liye khel-khel mein seekhna ⭐', 'ছোট্ট তারাদের জন্য খেলতে খেলতে শেখা ⭐'],
     foot2: ['फ़्री · लॉग-इन ज़रूरी नहीं · बिना विज्ञापन · ऑफ़लाइन भी', 'Free · no login needed · no ads · works offline', 'Free · login zaroori nahi · bina ad · offline bhi', 'ফ্রি · লগ-ইন লাগে না · বিজ্ঞাপন নেই · অফলাইনেও'],
     hTitle: ['हिंदी सीखो', 'Learn Hindi', 'Hindi seekho', 'হিন্দি শেখো'],
+    bTitle: ['बांग्ला सीखो', 'Learn Bangla', 'Bangla seekho', 'বাংলা শেখো'],
+    eTitle: ['अंग्रेज़ी पढ़ो', 'Read English', 'English padho', 'ইংরেজি পড়ো'],
     hBanner: ['अक्षर से शब्द तक, एक-एक कदम', 'Letters to words, one step at a time', 'Akshar se shabd tak, ek-ek kadam', 'অক্ষর থেকে শব্দ, এক পা এক পা করে'],
     hPick: ['एक पाठ चुनो', 'Pick a lesson', 'Ek paath chuno', 'একটা পাঠ বাছো'],
     hNextUp: ['अगला', 'Next', 'Agla', 'পরের'],
@@ -184,9 +186,9 @@
       ['🌧️', N('बारिश का दिन', 'Rainy day', 'Baarish ka din', 'বৃষ্টির দিন'), '', 'yatra/baarish'], ['❄️', N('बर्फ़ में दिवाली', 'Diwali in the snow', 'Barf mein Diwali', 'বরফে দিওয়ালি'), '', 'yatra/barf'],
       ['🌊', N('समुद्र किनारे', 'At the seaside', 'Samundar kinare', 'সমুদ্রের ধারে'), '', 'yatra/samundar'], ['🌳', N('जंगल सफ़ारी', 'Jungle safari', 'Jungle safari', 'জঙ্গল সাফারি'), '', 'yatra/jungle']] },
     { id: 'bhasha', e: '🗣️', c: 4, n: N('भाषाएँ', 'Languages', 'Bhashayein', 'ভাষা'), s: N('अपनी और नई भाषाएँ', 'Home and new languages', 'Apni aur nayi bhashayein', 'নিজের আর নতুন ভাষা'), items: [ // 4th field = live route
-      ['अ', N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), '', 'hindi'], ['অ', N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা')], ['ا ب', N('उर्दू', 'Urdu', 'Urdu', 'উর্দু')],
+      ['अ', N('हिंदी', 'Hindi', 'Hindi', 'হিন্দি'), '', 'hindi'], ['অ', N('बांग्ला', 'Bangla', 'Bangla', 'বাংলা'), '', 'bangla'], ['ا ب', N('उर्दू', 'Urdu', 'Urdu', 'উর্দু')],
       ['ਪ', N('पंजाबी', 'Punjabi', 'Punjabi', 'পাঞ্জাবি')], ['த', N('तमिल', 'Tamil', 'Tamil', 'তামিল')], ['ગ', N('गुजराती', 'Gujarati', 'Gujarati', 'গুজরাটি')],
-      ['తె', N('तेलुगु', 'Telugu', 'Telugu', 'তেলুগু')], ['മ', N('मलयालम', 'Malayalam', 'Malayalam', 'মালয়ালম')], ['Ab', N('अंग्रेज़ी ध्वनियाँ', 'English phonics', 'English phonics', 'ইংরেজি ফোনিক্স')],
+      ['తె', N('तेलुगु', 'Telugu', 'Telugu', 'তেলুগু')], ['മ', N('मलयालम', 'Malayalam', 'Malayalam', 'মালয়ালম')], ['Ab', N('अंग्रेज़ी पढ़ो (फ़ोनिक्स)', 'English phonics', 'English padho (phonics)', 'ইংরেজি পড়ো (ফোনিক্স)'), '', 'english'],
       ['Ñ', N('स्पेनिश', 'Spanish', 'Spanish', 'স্প্যানিশ')], ['Ç', N('फ़्रेंच', 'French', 'French', 'ফরাসি')], ['ع', N('अरबी', 'Arabic', 'Arabi', 'আরবি')],
       ['中', N('चीनी', 'Chinese', 'Chinese', 'চীনা')], ['🤟', N('इशारों की भाषा', 'Sign language', 'Isharon ki bhasha', 'ইশারা ভাষা')]] },
     { id: 'ganit', e: '➕', c: 0, n: N('गणित', 'Maths', 'Ganit', 'অঙ্ক'), s: N('जोड़ो · पैटर्न · घड़ी', 'Add · patterns · clock', 'Jodo · pattern · ghadi', 'যোগ · নকশা · ঘড়ি'), items: [
@@ -626,28 +628,31 @@
   // Taara's faces (img/taara, scripts/gen-taara.mjs): show one for a moment, then back to happy. Errors get 'curious', never 'sad' (plan §17.3.5).
   const taaraFace = (img, face, ms = 0) => { if (!img) return; img.src = `img/taara/taara-${face}.svg`; clearTimeout(img._t); if (ms) img._t = setTimeout(() => { img.src = 'img/taara/taara-happy.svg'; }, ms); };
   // ---- Learn Hindi track (data/hindi.json, recorded Hindi voice in audio/hi): lesson cards → "listen and pick" quiz
-  let HINDI = null; let les = null; let hclip = null;
-  const hprog = () => store.get('nt-hindi', {});
-  const hindiDone = () => Object.keys(hprog()).length;
-  const loadHindi = () => HINDI ? Promise.resolve(HINDI) : fetch('data/hindi.json').then((r) => r.json()).then((j) => (HINDI = j));
+  // the same lesson player also runs the Bangla track (data/bangla.json) and English word families (data/english.json)
+  const TRACKS = { hindi: { key: 'nt-hindi', title: 'hTitle' }, bangla: { key: 'nt-bangla', title: 'bTitle' }, english: { key: 'nt-english', title: 'eTitle' } };
+  const TR = () => (TRACKS[route()] ? route() : 'hindi');
+  const TRC = {}; let les = null; let hclip = null;
+  const hprog = () => store.get(TRACKS[TR()].key, {});
+  const hindiDone = () => Object.keys(store.get('nt-hindi', {})).length;
+  const loadHindi = () => { const k = TR(); return TRC[k] ? Promise.resolve(TRC[k]) : fetch(`data/${k}.json?v=1`).then((r) => r.json()).then((j) => (TRC[k] = j)); };
   const stopLesson = () => { les = null; if (hclip) { hclip.pause(); hclip = null; } };
-  const hplay = (c) => { if (!settings().sound || !c) return; if (hclip) hclip.pause(); try { speechSynthesis.cancel(); } catch (e) { /* none */ } hclip = new Audio(c.a); hclip.play().catch(() => say(c.s)); };
-  const mean = (c) => (lang === 'bn' ? c.m.bn : c.m.en);
+  const hplay = (c) => { if (!settings().sound || !c) return; if (hclip) hclip.pause(); try { speechSynthesis.cancel(); } catch (e) { /* none */ } if (!c.a) { say(c.s, { lang: c.vl || 'hi' }); return; } hclip = new Audio(c.a); hclip.play().catch(() => say(c.s, { lang: c.vl || 'hi' })); };
+  const mean = (c) => c.m[lang] || (lang === 'bn' ? c.m.bn : c.m.en) || c.m.en;
   const renderHindiHub = () => {
-    $app.innerHTML = `${secHead(t('hTitle'))}<p class="sub">${esc(t('hPick'))}</p><div class="lessons" id="lessons"><p class="sub">⏳</p></div>${footNote()}`;
+    $app.innerHTML = `${secHead(t(TRACKS[TR()].title))}<p class="sub">${esc(t('hPick'))}</p><div class="lessons" id="lessons"><p class="sub">⏳</p></div>${footNote()}`;
     loadHindi().then((all) => {
-      if (route() !== 'hindi' || subRoute()) return;
+      if (!TRACKS[route()] || subRoute()) return;
       const pr = hprog(); const nextI = all.findIndex((l) => !pr[l.id]);
       document.getElementById('lessons').innerHTML = all.map((l, i) => `<button class="lesson c${i % 6}${pr[l.id] ? ' done' : ''}${i === nextI ? ' next' : ''}" data-hl="${l.id}">
         <span class="ln">${i + 1}</span><span class="le${isEmoji(l.e) ? '' : ' txt'}" aria-hidden="true">${esc(l.e)}</span><span class="lt"><b>${esc(l.name[lang])}</b><small>${l.cards.length} ${esc(t('hCards'))}${pr[l.id] || i === nextI ? ' · ' : ''}${pr[l.id] ? `${'⭐'.repeat(Math.max(1, Math.round(pr[l.id].best / 2)))}` : i === nextI ? `▶ ${esc(t('hNextUp'))}` : ''}</small></span>${pr[l.id] ? '<span class="lok" aria-hidden="true">✓</span>' : ''}</button>`).join('');
     }).catch(() => { document.getElementById('lessons').innerHTML = `<p class="sub">📶 ${esc(t('offline'))}</p>`; });
   };
   const renderLesson = (id) => {
-    $app.innerHTML = `${bar(t('hTitle'), true)}<div id="hbox"><p class="sub" style="margin-top:40px">⏳</p></div><div id="hnav"></div><div class="done" id="done" hidden></div>`;
+    $app.innerHTML = `${bar(t(TRACKS[TR()].title), true)}<div id="hbox"><p class="sub" style="margin-top:40px">⏳</p></div><div id="hnav"></div><div class="done" id="done" hidden></div>`;
     loadHindi().then((all) => {
       const k = all.findIndex((l) => l.id === id);
-      if (k < 0) { location.replace('#hindi'); return; }
-      if (route() !== 'hindi' || subRoute() !== id) return;
+      if (k < 0) { location.replace(`#${TR()}`); return; }
+      if (!TRACKS[route()] || subRoute() !== id) return;
       les = { l: all[k], k, i: 0, quiz: null }; drawH('');
     });
   };
@@ -688,14 +693,14 @@
     const { l, quiz } = les; const pr = hprog(); const old = pr[l.id];
     const score = Math.round((quiz.right / quiz.order.length) * 10);
     const firstToday = !old || old.d !== today();
-    pr[l.id] = { d: today(), best: Math.max(score, old ? old.best : 0) }; store.set('nt-hindi', pr);
+    pr[l.id] = { d: today(), best: Math.max(score, old ? old.best : 0) }; store.set(TRACKS[TR()].key, pr);
     const plus = firstToday ? (quiz.right === quiz.order.length ? 2 : 1) : 0; if (plus) addStar(plus);
     say(speakText(T.setDoneSay));
     const p = profile() || {}; const box = document.getElementById('done'); box.hidden = false;
     box.innerHTML = `<div class="donebox"><div class="burst" aria-hidden="true">${'⭐🌟✨🎉⭐🌟✨🎈'.match(/\p{Extended_Pictographic}/gu).map((x, j) => `<i style="--a:${j * 45}deg">${x}</i>`).join('')}</div>
       <img class="doneTaara" src="img/taara/taara-jump.svg" alt=""><h2>${esc(t('setDone'))}</h2>${p.name ? `<p class="sub">${esc(p.name)} ${p.av || ''}</p>` : ''}
       <p class="sub">${esc(t('hScore').replace('{k}', quiz.right).replace('{n}', quiz.order.length))}</p>${plus ? `<p class="plus">+${plus} ⭐</p>` : ''}
-      <div class="wnav"><button class="btn ghost" data-hc="again">${esc(t('again'))}</button><button class="btn" data-hc="hub">📚 ${esc(t('hTitle'))}</button></div></div>`;
+      <div class="wnav"><button class="btn ghost" data-hc="again">${esc(t('again'))}</button><button class="btn" data-hc="hub">📚 ${esc(t(TRACKS[TR()].title))}</button></div></div>`;
   };
   const hAct = (a) => {
     if (!les) return;
@@ -704,7 +709,7 @@
     else if (a === 'prev') { if (les.i > 0) { les.i--; drawH('l'); } }
     else if (a === 'qplay' && les.quiz) hplay(les.quiz.order[les.quiz.n]);
     else if (a === 'again') { document.getElementById('done').hidden = true; les.i = 0; les.quiz = null; drawH('r'); }
-    else if (a === 'hub') up('hindi');
+    else if (a === 'hub') up(TR());
   };
 
   // ---- Rang Bharo: tap an area to fill it; every picture remembers its colours on this phone
@@ -838,7 +843,7 @@
   });
 
   // ---- router
-  const ROUTES = ['welcome', 'ghar', 'mummy-papa', 'hindi', ...SCREENS.map((s) => s.id)];
+  const ROUTES = ['welcome', 'ghar', 'mummy-papa', 'hindi', 'bangla', 'english', ...SCREENS.map((s) => s.id)];
   const route = () => { const h = location.hash.slice(1).split('/')[0]; return ROUTES.includes(h) ? h : 'ghar'; };
   const subRoute = () => location.hash.slice(1).split('/')[1] || '';
   const curHash = () => location.hash || '#ghar';
@@ -852,14 +857,14 @@
     if (r !== 'mummy-papa') { unlocked = false; lockQ = null; }
     if (navStack.length && navStack[navStack.length - 1] === curHash()) navStack.pop();
     if (r !== 'seekho' || !subRoute()) stopCard();
-    if (r !== 'hindi' || !subRoute()) stopLesson();
+    if (!TRACKS[r] || !subRoute()) stopLesson();
     if (r !== 'yatra' || !subRoute()) stopTrip();
     if (!GAME_SECS.includes(r) || !subRoute()) stopKhel();
     if (r === 'welcome') renderWelcome();
     else if (r === 'ghar') renderGhar();
     else if (r === 'mummy-papa') renderParents();
     else if (r === 'seekho' && subRoute()) renderCards(subRoute());
-    else if (r === 'hindi') { if (subRoute()) renderLesson(subRoute()); else renderHindiHub(); }
+    else if (TRACKS[r]) { if (subRoute()) renderLesson(subRoute()); else renderHindiHub(); }
     else if (r === 'rang') { if (subRoute()) renderBoard(subRoute()); else renderRangHub(); }
     else if (r === 'yatra' && subRoute()) renderTrip();
     else if (GAME_SECS.includes(r) && subRoute()) renderKhel(r, subRoute());
@@ -916,11 +921,11 @@
     if (d.rt) { rangTool(d.rt); return; }
     if (d.set) { const it = SCREENS[0].items[+d.k]; say(speakText(it[1])); go(`seekho/${d.set}`); return; }
     if (d.card) { cardAct(d.card); return; }
-    if (d.hl) { pop(); go(`hindi/${d.hl}`); return; }
+    if (d.hl) { pop(); go(`${TR()}/${d.hl}`); return; }
     if (d.hc) { hAct(d.hc); return; }
     if (d.hq != null) { answerQ(b, d.hq); return; }
     if (d.act === 'speak' && card) { playCard(); return; }
-    if (d.act === 'speak' && r === 'hindi') { if (les) hAct(les.quiz ? 'qplay' : 'tap'); else say(speakText(T.hTitle)); return; }
+    if (d.act === 'speak' && TRACKS[r]) { if (les) hAct(les.quiz ? 'qplay' : 'tap'); else say(speakText(T[TRACKS[r].title])); return; }
     if (d.act === 'speak' && r === 'rang') { const pc = subRoute() && PICS().find((x) => x[0] === subRoute()); say(pc ? speakText(pc[1]) : speakText(T.rangPick)); return; }
     if (d.act === 'speak') { const s = SCREENS.find((x) => x.id === r); say(s ? `${speakText(s.n)}. ${speakText(s.s)}` : speakText(T.lockTitle)); return; }
     if (d.act === 'taara') { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); taaraFace(b.querySelector('img'), 'laugh', 1400); chime(); say(speakText(T.taaraHi)); return; }
