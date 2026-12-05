@@ -155,12 +155,12 @@
       ['🦜', N('पक्षी', 'Birds', 'Pakshi', 'পাখি'), 'birds'], ['🌸', N('फूल', 'Flowers', 'Phool', 'ফুল'), 'flowers'], ['👀', N('शरीर के अंग', 'Body parts', 'Sharir ke ang', 'শরীরের অঙ্গ'), 'body-parts'],
       ['🚗', N('गाड़ियाँ', 'Vehicles', 'Gaadiyan', 'গাড়ি'), 'vehicles'], ['📅', N('हफ़्ते के दिन', 'Days of the week', 'Hafte ke din', 'সপ্তাহের দিন'), 'week-days'], ['🗓️', N('महीने', 'Months', 'Mahine', 'মাস'), 'months']] },
     { id: 'khelo', e: '🧩', c: 2, n: N('खेलो', 'Play', 'Khelo', 'খেলো'), s: N('सुनो-चुनो · जोड़ी', 'Listen · Match', 'Suno-chuno · Jodi', 'শোনো · জোড়া'), items: [
-      ['👂', N('सुनो और चुनो', 'Listen and pick', 'Suno aur chuno', 'শোনো আর বাছো')], ['🃏', N('जोड़ी मिलाओ', 'Match the pairs', 'Jodi milao', 'জোড়া মেলাও')], ['🏃', N('अक्षर दौड़', 'Letter run', 'Akshar daud', 'অক্ষর দৌড়')],
-      ['🔢', N('गिनो और चुनो', 'Count and pick', 'Gino aur chuno', 'গোনো আর বাছো')], ['🔷', N('आकार मिलाओ', 'Match the shapes', 'Aakaar milao', 'আকার মেলাও')], ['🐭', N('छोटा-बड़ा', 'Big and small', 'Chhota-bada', 'ছোট-বড়')],
+      ['👂', N('सुनो और चुनो', 'Listen and pick', 'Suno aur chuno', 'শোনো আর বাছো'), '', 'khelo/pick'], ['🃏', N('जोड़ी मिलाओ', 'Match the pairs', 'Jodi milao', 'জোড়া মেলাও'), '', 'khelo/pairs'], ['🏃', N('अक्षर दौड़', 'Letter run', 'Akshar daud', 'অক্ষর দৌড়')],
+      ['🔢', N('गिनो और चुनो', 'Count and pick', 'Gino aur chuno', 'গোনো আর বাছো'), '', 'khelo/count'], ['🔷', N('आकार मिलाओ', 'Match the shapes', 'Aakaar milao', 'আকার মেলাও'), '', 'khelo/shapes'], ['🐭', N('छोटा-बड़ा', 'Big and small', 'Chhota-bada', 'ছোট-বড়'), '', 'khelo/bigsmall'],
       ['🙈', N('क्या गायब हुआ?', "What's missing?", 'Kya gaayab hua?', 'কী হারিয়ে গেল?')]] },
     { id: 'likho', e: '✏️', c: 0, n: N('लिखो', 'Write', 'Likho', 'লেখো'), s: N('उंगली से लिखो', 'Write with a finger', 'Ungli se likho', 'আঙুলে লেখো'), items: [
       ['अ', N('हिंदी अक्षर लिखो', 'Write Hindi letters', 'Hindi akshar likho', 'হিন্দি অক্ষর লেখো')], ['A', N('ए बी सी लिखो', 'Write A B C', 'ABC likho', 'A B C লেখো')], ['অ', N('बांग्ला अक्षर लिखो', 'Write Bangla letters', 'Bangla akshar likho', 'বাংলা অক্ষর লেখো')],
-      ['1', N('गिनती लिखो', 'Write numbers', 'Ginti likho', 'সংখ্যা লেখো')], ['🪄', N('जादुई स्लेट', 'Magic slate', 'Jaadui slate', 'জাদু স্লেট')]] },
+      ['1', N('गिनती लिखो', 'Write numbers', 'Ginti likho', 'সংখ্যা লেখো')], ['🪄', N('जादुई स्लेट', 'Magic slate', 'Jaadui slate', 'জাদু স্লেট'), '', 'likho/slate']] },
     { id: 'rang', e: '🖍️', c: 3, custom: true, n: N('रंग भरो', 'Colour', 'Rang Bharo', 'রং করো'), s: N('तस्वीरों में रंग', 'Colour the pictures', 'Tasveeron mein rang', 'ছবিতে রং'), items: [
       ['🐘', N('जानवर', 'Animals', 'Janwar', 'পশু')], ['🚂', N('गाड़ियाँ', 'Vehicles', 'Gaadiyan', 'গাড়ি')], ['🍉', N('फल', 'Fruits', 'Phal', 'ফল')],
       ['🪔', N('दीया', 'Diya lamp', 'Diya', 'প্রদীপ')], ['🌸', N('रंगोली', 'Rangoli', 'Rangoli', 'আলপনা')], ['🌙', N('चाँद-तारा', 'Moon and star', 'Chaand-taara', 'চাঁদ-তারা')],
@@ -170,7 +170,7 @@
     { id: 'kahani', e: '📖', c: 5, n: N('कहानी', 'Stories', 'Kahani', 'গল্প'), s: N('तस्वीरों वाली कहानियाँ', 'Picture stories', 'Tasveeron wali kahaniyan', 'ছবির গল্প'), items: [
       ['📖', N('चित्र कहानियाँ', 'Picture stories', 'Chitra kahaniyan', 'ছবির গল্প')], ['🔊', N('सुनो कहानी', 'Listen to a story', 'Suno kahani', 'গল্প শোনো')], ['🌙', N('सोने से पहले की कहानी', 'Bedtime stories', 'Sone se pehle ki kahani', 'ঘুমের আগের গল্প')], ['🧒', N('मेरे नाम वाली कहानी', 'A story with my name', 'Mere naam wali kahani', 'আমার নামের গল্প')]] },
     { id: 'inaam', e: '🏆', c: 3, n: N('इनाम', 'Prizes', 'Inaam', 'পুরস্কার'), s: N('तारे और स्टिकर', 'Stars and stickers', 'Taare aur sticker', 'তারা আর স্টিকার'), items: [
-      ['🌟', N('स्टिकर एल्बम', 'Sticker album', 'Sticker album', 'স্টিকার অ্যালবাম')], ['📜', N('सर्टिफ़िकेट', 'Certificate', 'Certificate', 'সার্টিফিকেট')]] },
+      ['🌟', N('स्टिकर एल्बम', 'Sticker album', 'Sticker album', 'স্টিকার অ্যালবাম'), '', 'inaam/album'], ['📜', N('सर्टिफ़िकेट', 'Certificate', 'Certificate', 'সার্টিফিকেট')]] },
     // World-wide plan (KIDS-APP-PLAN §10–§12, 2 Dec 2026): new sections, placeholders (🌱) until each is built.
     { id: 'yatra', e: '🧳', c: 1, n: N('तारा की यात्रा', 'Taara’s Trips', 'Taara ki Yatra', 'তারার ভ্রমণ'), s: N('हर महीने नई सैर', 'A new trip every month', 'Har mahine nayi sair', 'প্রতি মাসে নতুন ভ্রমণ'), items: [
       ['👵', N('तारा चली नानी के घर', 'Taara goes to Nani’s', 'Taara chali Nani ke ghar', 'তারা চলল নানির বাড়ি'), '', 'yatra/nani'], ['🏡', N('गाँव की सैर', 'Village visit', 'Gaon ki sair', 'গ্রামে বেড়ানো')], ['🎡', N('मेला', 'The fair', 'Mela', 'মেলা')], ['🚂', N('रेल का सफ़र', 'Train journey', 'Rail ka safar', 'রেলগাড়িতে যাত্রা')],
@@ -183,8 +183,8 @@
       ['Ñ', N('स्पेनिश', 'Spanish', 'Spanish', 'স্প্যানিশ')], ['Ç', N('फ़्रेंच', 'French', 'French', 'ফরাসি')], ['ع', N('अरबी', 'Arabic', 'Arabi', 'আরবি')],
       ['中', N('चीनी', 'Chinese', 'Chinese', 'চীনা')], ['🤟', N('इशारों की भाषा', 'Sign language', 'Isharon ki bhasha', 'ইশারা ভাষা')]] },
     { id: 'ganit', e: '➕', c: 0, n: N('गणित', 'Maths', 'Ganit', 'অঙ্ক'), s: N('जोड़ो · पैटर्न · घड़ी', 'Add · patterns · clock', 'Jodo · pattern · ghadi', 'যোগ · নকশা · ঘড়ি'), items: [
-      ['➕', N('जोड़ना', 'Adding', 'Jodna', 'যোগ')], ['➖', N('घटाना', 'Taking away', 'Ghatana', 'বিয়োগ')], ['🔁', N('पैटर्न', 'Patterns', 'Pattern', 'নকশা মেলাও')],
-      ['🧺', N('छाँटो', 'Sorting', 'Chhanto', 'বাছাই করো')], ['📏', N('नाप-तौल', 'Measuring', 'Naap-taul', 'মাপজোখ')], ['🕐', N('घड़ी देखो', 'Tell the time', 'Ghadi dekho', 'ঘড়ি দেখো')],
+      ['➕', N('जोड़ना', 'Adding', 'Jodna', 'যোগ'), '', 'ganit/add'], ['➖', N('घटाना', 'Taking away', 'Ghatana', 'বিয়োগ'), '', 'ganit/sub'], ['🔁', N('पैटर्न', 'Patterns', 'Pattern', 'নকশা মেলাও'), '', 'ganit/pattern'],
+      ['🧺', N('छाँटो', 'Sorting', 'Chhanto', 'বাছাই করো'), '', 'ganit/sort'], ['📏', N('नाप-तौल', 'Measuring', 'Naap-taul', 'মাপজোখ')], ['🕐', N('घड़ी देखो', 'Tell the time', 'Ghadi dekho', 'ঘড়ি দেখো')],
       ['🪙', N('सिक्के और पैसे', 'Coins and money', 'Sikke aur paise', 'কয়েন আর টাকা')]] },
     { id: 'tyohaar', e: '🪔', c: 3, n: N('त्योहार', 'Festivals', 'Tyohaar', 'উৎসব'), s: N('इस महीने का त्योहार', 'This month’s festival', 'Is mahine ka tyohaar', 'এই মাসের উৎসব'), items: [
       ['🪔', N('दिवाली', 'Diwali', 'Diwali', 'দিওয়ালি')], ['🎨', N('होली', 'Holi', 'Holi', 'হোলি')], ['🌙', N('ईद', 'Eid', 'Eid', 'ইদ')], ['🎄', N('क्रिसमस', 'Christmas', 'Christmas', 'বড়দিন')],
@@ -205,14 +205,14 @@
       ['😴', N('सोने का समय', 'Bedtime routine', 'Sone ka samay', 'ঘুমের সময়')], ['🚦', N('सड़क पर सुरक्षा', 'Road safety', 'Sadak par suraksha', 'রাস্তায় নিরাপত্তা')]] },
     // For every child in the world (KIDS-APP-PLAN §14): thinking, music, movement, science, coding.
     { id: 'dimaag', e: '🧠', c: 2, n: N('दिमाग़ी खेल', 'Puzzles', 'Dimaagi khel', 'ধাঁধা'), s: N('पहेली · भूलभुलैया', 'Puzzles · mazes · logic', 'Paheli · bhool-bhulaiya', 'ধাঁধা · গোলকধাঁধা'), items: [
-      ['🧩', N('जिगसॉ पहेली', 'Jigsaw', 'Jigsaw paheli', 'জিগস ধাঁধা')], ['🌀', N('भूलभुलैया', 'Mazes', 'Bhool-bhulaiya', 'গোলকধাঁধা')], ['🔍', N('अलग कौन?', 'Odd one out', 'Alag kaun?', 'কোনটা আলাদা?')],
-      ['🧱', N('आगे क्या आएगा?', 'What comes next?', 'Aage kya aayega?', 'এরপর কী?')], ['👤', N('परछाईं मिलाओ', 'Match the shadow', 'Parchhai milao', 'ছায়া মেলাও')], ['🃏', N('याद रखो', 'Memory cards', 'Yaad rakho', 'মনে রাখো')]] },
+      ['🧩', N('जिगसॉ पहेली', 'Jigsaw', 'Jigsaw paheli', 'জিগস ধাঁধা')], ['🌀', N('भूलभुलैया', 'Mazes', 'Bhool-bhulaiya', 'গোলকধাঁধা')], ['🔍', N('अलग कौन?', 'Odd one out', 'Alag kaun?', 'কোনটা আলাদা?'), '', 'dimaag/odd'],
+      ['🧱', N('आगे क्या आएगा?', 'What comes next?', 'Aage kya aayega?', 'এরপর কী?'), '', 'dimaag/next'], ['👤', N('परछाईं मिलाओ', 'Match the shadow', 'Parchhai milao', 'ছায়া মেলাও'), '', 'dimaag/shadow'], ['🃏', N('याद रखो', 'Memory cards', 'Yaad rakho', 'মনে রাখো'), '', 'dimaag/memory']] },
     { id: 'sangeet', e: '🎹', c: 5, n: N('संगीत', 'Music', 'Sangeet', 'গান-বাজনা'), s: N('बजाओ और बनाओ', 'Play and make music', 'Bajao aur banao', 'বাজাও আর বানাও'), items: [
-      ['🎹', N('पियानो', 'Piano', 'Piano', 'পিয়ানো')], ['🥁', N('ढोल और तबला', 'Drums and tabla', 'Dhol aur tabla', 'ঢোল আর তবলা')], ['🪈', N('बाँसुरी', 'Flute', 'Bansuri', 'বাঁশি')],
-      ['🐮', N('जानवरों का बैंड', 'Animal band', 'Janwaron ka band', 'পশুদের ব্যান্ড')], ['🎼', N('अपनी धुन बनाओ', 'Make your own tune', 'Apni dhun banao', 'নিজের সুর বানাও')]] },
+      ['🎹', N('पियानो', 'Piano', 'Piano', 'পিয়ানো'), '', 'sangeet/piano'], ['🥁', N('ढोल और तबला', 'Drums and tabla', 'Dhol aur tabla', 'ঢোল আর তবলা'), '', 'sangeet/drums'], ['🪈', N('बाँसुरी', 'Flute', 'Bansuri', 'বাঁশি')],
+      ['🐮', N('जानवरों का बैंड', 'Animal band', 'Janwaron ka band', 'পশুদের ব্যান্ড')], ['🎼', N('अपनी धुन बनाओ', 'Make your own tune', 'Apni dhun banao', 'নিজের সুর বানাও'), '', 'sangeet/tune']] },
     { id: 'yoga', e: '🤸', c: 2, n: N('योग और खेल-कूद', 'Move & yoga', 'Yoga aur khel-kood', 'যোগ আর খেলাধুলা'), s: N('तारा के साथ हिलो-डुलो', 'Move with Taara', 'Taara ke saath hilo-dulo', 'তারার সঙ্গে নড়াচড়া'), items: [
       ['🧘', N('बच्चों का योग', 'Kids yoga', 'Bachchon ka yoga', 'ছোটদের যোগ')], ['🦁', N('जानवर की तरह चलो', 'Move like animals', 'Janwar ki tarah chalo', 'পশুর মতো হাঁটো')], ['💃', N('नाचो', 'Dance', 'Naacho', 'নাচো')],
-      ['🌬️', N('साँस का खेल', 'Breathing game', 'Saans ka khel', 'শ্বাসের খেলা')], ['🙌', N('तारा कहती है', 'Taara says', 'Taara kehti hai', 'তারা বলে')]] },
+      ['🌬️', N('साँस का खेल', 'Breathing game', 'Saans ka khel', 'শ্বাসের খেলা'), '', 'yoga/breathe'], ['🙌', N('तारा कहती है', 'Taara says', 'Taara kehti hai', 'তারা বলে')]] },
     { id: 'vigyan', e: '🔬', c: 1, n: N('विज्ञान', 'Science', 'Vigyan', 'বিজ্ঞান'), s: N('छोटे प्रयोग', 'Little experiments', 'Chhote prayog', 'ছোট পরীক্ষা'), items: [
       ['🧲', N('चुंबक', 'Magnets', 'Chumbak', 'চুম্বক')], ['🛶', N('डूबे या तैरे?', 'Sink or float?', 'Doobe ya taire?', 'ডোবে না ভাসে?')], ['🌈', N('इंद्रधनुष', 'Rainbow', 'Indradhanush', 'রামধনু')],
       ['🦋', N('तितली कैसे बनती है', 'How a butterfly grows', 'Titli kaise banti hai', 'প্রজাপতি কীভাবে হয়')], ['🦖', N('डायनासोर', 'Dinosaurs', 'Dinosaur', 'ডাইনোসর')], ['🚀', N('अंतरिक्ष', 'Space', 'Antariksh', 'মহাকাশ')]] },
@@ -804,6 +804,7 @@
     if (r !== 'seekho' || !subRoute()) stopCard();
     if (r !== 'hindi' || !subRoute()) stopLesson();
     if (r !== 'yatra' || !subRoute()) stopTrip();
+    if (!GAME_SECS.includes(r) || !subRoute()) stopKhel();
     if (r === 'welcome') renderWelcome();
     else if (r === 'ghar') renderGhar();
     else if (r === 'mummy-papa') renderParents();
@@ -811,6 +812,7 @@
     else if (r === 'hindi') { if (subRoute()) renderLesson(subRoute()); else renderHindiHub(); }
     else if (r === 'rang') { if (subRoute()) renderBoard(subRoute()); else renderRangHub(); }
     else if (r === 'yatra' && subRoute()) renderTrip();
+    else if (GAME_SECS.includes(r) && subRoute()) renderKhel(r, subRoute());
     else renderSection(SCREENS.find((s) => s.id === r));
     renderAbout();
     renderNav(r);
@@ -825,6 +827,19 @@
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip'); const parts = location.hash.slice(1).split('/');
     import('./trip.js?v=1').then((m) => { tripMod = m; if (el.isConnected) m.mount(TRIP_API, el, parts[1], parts[2] || ''); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+  };
+
+  // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name
+  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam'];
+  let khelMod = null;
+  const stopKhel = () => { if (khelMod) khelMod.unmount(); };
+  const KHEL_API = Object.assign({}, TRIP_API, { loadSeekho, learnLangs, secInfo: (sec) => { const x = SCREENS.find((y) => y.id === sec); return { e: x.e, n: pick(x.n) }; }, items: (sec) => ((SCREENS.find((x) => x.id === sec) || { items: [] }).items.filter((x) => sec !== 'seekho' || setVisible(x[2])).map(([e, n, slug, to]) => ({ e, n: pick(n), slug, to }))), seen, setName: (slug) => { const it = SCREENS[0].items.find((x) => x[2] === slug); return it ? pick(it[1]) : ''; } });
+  const renderKhel = (sec, g) => {
+    const it = (SCREENS.find((s) => s.id === sec) || { items: [] }).items.find((x) => x[3] === `${sec}/${g}`);
+    if (!it) { location.replace(`#${sec}`); return; }
+    $app.innerHTML = '<div id="trip"></div>';
+    const el = document.getElementById('trip');
+    import('./khel.js?v=1').then((m) => { khelMod = m; if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   const go = (id) => { navStack.push(curHash()); location.hash = id; };
