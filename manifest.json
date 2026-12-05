@@ -1,7 +1,7 @@
 {
   "name": "Nanhe Taare · NextGrade Kids",
   "short_name": "Nanhe Taare",
-  "description": "छोटे बच्चों का फ़्री ऐप: सीखो, खेलो, लिखो, रंग भरो — हिंदी, English, বাংলা। बिना लॉग-इन, बिना विज्ञापन।",
+  "description": "छोटे बच्चों का ऐप: सीखो, खेलो, लिखो, रंग भरो — हिंदी, English, বাংলা। बिना लॉग-इन, बिना विज्ञापन।",
   "lang": "hi",
   "start_url": "/?source=pwa",
   "scope": "/",
