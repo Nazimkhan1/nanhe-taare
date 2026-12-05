@@ -162,7 +162,7 @@
       ['🦜', N('पक्षी', 'Birds', 'Pakshi', 'পাখি'), 'birds'], ['🌸', N('फूल', 'Flowers', 'Phool', 'ফুল'), 'flowers'], ['👀', N('शरीर के अंग', 'Body parts', 'Sharir ke ang', 'শরীরের অঙ্গ'), 'body-parts'],
       ['🚗', N('गाड़ियाँ', 'Vehicles', 'Gaadiyan', 'গাড়ি'), 'vehicles'], ['📅', N('हफ़्ते के दिन', 'Days of the week', 'Hafte ke din', 'সপ্তাহের দিন'), 'week-days'], ['🗓️', N('महीने', 'Months', 'Mahine', 'মাস'), 'months']] },
     { id: 'khelo', e: '🧩', c: 2, n: N('खेलो', 'Play', 'Khelo', 'খেলো'), s: N('सुनो-चुनो · जोड़ी', 'Listen · Match', 'Suno-chuno · Jodi', 'শোনো · জোড়া'), items: [
-      ['👂', N('सुनो और चुनो', 'Listen and pick', 'Suno aur chuno', 'শোনো আর বাছো'), '', 'khelo/pick'], ['🃏', N('जोड़ी मिलाओ', 'Match the pairs', 'Jodi milao', 'জোড়া মেলাও'), '', 'khelo/pairs'], ['🏃', N('अक्षर दौड़', 'Letter run', 'Akshar daud', 'অক্ষর দৌড়')],
+      ['👂', N('सुनो और चुनो', 'Listen and pick', 'Suno aur chuno', 'শোনো আর বাছো'), '', 'khelo/pick'], ['🃏', N('जोड़ी मिलाओ', 'Match the pairs', 'Jodi milao', 'জোড়া মেলাও'), '', 'khelo/pairs'], ['🏃', N('अक्षर दौड़', 'Letter run', 'Akshar daud', 'অক্ষর দৌড়'), '', 'khelo/daud'],
       ['🔢', N('गिनो और चुनो', 'Count and pick', 'Gino aur chuno', 'গোনো আর বাছো'), '', 'khelo/count'], ['🔷', N('आकार मिलाओ', 'Match the shapes', 'Aakaar milao', 'আকার মেলাও'), '', 'khelo/shapes'], ['🐭', N('छोटा-बड़ा', 'Big and small', 'Chhota-bada', 'ছোট-বড়'), '', 'khelo/bigsmall'],
       ['🙈', N('क्या गायब हुआ?', "What's missing?", 'Kya gaayab hua?', 'কী হারিয়ে গেল?'), '', 'khelo/gayab']] },
     { id: 'likho', e: '✏️', c: 0, n: N('लिखो', 'Write', 'Likho', 'লেখো'), s: N('उंगली से लिखो', 'Write with a finger', 'Ungli se likho', 'আঙুলে লেখো'), items: [
@@ -232,8 +232,8 @@
       ['🆕', N('आज का नया', 'Something new today', 'Aaj ka naya', 'আজকের নতুন'), '', 'sitara/aaj'], ['🔁', N('फिर से याद करो', 'Remember again', 'Phir se yaad karo', 'আবার মনে করো'), '', 'sitara/yaad'], ['🎲', N('आज का खेल', 'Today’s game', 'Aaj ka khel', 'আজকের খেলা'), '', 'sitara/khel'],
       ['🏡', N('घर पर करो', 'Do it at home', 'Ghar par karo', 'বাড়িতে করো'), '', 'sitara/ghar'], ['🌌', N('तारा का आसमान', 'Taara’s sky', 'Taara ka aasmaan', 'তারার আকাশ'), '', 'sitara/sky']] },
     { id: 'khelghar', e: '🏠', c: 0, n: N('तारा का घर', 'Taara’s House', 'Taara ka Ghar', 'তারার বাড়ি'), s: N('खुला खेल, कोई नंबर नहीं', 'Free play, no scores', 'Khula khel, koi number nahi', 'খোলা খেলা, কোনো নম্বর নেই'), items: [
-      ['🧸', N('दोस्तों के साथ खेलो', 'Play with friends', 'Doston ke saath khelo', 'বন্ধুদের সঙ্গে খেলো')], ['🍳', N('रसोई', 'Kitchen', 'Rasoi', 'রান্নাঘর')], ['🛋️', N('कमरा सजाओ', 'Decorate the room', 'Kamra sajao', 'ঘর সাজাও')],
-      ['🌻', N('बगीचा', 'Garden', 'Bagicha', 'বাগান')], ['👗', N('कपड़े पहनाओ', 'Dress up', 'Kapde pehnao', 'জামা পরাও')]] },
+      ['🧸', N('दोस्तों के साथ छुपन-छुपाई', 'Hide and seek with friends', 'Doston ke saath chhupan-chhupai', 'বন্ধুদের সঙ্গে লুকোচুরি'), '', 'khelghar/dost'], ['🍳', N('रसोई', 'Kitchen', 'Rasoi', 'রান্নাঘর'), '', 'khelghar/rasoi'], ['🛋️', N('कमरा सजाओ', 'Decorate the room', 'Kamra sajao', 'ঘর সাজাও'), '', 'khelghar/sajao'],
+      ['🌻', N('बगीचा', 'Garden', 'Bagicha', 'বাগান'), '', 'khelghar/bagicha'], ['👗', N('कपड़े पहनाओ', 'Dress up', 'Kapde pehnao', 'জামা পরাও'), '', 'khelghar/kapde']] },
     { id: 'sona', e: '🌙', c: 1, n: N('सोने का समय', 'Bedtime', 'Sone ka Time', 'ঘুমের সময়'), s: N('कहानी, लोरी, शुभ रात्रि', 'Story, lullaby, good night', 'Kahani, lori, shubh ratri', 'গল্প, ঘুমপাড়ানি, শুভরাত্রি'), items: [
       ['📖', N('सोने की कहानी', 'Bedtime story', 'Sone ki kahani', 'ঘুমের গল্প'), '', 'sona/kahani'], ['🎶', N('लोरी', 'Lullaby', 'Lori', 'ঘুমপাড়ানি গান'), '', 'sona/lori'], ['⏲️', N('नींद का टाइमर', 'Sleep timer', 'Neend ka timer', 'ঘুমের টাইমার'), '', 'sona/timer'],
       ['🥱', N('तारा को भी नींद आई', 'Taara is sleepy too', 'Taara ko bhi neend aayi', 'তারারও ঘুম পেয়েছে'), '', 'sona/neend']] },
@@ -880,19 +880,21 @@
   };
 
   // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name
-  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara', 'coding', 'mann', 'vigyan', 'duniya', 'sona', 'gaao', 'kahani', 'tyohaar', 'parivaar'];
+  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara', 'coding', 'mann', 'vigyan', 'duniya', 'sona', 'gaao', 'kahani', 'tyohaar', 'parivaar', 'khelghar'];
   // games in khel2.js (plan §23 batch A); the rest are in khel.js
   const K2 = ['gayab', 'jigsaw', 'maze', 'teer', 'loop', 'raasta', 'galti', 'ghadi', 'sikke', 'naap', 'hindi', 'abc', 'bangla', 'ginti', 'certificate', 'bansuri', 'band', 'asan', 'chalo', 'naacho', 'kehti', 'bhavna', 'brush', 'haath', 'baantna', 'shukriya', 'raat', 'sadak', 'chumbak', 'tairna', 'indradhanush', 'titli', 'dino', 'antariksh', 'jhande', 'hello', 'mausam', 'aasmaan', 'paudhe', 'janwar', 'paani', 'timer', 'neend', 'kahani', 'lori', 'sone', 'chitra', 'naam', 'suno', 'kavita', 'baalgeet', 'gintigeet', 'christmas', 'diwali', 'holi', 'eid', 'vaisakhi', 'onam', 'pongal', 'durga', 'rakhi', 'ganesh', 'ulti', 'naani', 'rishte', 'namaste', 'phone', 'khana', 'ghar', 'awaaz', 'video'];
+  const K3 = ['rasoi', 'sajao', 'bagicha', 'kapde', 'dost', 'daud']; // ghar.js
   let khel2Mod = null;
+  let gharMod = null;
   let khelMod = null;
-  const stopKhel = () => { if (khelMod) khelMod.unmount(); if (khel2Mod) khel2Mod.unmount(); };
+  const stopKhel = () => { if (khelMod) khelMod.unmount(); if (khel2Mod) khel2Mod.unmount(); if (gharMod) gharMod.unmount(); };
   const KHEL_API = Object.assign({}, TRIP_API, { gate: (cb) => askGate(cb), loadSeekho, learnLangs, mem, secInfo: (sec) => { const x = SCREENS.find((y) => y.id === sec); return { e: x.e, n: pick(x.n) }; }, items: (sec) => ((SCREENS.find((x) => x.id === sec) || { items: [] }).items.filter((x) => sec !== 'seekho' || setVisible(x[2])).map(([e, n, slug, to]) => ({ e, n: pick(n), slug, to }))), seen, setName: (slug) => { const it = SCREENS[0].items.find((x) => x[2] === slug); return it ? pick(it[1]) : ''; } });
   const renderKhel = (sec, g) => {
     const it = (SCREENS.find((s) => s.id === sec) || { items: [] }).items.find((x) => x[3] === `${sec}/${g}`);
     if (!it) { location.replace(`#${sec}`); return; }
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip');
-    (K2.includes(g) ? import('./khel2.js?v=7').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+    (K3.includes(g) ? import('./ghar.js?v=1').then((m) => { gharMod = m; return m; }) : K2.includes(g) ? import('./khel2.js?v=7').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   const go = (id) => { navStack.push(curHash()); location.hash = id; };
