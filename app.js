@@ -173,9 +173,9 @@
       ['🪔', N('दीया', 'Diya lamp', 'Diya', 'প্রদীপ')], ['🌸', N('रंगोली', 'Rangoli', 'Rangoli', 'আলপনা')], ['🌙', N('चाँद-तारा', 'Moon and star', 'Chaand-taara', 'চাঁদ-তারা')],
       ['🎄', N('क्रिसमस ट्री', 'Christmas tree', 'Christmas tree', 'ক্রিসমাস ট্রি')], ['🪁', N('पतंग', 'Kite', 'Patang', 'ঘুড়ি')], ['🖼️', N('मेरी गैलरी', 'My gallery', 'Meri gallery', 'আমার গ্যালারি')]] },
     { id: 'gaao', e: '🎵', c: 4, n: N('गाओ', 'Sing', 'Gaao', 'গান গাও'), s: N('कविताएँ · बालगीत', 'Rhymes · songs', 'Kavitayein · baalgeet', 'ছড়া · গান'), items: [
-      ['🎵', N('कविताएँ', 'Rhymes', 'Kavitayein', 'ছড়া')], ['🥁', N('बालगीत', "Children's songs", 'Baalgeet', 'ছোটদের গান')], ['🔢', N('गिनती गीत', 'Counting songs', 'Ginti geet', 'গোনার গান')]] },
+      ['🎵', N('कविताएँ', 'Rhymes', 'Kavitayein', 'ছড়া'), '', 'gaao/kavita'], ['🥁', N('बालगीत', "Children's songs", 'Baalgeet', 'ছোটদের গান'), '', 'gaao/baalgeet'], ['🔢', N('गिनती गीत', 'Counting songs', 'Ginti geet', 'গোনার গান'), '', 'gaao/gintigeet']] },
     { id: 'kahani', e: '📖', c: 5, n: N('कहानी', 'Stories', 'Kahani', 'গল্প'), s: N('तस्वीरों वाली कहानियाँ', 'Picture stories', 'Tasveeron wali kahaniyan', 'ছবির গল্প'), items: [
-      ['📖', N('चित्र कहानियाँ', 'Picture stories', 'Chitra kahaniyan', 'ছবির গল্প')], ['🔊', N('सुनो कहानी', 'Listen to a story', 'Suno kahani', 'গল্প শোনো')], ['🌙', N('सोने से पहले की कहानी', 'Bedtime stories', 'Sone se pehle ki kahani', 'ঘুমের আগের গল্প')], ['🧒', N('मेरे नाम वाली कहानी', 'A story with my name', 'Mere naam wali kahani', 'আমার নামের গল্প')]] },
+      ['📖', N('चित्र कहानियाँ', 'Picture stories', 'Chitra kahaniyan', 'ছবির গল্প'), '', 'kahani/chitra'], ['🔊', N('सुनो कहानी', 'Listen to a story', 'Suno kahani', 'গল্প শোনো'), '', 'kahani/suno'], ['🌙', N('सोने से पहले की कहानी', 'Bedtime stories', 'Sone se pehle ki kahani', 'ঘুমের আগের গল্প'), '', 'kahani/sone'], ['🧒', N('मेरे नाम वाली कहानी', 'A story with my name', 'Mere naam wali kahani', 'আমার নামের গল্প'), '', 'kahani/naam']] },
     { id: 'inaam', e: '🏆', c: 3, n: N('इनाम', 'Prizes', 'Inaam', 'পুরস্কার'), s: N('तारे और स्टिकर', 'Stars and stickers', 'Taare aur sticker', 'তারা আর স্টিকার'), items: [
       ['🌟', N('स्टिकर एल्बम', 'Sticker album', 'Sticker album', 'স্টিকার অ্যালবাম'), '', 'inaam/album'], ['📜', N('सर्टिफ़िकेट', 'Certificate', 'Certificate', 'সার্টিফিকেট'), '', 'inaam/certificate']] },
     // World-wide plan (KIDS-APP-PLAN §10–§12, 2 Dec 2026): new sections, placeholders (🌱) until each is built.
@@ -879,9 +879,9 @@
   };
 
   // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name
-  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara', 'coding', 'mann', 'vigyan', 'duniya', 'sona'];
+  const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara', 'coding', 'mann', 'vigyan', 'duniya', 'sona', 'gaao', 'kahani'];
   // games in khel2.js (plan §23 batch A); the rest are in khel.js
-  const K2 = ['gayab', 'jigsaw', 'maze', 'teer', 'loop', 'raasta', 'galti', 'ghadi', 'sikke', 'naap', 'hindi', 'abc', 'bangla', 'ginti', 'certificate', 'bansuri', 'band', 'asan', 'chalo', 'naacho', 'kehti', 'bhavna', 'brush', 'haath', 'baantna', 'shukriya', 'raat', 'sadak', 'chumbak', 'tairna', 'indradhanush', 'titli', 'dino', 'antariksh', 'jhande', 'hello', 'mausam', 'aasmaan', 'paudhe', 'janwar', 'paani', 'timer', 'neend', 'kahani', 'lori'];
+  const K2 = ['gayab', 'jigsaw', 'maze', 'teer', 'loop', 'raasta', 'galti', 'ghadi', 'sikke', 'naap', 'hindi', 'abc', 'bangla', 'ginti', 'certificate', 'bansuri', 'band', 'asan', 'chalo', 'naacho', 'kehti', 'bhavna', 'brush', 'haath', 'baantna', 'shukriya', 'raat', 'sadak', 'chumbak', 'tairna', 'indradhanush', 'titli', 'dino', 'antariksh', 'jhande', 'hello', 'mausam', 'aasmaan', 'paudhe', 'janwar', 'paani', 'timer', 'neend', 'kahani', 'lori', 'sone', 'chitra', 'naam', 'suno', 'kavita', 'baalgeet', 'gintigeet'];
   let khel2Mod = null;
   let khelMod = null;
   const stopKhel = () => { if (khelMod) khelMod.unmount(); if (khel2Mod) khel2Mod.unmount(); };
@@ -891,7 +891,7 @@
     if (!it) { location.replace(`#${sec}`); return; }
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip');
-    (K2.includes(g) ? import('./khel2.js?v=4').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+    (K2.includes(g) ? import('./khel2.js?v=5').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   const go = (id) => { navStack.push(curHash()); location.hash = id; };

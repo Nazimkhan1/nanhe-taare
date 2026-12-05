@@ -3,7 +3,7 @@
 // the level follows the child (nt-level, per game), +1 ⭐ when a game is done.
 // Games: khelo/gayab · dimaag/jigsaw, maze · coding/teer, loop, raasta, galti · ganit/ghadi, sikke, naap · likho/hindi, abc, bangla, ginti · inaam/certificate · sangeet/bansuri, band
 
-import { COMMON, YOGA, MANN, VIGYAN, DUNIYA, SONA, STORY, LORI_WORDS, STORY_UI } from './gyaan.js?v=3';
+import { COMMON, YOGA, MANN, VIGYAN, DUNIYA, SONA, STORY, LORI_WORDS, STORY_UI, SONGS, SONG_UI, STORIES, LISTEN } from './gyaan.js?v=4';
 
 const L4 = (hi, en, hinglish, bn) => [hi, en, hinglish, bn];
 let A, root, section = '', game = '', D = null, st = {}, timers = [], ivals = [], clip = null, ctx = null;
@@ -869,33 +869,35 @@ const storyScene = (k, i) => {
   else x = `${sStars(40, i)}${moonSvg(200, 110, 56, false)}${hill}${tImg('sleep', 20, 200, 70)}`;
   return `<svg class="kstoryscene" viewBox="0 0 400 300"><defs><linearGradient id="sg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="300" fill="url(#sg${i})"/>${x}</svg>`;
 };
-const nameFill = (s, li) => s.replaceAll('{n}', (A.profile() || {}).name || STORY.friend[li]);
+const nameFill = (s, li, S = STORY) => s.replaceAll('{n}', (A.profile() || {}).name || (S.friend || STORY.friend)[li]);
 const sentences = (s) => s.split(/(?<=[।.!?…])\s+(?=[^\s])/u);
-const bedStory = () => { st = { p: 0, auto: false, read: 0, starred: false }; drawPage(); };
+const storyPlay = (S, auto = false, listenMode = false) => { st = { S, p: 0, auto, listen: listenMode, read: 0, starred: false }; drawPage(); };
+const bedStory = () => storyPlay(Object.assign({ art: 'bed' }, STORY));
 const drawPage = () => {
-  const { p } = st; const [k, t] = STORY.pages[p]; const shown = sentences(nameFill(u(t), LI()));
-  box().innerHTML = `<p class="hstep kstoryt">${esc(u(STORY.title))}</p><button class="kscene" data-k="reread">${storyScene(k, p)}</button>
+  const { p, S } = st; const [k, t] = S.pages[p]; const shown = sentences(nameFill(u(t), LI(), S));
+  box().innerHTML = `<p class="hstep kstoryt">${esc(nameFill(u(S.title), LI(), S))}</p><button class="kscene${st.listen ? ' dim' : ''}" data-k="reread">${ART[S.art || 'bed'](k, p)}</button>
     <p class="kstorytext" id="kstx">${shown.map((s, i) => `<span class="sent" data-s="${i}">${esc(s)}</span>`).join(' ')}</p>
-    <div class="tsongnav"><button class="btn ghost" data-k="pprev"${p ? '' : ' disabled'}>◀</button>${st.auto ? '' : `<button class="btn" data-k="pauto">${esc(u(STORY_UI.auto))}</button>`}<button class="btn ghost" data-k="pnext"${p < STORY.pages.length - 1 ? '' : ' disabled'}>▶</button></div>
-    <p class="hstep">${STORY.pages.map((_, i) => (i === p ? '●' : '○')).join(' ')}</p>`;
+    <div class="tsongnav"><button class="btn ghost" data-k="pprev"${p ? '' : ' disabled'}>◀</button>${st.auto ? '' : `<button class="btn" data-k="pauto">${esc(u(STORY_UI.auto))}</button>`}<button class="btn ghost" data-k="pnext"${p < S.pages.length - 1 ? '' : ' disabled'}>▶</button></div>
+    <p class="hstep">${S.pages.map((_, i) => (i === p ? '●' : '○')).join(' ')}</p>`;
   readPage();
 };
 const readPage = () => {
-  const id = ++st.read; const [, t] = STORY.pages[st.p]; const vs = sentences(nameFill(uv(t), VI())); const spans = [...document.querySelectorAll('#kstx .sent')];
+  const S = st.S; const id = ++st.read; const [, t] = S.pages[st.p]; const vs = sentences(nameFill(uv(t), VI(), S)); const spans = [...document.querySelectorAll('#kstx .sent')];
   const lightUp = (i) => spans.forEach((s, j) => s.classList.toggle('on', spans.length === vs.length ? j === i : true));
   const go = (i) => {
     if (st.read !== id) return;
-    if (i >= vs.length) { spans.forEach((s) => s.classList.remove('on')); if (st.p === STORY.pages.length - 1) later(storyEnd, 1200); else if (st.auto) later(() => { if (st.read === id) { st.p++; drawPage(); } }, 1500); return; }
+    if (i >= vs.length) { spans.forEach((s) => s.classList.remove('on')); if (st.p === S.pages.length - 1) later(storyEnd, 1200); else if (st.auto) later(() => { if (st.read === id) { st.p++; drawPage(); } }, 1500); return; }
     lightUp(i); A.say(vs[i], { lang: vlang(), onend: () => later(() => go(i + 1), 250) });
   };
   later(() => go(0), 500);
 };
 const storyEnd = () => {
+  const S = st.S; const bed = (S.art || 'bed') === 'bed';
   if (!st.starred) { st.starred = true; const P = A.store.get('nt-khel', {}); P[game] = (P[game] || 0) + 1; A.store.set('nt-khel', P); A.addStar(1); }
-  const b = document.getElementById('kdone');
-  b.innerHTML = `<div class="donebox knightbox"><img class="doneTaara" src="img/taara/taara-sleep.svg" alt="" style="animation:float 5s ease-in-out infinite"><h2>${esc(u(STORY_UI.end))}</h2><p class="plus">+1 ⭐</p>
-    <div class="wnav"><button class="btn" data-k="golori">${esc(u(STORY_UI.lori))}</button><button class="btn ghost" data-k="again">${esc(u(STORY_UI.again))}</button></div></div>`;
-  b.hidden = false; sayQ(uv(STORY_UI.end));
+  const b = document.getElementById('kdone'); const msg = bed ? STORY_UI.end : LISTEN.end;
+  b.innerHTML = `<div class="donebox${bed ? ' knightbox' : ''}"><img class="doneTaara" src="img/taara/taara-${bed ? 'sleep' : 'jump'}.svg" alt="" style="animation:float 5s ease-in-out infinite"><h2>${esc(u(msg))}</h2>${S.ask ? `<p class="kfact">${esc(u(S.ask))}</p>` : ''}<p class="plus">+1 ⭐</p>
+    <div class="wnav">${bed ? `<button class="btn" data-k="golori">${esc(u(STORY_UI.lori))}</button>` : `<button class="btn ghost" data-k="up">${esc(u(UI.more))}</button>`}<button class="btn${bed ? ' ghost' : ''}" data-k="storyagain">${esc(u(STORY_UI.again))}</button></div></div>`;
+  b.hidden = false; sayQ(uv(msg));
 };
 // lullaby: our tune plays; each line lights up as it is sung (12 beats a line)
 const loriSong = () => {
@@ -922,6 +924,93 @@ const loriPlay = () => {
 };
 const loriRead = () => { loriStop(); const L = LORI_WORDS.lines; const id = (st.rd = (st.rd || 0) + 1); const go = (i) => { if (st.rd !== id || i >= L.length) { loriLine(-1); return; } loriLine(i); A.say(uv(L[i]), { lang: vlang(), onend: () => later(() => go(i + 1), 300) }); }; go(0); };
 
+// ================= day stories (Meethu, magic seed): our own pictures, same player as the bedtime story
+const DAYSKY = ['#8FD3FE', '#E7F5FF'];
+const ground = '<path d="M0 235 Q100 215 200 232 T400 228 V300 H0 Z" fill="#69DB7C"/><path d="M0 262 Q140 248 260 266 T400 262 V300 H0 Z" fill="#51CF66"/>';
+const sunSvg = '<circle cx="345" cy="55" r="30" fill="#FFD43B"/><circle cx="345" cy="55" r="40" fill="#FFD43B" opacity=".25"/>';
+const cloud = (x, y, s = 1, c = '#fff') => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="16"/><circle cx="18" cy="-8" r="20"/><circle cx="40" cy="0" r="16"/><rect x="0" y="0" width="40" height="16"/></g>`;
+const mango = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="20" width="20" height="95" rx="6" fill="#8B5E34"/><circle cx="0" cy="0" r="62" fill="#2F9E44"/><circle cx="-38" cy="20" r="36" fill="#37B24D"/><circle cx="40" cy="18" r="38" fill="#37B24D"/>${[[-30, -10], [20, -25], [35, 30], [-10, 30]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="6" ry="8" fill="#FCC419"/>`).join('')}</g>`;
+const nest = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="30" ry="12" fill="#A9845A"/><path d="M-30 -2 q30 22 60 0" stroke="#7A5A36" stroke-width="5" fill="none"/><path d="M-24 4 l48 -6 M-26 -4 l50 8" stroke="#C9A27A" stroke-width="2"/></g>`;
+const notes = (x, y) => `<text x="${x}" y="${y}" font-size="20" fill="#E8590C" class="zz">♪</text><text x="${x + 22}" y="${y - 18}" font-size="16" fill="#9775FA" class="zz" style="animation-delay:.8s">♫</text>`;
+const meethuScene = (k, i) => {
+  let bg = DAYSKY, x = '';
+  if (k === 'tree') x = `${sunSvg}${cloud(40, 50)}${ground}${mango(150, 120)}${nest(150, 95)}${emo('🦜', 150, 92, 34)}${notes(180, 70)}`;
+  else if (k === 'rain') { bg = ['#6C7A89', '#B0BEC5']; x = `${cloud(20, 40, 1.4, '#ECEFF1')}${cloud(200, 30, 1.6, '#ECEFF1')}${Array.from({ length: 26 }, (_, j) => `<line x1="${(j * 41) % 400}" y1="${70 + (j * 23) % 120}" x2="${(j * 41) % 400 - 8}" y2="${88 + (j * 23) % 120}" stroke="#E7F5FF" stroke-width="2.5" stroke-linecap="round"/>`).join('')}${ground}${mango(150, 125)}<g transform="rotate(-25 300 110)">${nest(300, 110, 0.8)}</g><text x="330" y="150" font-size="22" fill="#fff">💨</text>${emo('🦜', 110, 122, 30)}`; }
+  else if (k === 'wet') { bg = ['#90A4AE', '#CFD8DC']; x = `${cloud(60, 40, 1.2, '#ECEFF1')}${ground}${mango(260, 125)}${emo('🦜', 140, 215, 60)}<text x="170" y="160" font-size="18">💧</text><text x="112" y="150" font-size="14">💧</text><text x="190" y="195" font-size="20">😢</text>`; }
+  else if (k === 'squirrel') x = `${sunSvg}${cloud(30, 45)}${ground}${mango(270, 125)}${emo('🦜', 120, 210, 46)}${emo('🐿️', 200, 240, 54)}<path d="M225 238 l40 -12 M228 245 l38 -4" stroke="#A9845A" stroke-width="4" stroke-linecap="round"/>`;
+  else if (k === 'helpers') x = `${sunSvg}${ground}${mango(300, 120, 0.9)}${emo('🐘', 110, 250, 90)}${emo('🐦', 200, 150, 34)}<text x="225" y="165" font-size="20">🍃</text>${emo('🦜', 300, 92, 28)}`;
+  else if (k === 'build') x = `${sunSvg}${cloud(40, 40)}${ground}${mango(200, 120)}${nest(200, 92, 1.2)}${emo('🦜', 200, 88, 30)}${emo('🐿️', 110, 250, 40)}${emo('🐘', 310, 255, 64)}${emo('🐦', 250, 70, 24)}<text x="170" y="60" font-size="18">✨</text>`;
+  else if (k === 'sing') x = `${sunSvg}${cloud(40, 40)}${ground}${mango(200, 120)}${nest(200, 92, 1.2)}${emo('🦜', 200, 88, 34)}${notes(225, 60)}${emo('🐿️', 100, 255, 40)}${emo('🐘', 315, 258, 60)}${emo('🐦', 60, 140, 26)}`;
+  else x = `${sunSvg}${ground}<path d="M200 205 C150 160 95 150 95 110 C95 80 130 68 155 80 C175 88 190 100 200 115 C210 100 225 88 245 80 C270 68 305 80 305 110 C305 150 250 160 200 205 Z" fill="#FF8787" opacity=".9"/>${emo('🦜', 200, 160, 44)}${emo('🐿️', 90, 262, 34)}${emo('🐘', 320, 262, 50)}${emo('🐦', 200, 60, 22)}`;
+  return `<svg class="kstoryscene" viewBox="0 0 400 300"><defs><linearGradient id="dg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#dg${i})"/>${x}</svg>`;
+};
+const kidE = () => ((A.profile() || {}).av || '🧒');
+const fruitTree = (x, y, s, fruits) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-12" y="10" width="24" height="110" rx="8" fill="#8B5E34"/><circle cx="0" cy="-20" r="70" fill="#2F9E44"/><circle cx="-50" cy="10" r="42" fill="#37B24D"/><circle cx="50" cy="8" r="44" fill="#37B24D"/>${fruits ? [['#F03E3E', -40, -30], ['#FCC419', 10, -55], ['#339AF0', 40, -15], ['#40C057', -10, 0], ['#9C36B5', -60, 15], ['#FD7E14', 60, 25], ['#F783AC', 20, 30]].map(([c, a, b]) => `<circle cx="${a}" cy="${b}" r="11" fill="${c}" stroke="#fff" stroke-width="2"/>`).join('') : ''}</g>`;
+const beejScene = (k, i) => {
+  let bg = DAYSKY, x = '';
+  const soil = '<ellipse cx="200" cy="250" rx="70" ry="16" fill="#8B5E34"/>';
+  if (k === 'seed') x = `${sunSvg}${cloud(40, 50)}${ground}${emo('🌷', 60, 250, 30)}${emo('🌼', 330, 255, 30)}<circle cx="200" cy="240" r="9" fill="#C68A3F"/><circle cx="200" cy="240" r="24" fill="#FFE066" opacity=".45" class="tw"/><text x="215" y="222" font-size="18" class="tw">✨</text>${emo(kidE(), 140, 250, 54)}`;
+  else if (k === 'taara') x = `${sunSvg}${ground}${tImg('happy', 210, 120, 100)}${emo(kidE(), 120, 250, 56)}<circle cx="185" cy="245" r="9" fill="#C68A3F"/><text x="195" y="228" font-size="16" class="tw">✨</text>`;
+  else if (k === 'plant') x = `${sunSvg}${cloud(240, 50)}${ground}${soil}${emo(kidE(), 110, 252, 56)}${emo('💧', 230, 215, 26)}${emo('💧', 245, 190, 18)}<text x="190" y="252" font-size="14">🌱</text>`;
+  else if (k === 'night') { bg = ['#1F2055', '#3B2F6B']; x = `${sStars(20, 3)}${moonSvg(310, 70, 36)}<path d="M0 235 Q100 215 200 232 T400 228 V300 H0 Z" fill="#1E3A3A"/>${soil.replace('#8B5E34', '#4A3322')}<text x="190" y="246" font-size="16">🌱</text><circle cx="198" cy="240" r="22" fill="#FFE066" opacity=".25" class="tw"/>`; }
+  else if (k === 'tree') x = `${sunSvg}${ground}${fruitTree(250, 140, 0.95, false)}<rect x="30" y="120" width="110" height="130" fill="#E9C9A0"/><rect x="55" y="150" width="62" height="56" fill="#FFF3BF" stroke="#7A4E1D" stroke-width="5"/>${emo(kidE(), 86, 196, 36)}<text x="140" y="120" font-size="22">😮</text>`;
+  else if (k === 'fruits') x = `${sunSvg}${cloud(30, 40)}${ground}${fruitTree(200, 140, 1.1, true)}<text x="80" y="90" font-size="18" class="tw">✨</text><text x="310" y="110" font-size="18" class="tw">✨</text>`;
+  else if (k === 'share') x = `${sunSvg}${ground}${fruitTree(320, 145, 0.7, true)}${emo(kidE(), 110, 250, 50)}${['🐻', '🐰', '🐱'].map((f, j) => emo(f, 170 + j * 50, 255, 40)).join('')}${[['#F03E3E', 160], ['#FCC419', 210], ['#339AF0', 260]].map(([c, xx]) => `<circle cx="${xx}" cy="212" r="8" fill="${c}"/>`).join('')}`;
+  else x = `${sunSvg}${ground}${fruitTree(200, 140, 1.1, true)}<path d="M180 120 q20 16 40 0" stroke="#1E3A1E" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="182" cy="100" r="4" fill="#1E3A1E"/><circle cx="218" cy="100" r="4" fill="#1E3A1E"/>${emo('💛', 90, 90, 26)}${emo('💛', 320, 80, 22)}`;
+  return `<svg class="kstoryscene" viewBox="0 0 400 300"><defs><linearGradient id="bg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#bg${i})"/>${x}</svg>`;
+};
+const ART = { bed: storyScene, meethu: meethuScene, beej: beejScene };
+// ================= songs with our own tunes: each line lights up; its picture jumps; counting adds a star each line
+const PH = [
+  [['C4', 1], ['C4', 1], ['E4', 1], ['G4', 1], ['G4', 1], ['A4', 1], ['G4', 2]],
+  [['F4', 1], ['F4', 1], ['E4', 1], ['E4', 1], ['D4', 1], ['D4', 1], ['C4', 2]],
+  [['G4', 1], ['G4', 1], ['A4', 1], ['A4', 1], ['G4', 1], ['E4', 1], ['D4', 2]],
+  [['E4', 1], ['G4', 1], ['C5', 1], ['A4', 1], ['G4', 1], ['E4', 1], ['C4', 2]],
+  [['C5', 1], ['C5', 1], ['A4', 1], ['G4', 1], ['E4', 1], ['G4', 1], ['C5', 2]],
+  [['G4', 2], ['E4', 2], ['D4', 2], ['C4', 2]],
+];
+const F2 = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25 };
+const STARPOS = [[60, 50], [150, 30], [250, 55], [330, 28], [100, 100], [200, 85], [300, 105], [50, 140], [170, 140], [280, 150]];
+const songPlay = (S) => {
+  st = { S, playing: false, starred: false, cur: -1 };
+  box().innerHTML = `<div class="ksongtop${S.count ? ' night' : ''}" id="ksongtop">${S.count ? `<svg viewBox="0 0 400 180" class="kcountsky">${STARPOS.map(([x, y], i) => `<text x="${x}" y="${y}" font-size="34" class="cst" data-cs="${i}">⭐</text>`).join('')}</svg><b class="kcountn" id="kcn"></b>` : `<span class="kbig ksongpic" id="kspic">${S.lines[0][1]}</span>`}</div>
+    <p class="hstep">${esc(u(S.title))}</p>
+    <div class="wnav ksongbtn"><button class="btn" data-k="songplay" id="ksp">${esc(u(SONG_UI.play))}</button><button class="btn ghost" data-k="songread">${esc(u(SONG_UI.read))}</button></div>
+    <div class="ksong">${S.lines.map((l, i) => `<p class="sline${(S.chorus || []).includes(i) ? ' chorus' : ''}" data-l="${i}"><span class="sact">${S.count ? '⭐' : l[1]}</span><span class="stx">${esc(u(l[0]))}</span></p>`).join('')}</div>
+    <p class="ksmall2">${esc(u(SONG_UI.hint))}</p>`;
+  later(() => sayQ(uv(S.title)), 300);
+};
+const songLine = (i) => {
+  const S = st.S; st.cur = i;
+  document.querySelectorAll('.ksong .sline').forEach((x) => x.classList.toggle('on', +x.dataset.l === i));
+  const on = document.querySelector(`.ksong .sline[data-l="${i}"]`); if (on) on.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (i < 0) return;
+  if (S.count) { document.querySelectorAll('.cst').forEach((x) => x.classList.toggle('in', +x.dataset.cs <= i)); const n = document.getElementById('kcn'); if (n) { n.textContent = A.lang() === 'bn' ? BN(i + 1) : i + 1; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); } }
+  else { const p = document.getElementById('kspic'); if (p) { p.textContent = S.lines[i][1]; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); } }
+};
+const songStop = () => { ivals.forEach((x) => { clearInterval(x); clearTimeout(x); }); ivals = []; st.playing = false; const b = document.getElementById('ksp'); if (b) b.textContent = u(SONG_UI.play); };
+const songStart = () => {
+  if (st.playing) { songStop(); return; }
+  try { speechSynthesis.cancel(); } catch (e) { /* none */ }
+  audio(); st.playing = true; document.getElementById('ksp').textContent = u(SONG_UI.pause);
+  const S = st.S; const B = S.beat; const ev = []; let t = 0;
+  S.lines.forEach((l, i) => { ev.push([t, 'line', i]); PH[l[2]].forEach(([n, b]) => { ev.push([t, 'note', n, b]); if (S.drum) for (let k = 0; k < b; k++) ev.push([t + k * B, 'drum', k]); t += b * B; }); t += (l[3] || 0) * B; if (l[3] && S.drum) for (let k = 0; k < l[3]; k++) ev.push([t - (l[3] - k) * B, 'drum', k]); });
+  ev.forEach((e) => { const id = setTimeout(() => {
+    if (e[1] === 'line') songLine(e[2]);
+    else if (e[1] === 'note') { note(F2[e[2]], e[3] * B / 1000 + 0.15, 'triangle', 0.16); note(F2[e[2]] / 2, e[3] * B / 1000 + 0.2, 'sine', 0.05); }
+    else thump(150, 50, 0.18, 0.35);
+  }, e[0]); ivals.push(id); });
+  const id = setTimeout(() => { songStop(); songLine(-1); if (!st.starred) { st.starred = true; finish(SONG_UI.done); } }, t + 600); ivals.push(id);
+};
+const songRead = () => { songStop(); const L = st.S.lines; const id = (st.rd = (st.rd || 0) + 1); const go = (i) => { if (st.rd !== id || i >= L.length) { songLine(-1); return; } songLine(i); A.say(uv(L[i][0]), { lang: vlang(), onend: () => later(() => go(i + 1), 250) }); }; go(0); };
+// ================= "Listen to a story": pick one, screen goes dim, the story reads itself
+const listen = () => {
+  const list = [['📖', STORY, 'bed'], ['🦜', STORIES.meethu], ['🌱', STORIES.beej]];
+  st = {};
+  box().innerHTML = `<p class="sub">${esc(u(LISTEN.h))}</p><div class="tiles">${list.map(([e, S], i) => `<button class="tile c${[1, 2, 3][i]}" data-listen="${i}"><span class="e">${e}</span><b>${esc(nameFill(u(S.title), LI(), S))}</b></button>`).join('')}</div>`;
+  st.list = list; later(() => sayQ(uv(LISTEN.h)), 300);
+};
+
 // ---------------- screen
 const GAMES = {
   gayab: () => rounds(gayab), jigsaw, maze, teer: coding, loop: coding, raasta: coding, galti: coding,
@@ -931,6 +1020,8 @@ const GAMES = {
   chumbak: () => sortGame(VIGYAN.chumbak), tairna: () => sortGame(VIGYAN.tairna), indradhanush: rainbow, titli: () => orderGame(VIGYAN.titli), dino: () => learn(VIGYAN.dino), antariksh: () => learn(VIGYAN.antariksh),
   jhande: () => learn(DUNIYA.jhande), hello, mausam, aasmaan: () => sortGame(DUNIYA.aasmaan), paudhe: () => orderGame(DUNIYA.paudhe), janwar, paani: () => sortGame(DUNIYA.paani),
   timer: sleepTimer, neend: taaraSleepy, kahani: bedStory, lori: loriSong,
+  sone: bedStory, chitra: () => storyPlay(STORIES.meethu), naam: () => storyPlay(STORIES.beej), suno: listen,
+  kavita: () => songPlay(SONGS.kavita), baalgeet: () => songPlay(SONGS.baalgeet), gintigeet: () => songPlay(SONGS.gintigeet),
 };
 export const GAME_IDS = Object.keys(GAMES);
 const bar = (title) => `<div class="bar"><button class="round" data-k="up" aria-label="${esc(u(UI.back))}">⬅️</button><h1>${esc(title)}</h1><button class="round" data-k="say" aria-label="${esc(u(UI.listen))}">🔊</button></div>`;
@@ -976,9 +1067,13 @@ export const mount = (api, el, sec, g, title) => {
     if (d.k === 'savecert') { (A.gate || ((f) => f()))(saveCert); return; }
     if (d.k === 'fdemo') { fluteDemo(); return; }
     if (d.k === 'sleepstop') { sleepEnd(); document.documentElement.classList.remove('nt-night'); unmount(); A.up(section); return; }
+    if (d.listen != null) { const [, S, art] = st.list[+d.listen]; A.pop(); storyPlay(art ? Object.assign({ art }, S) : S, true, true); return; }
+    if (d.k === 'storyagain') { document.getElementById('kdone').hidden = true; storyPlay(st.S, st.auto, st.listen); return; }
+    if (d.k === 'songplay') { songStart(); return; }
+    if (d.k === 'songread') { songRead(); return; }
     if (d.k === 'reread') { readPage(); return; }
     if (d.k === 'pprev' && st.p > 0) { st.auto = false; st.p--; drawPage(); return; }
-    if (d.k === 'pnext' && st.p < STORY.pages.length - 1) { st.p++; drawPage(); return; }
+    if (d.k === 'pnext' && st.p < st.S.pages.length - 1) { st.p++; drawPage(); return; }
     if (d.k === 'pauto') { st.auto = true; drawPage(); return; }
     if (d.k === 'golori') { unmount(); location.replace('#sona/lori'); return; }
     if (d.k === 'loriplay') { loriPlay(); return; }
@@ -996,7 +1091,8 @@ export const mount = (api, el, sec, g, title) => {
     if (d.k === 'hagain') { if (st.R) st.R.speak(); return; }
     if (d.k === 'bandstop') { st.on.clear(); document.querySelectorAll('.kani').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); if (st.iv) { clearInterval(st.iv); st.iv = null; } return; }
     if (d.k === 'say') {
-      if (game === 'kahani') readPage();
+      if (st.S && st.S.pages) readPage();
+      else if (st.S && st.S.lines) songRead();
       else if (game === 'lori') loriRead();
       else if (st.R) st.R.speak();
       else if (st.cur) sayItem(st.cur.it);

@@ -312,3 +312,78 @@ export const STORY_UI = {
   lori: L4('🎶 लोरी सुनो', '🎶 Hear the lullaby', '🎶 Lori suno', '🎶 ঘুমপাড়ানি শোনো'),
   again: L4('🔁 फिर से', '🔁 Again', '🔁 Phir se', '🔁 আবার'),
 };
+
+// ---------------- Songs + stories, approved by the user on 5 Dec 2026 ("Ok"). Our own words and tunes.
+// Song line: [words, picture, tune phrase, rest beats after it (time to do the action)]
+export const SONGS = {
+  kavita: { title: L4('लाल टमाटर', 'Red, Red Tomato', 'Laal Tamatar', 'লাল টমেটো'), beat: 380, lines: [
+    [L4('लाल-लाल टमाटर, गोल-मटोल,', 'Red, red tomato, round and bright,', 'Laal-laal tamatar, gol-matol,', 'লাল টুকটুক টমেটো গোল,'), '🍅', 0],
+    [L4('बोला मुझसे, "मुझको तोल!"', 'Said, "Please weigh me, am I light?"', 'Bola mujhse, "Mujhko tol!"', 'বলল আমায়, "আমায় তোল!"'), '⚖️', 1],
+    [L4('तराज़ू पर जब बैठ गया,', 'He sat upon the scale, and whee!', 'Taraazu par jab baith gaya,', 'দাঁড়িপাল্লায় যেই না বসল,'), '🍅', 2],
+    [L4('धम्म से नीचे लुढ़क गया!', 'He rolled right off, as quick can be!', 'Dhamm se neeche ludhak gaya!', 'ধপাস করে নিচে খসল!'), '💥', 3],
+    [L4('हँस के बोले आलू भाई,', 'Potato laughed, "Oh brother dear,', 'Hans ke bole Aaloo Bhai,', 'আলুভাই হেসে কয়,'), '🥔', 0],
+    [L4('"भैया, चोट तो नहीं आई?"', 'Are you hurt? I’m right here!"', '"Bhaiya, chot to nahin aayi?"', '"চোট লাগেনি তো, ভাই, নিশ্চয়?"'), '🤗', 1],
+    [L4('टमाटर बोला, "ना रे ना,', 'Tomato said, "No, no, not me!', 'Tamatar bola, "Na re na,', 'টমেটো বলে, "না রে না,'), '🍅', 2],
+    [L4('चलो, मिलकर बनाएँ खाना!"', 'Let’s cook a meal for you and me!"', 'Chalo, milkar banaayein khaana!"', 'চলো সবাই করি রান্না!"'), '🍲', 3],
+  ] },
+  baalgeet: { title: L4('आओ खेलें तारा के साथ', 'Come and Play with Taara', 'Aao Khelein Taara ke Saath', 'এসো খেলি তারার সঙ্গে'), beat: 400, drum: true, lines: [
+    [L4('तारा बोली, "आओ खेलें!"', 'Taara said, "Come, let’s play!"', 'Taara boli, "Aao khelein!"', 'তারা বলল, "এসো খেলি!"'), '⭐', 3],
+    [L4('हाथ हिलाओ, हिल-हिल-हिल!', 'Wave your hands, wave-wave-wave!', 'Haath hilao, hil-hil-hil!', 'হাত নাড়ো, নাড়ো-নাড়ো-নাড়ো!'), '👋', 0, 4],
+    [L4('ताली बजाओ, ताली-ताली!', 'Clap your hands, clap-clap-clap!', 'Taali bajao, taali-taali!', 'তালি দাও, তালি-তালি!'), '👏', 2, 4],
+    [L4('हम हैं नन्हे तारे, चमकें सारे-सारे!', 'We are little stars, shining near and far!', 'Hum hain nanhe taare, chamkein saare-saare!', 'আমরা ছোট্ট তারা, ঝলমল করি সারা!'), '🌟', 4],
+    [L4('पैर पटको, धम-धम-धम!', 'Stamp your feet, stamp-stamp-stamp!', 'Pair patko, dham-dham-dham!', 'পা ঠোকো, ধপ-ধপ-ধপ!'), '🦶', 0, 4],
+    [L4('गोल घूमो, घूम-घूम-घूम!', 'Spin around, round-round-round!', 'Gol ghoomo, ghoom-ghoom-ghoom!', 'গোল করে ঘোরো, ঘোরো-ঘোরো!'), '🌀', 2, 4],
+    [L4('हम हैं नन्हे तारे, चमकें सारे-सारे!', 'We are little stars, shining near and far!', 'Hum hain nanhe taare, chamkein saare-saare!', 'আমরা ছোট্ট তারা, ঝলমল করি সারা!'), '🌟', 4],
+    [L4('ऊपर कूदो, कूद-कूद-कूद!', 'Jump up high, jump-jump-jump!', 'Upar koodo, kood-kood-kood!', 'ওপরে লাফাও, লাফ-লাফ-লাফ!'), '🦘', 0, 4],
+    [L4('धीरे बैठो… श्श्श्श…', 'Now sit down slowly… shhh…', 'Dheere baitho… shhh…', 'আস্তে বসো… শশশ…'), '🤫', 5],
+  ], chorus: [3, 6] },
+  gintigeet: { title: L4('तारे गिनो', 'Count the Stars', 'Taare Gino', 'তারা গোনো'), beat: 380, count: true, lines: [
+    [L4('एक तारा चमका, टिम-टिम-टिम,', 'One little star went twinkle, twink,', 'Ek taara chamka, tim-tim-tim,', 'এক তারা জ্বলে, মিটমিট-মিট,'), '1', 0],
+    [L4('दो तारे आए, झिलमिल-झिम।', 'Two little stars came, wink-wink-wink.', 'Do taare aaye, jhilmil-jhim.', 'দুই তারা এল, ঝিকমিক-ঝিক।'), '2', 1],
+    [L4('तीन तारे बोले, "हम भी हैं यहाँ!"', 'Three little stars said, "We’re here too!"', 'Teen taare bole, "Hum bhi hain yahaan!"', 'তিন তারা বলে, "আমরাও আছি!"'), '3', 2],
+    [L4('चार तारे पूछें, "चाँद है कहाँ?"', 'Four little stars asked, "Moon, where are you?"', 'Chaar taare poochhein, "Chaand hai kahaan?"', 'চার তারা বলে, "চাঁদ, কোথায় আছ?"'), '4', 3],
+    [L4('पाँच तारे मिलकर गाएँ गाना,', 'Five little stars all sang a song,', 'Paanch taare milkar gaayein gaana,', 'পাঁচ তারা মিলে গায় গান,'), '5', 0],
+    [L4('छह तारे बोले, "हमें भी आना!"', 'Six little stars said, "Can we come along?"', 'Chhah taare bole, "Humein bhi aana!"', 'ছয় তারা এসে ধরে তান।'), '6', 1],
+    [L4('सात तारे खेलें छुपन-छुपाई,', 'Seven little stars played hide-and-seek,', 'Saat taare khelein chhupan-chhupaai,', 'সাত তারা খেলে লুকোচুরি,'), '7', 2],
+    [L4('आठ तारे ढूँढें, "कहाँ हो भाई?"', 'Eight little stars said, "Let me peek!"', 'Aath taare dhoondhein, "Kahaan ho bhai?"', 'আট তারা খোঁজে ঘুরি ঘুরি।'), '8', 3],
+    [L4('नौ तारे चमके, जैसे दीये,', 'Nine little stars shone like a light,', 'Nau taare chamke, jaise diye,', 'নয় তারা জ্বলে প্রদীপের মতো,'), '9', 0],
+    [L4('दस तारे बोले, "हम सब तुम्हारे लिए!"', 'Ten little stars said, "We shine for you tonight!"', 'Das taare bole, "Hum sab tumhare liye!"', 'দশ তারা বলে, "আমরা তোমার, যত!"'), '10', 4],
+  ] },
+};
+export const SONG_UI = {
+  play: L4('▶ गाना बजाओ', '▶ Play the song', '▶ Gaana bajao', '▶ গান বাজাও'),
+  pause: L4('⏸ रोको', '⏸ Pause', '⏸ Roko', '⏸ থামাও'),
+  read: L4('🔊 बोलकर सुनाओ', '🔊 Read it aloud', '🔊 Bolkar sunao', '🔊 পড়ে শোনাও'),
+  hint: L4('गाना बजेगा, तुम साथ में गाओ और करके दिखाओ!', 'The song plays: sing along and do the actions!', 'Gaana bajega, tum saath mein gaao aur karke dikhao!', 'গান বাজবে, তুমি সঙ্গে গাও আর করে দেখাও!'),
+  done: L4('वाह, कितना सुंदर गाया! 🎵', 'Lovely singing! 🎵', 'Waah, kitna sundar gaaya! 🎵', 'বাহ, কী সুন্দর গাইলে! 🎵'),
+};
+export const STORIES = {
+  meethu: { art: 'meethu', title: L4('मीठू का नया घोंसला', 'Meethu’s New Nest', 'Meethu ka Naya Ghonsla', 'মিঠুর নতুন বাসা'),
+    ask: L4('मम्मी-पापा पूछें: तुमने कभी किसी की मदद की है? 💛', 'Mummy or Papa, ask: have you ever helped someone? 💛', 'Mummy-Papa poochhein: tumne kabhi kisi ki madad ki hai? 💛', 'মা-বাবা জিজ্ঞেস করুন: তুমি কখনো কাউকে সাহায্য করেছ? 💛'),
+    pages: [
+      ['tree', L4('एक बड़े आम के पेड़ पर मीठू तोता रहता था। मीठू को गाना बहुत पसंद था।', 'Meethu the parrot lived in a big mango tree. Meethu loved to sing.', 'Ek bade aam ke ped par Meethu tota rehta tha. Meethu ko gaana bahut pasand tha.', 'একটা বড় আমগাছে থাকত মিঠু টিয়া। মিঠু গান গাইতে খুব ভালোবাসত।')],
+      ['rain', L4('एक दिन ज़ोर की बारिश आई। हवा चली, सर्र-सर्र! मीठू का घोंसला उड़ गया।', 'One day a big rain came. The wind blew, whoosh-whoosh! Meethu’s nest flew away.', 'Ek din zor ki baarish aayi. Hawa chali, sarr-sarr! Meethu ka ghonsla ud gaya.', 'একদিন খুব জোরে বৃষ্টি এল। হাওয়া বইল, সাঁই-সাঁই! মিঠুর বাসা উড়ে গেল।')],
+      ['wet', L4('मीठू भीग गया। "अब मैं कहाँ रहूँगा?" मीठू उदास हो गया।', 'Meethu got all wet. "Where will I live now?" Meethu felt sad.', 'Meethu bheeg gaya. "Ab main kahaan rahunga?" Meethu udaas ho gaya.', 'মিঠু ভিজে গেল। "এখন আমি কোথায় থাকব?" মিঠুর মন খারাপ হয়ে গেল।')],
+      ['squirrel', L4('गिलहरी आई। "उदास मत हो, मीठू! मैं तिनके लाती हूँ।"', 'Squirrel came. "Don’t be sad, Meethu! I’ll bring some twigs."', 'Gilehri aayi. "Udaas mat ho, Meethu! Main tinke laati hoon."', 'কাঠবিড়ালি এল। "মন খারাপ কোরো না, মিঠু! আমি খড়কুটো আনছি।"')],
+      ['helpers', L4('चिड़िया आई, "मैं नरम पत्ते लाती हूँ!" हाथी आया, "मैं सूँड से सब ऊपर पहुँचाता हूँ!"', 'Little Bird came, "I’ll bring soft leaves!" Elephant came, "I’ll lift everything up with my trunk!"', 'Chidiya aayi, "Main naram patte laati hoon!" Haathi aaya, "Main soond se sab upar pahunchaata hoon!"', 'চড়ুই এল, "আমি নরম পাতা আনছি!" হাতি এল, "আমি শুঁড় দিয়ে সব ওপরে তুলে দিচ্ছি!"')],
+      ['build', L4('सबने मिलकर नया घोंसला बनाया, पहले से भी सुंदर।', 'Together they built a new nest, even prettier than before.', 'Sabne milkar naya ghonsla banaya, pehle se bhi sundar.', 'সবাই মিলে নতুন বাসা বানাল, আগের চেয়েও সুন্দর।')],
+      ['sing', L4('मीठू बहुत खुश हुआ। उसने सबके लिए एक प्यारा गाना गाया।', 'Meethu was so happy. He sang a lovely song for everyone.', 'Meethu bahut khush hua. Usne sabke liye ek pyaara gaana gaaya.', 'মিঠু খুব খুশি হলো। সে সবার জন্য একটা মিষ্টি গান গাইল।')],
+      ['end', L4('मिलकर काम करें, तो हर मुश्किल आसान! 💛', 'When we work together, every hard thing becomes easy! 💛', 'Milkar kaam karein, to har mushkil aasaan! 💛', 'সবাই মিলে কাজ করলে সব কঠিন কাজ সহজ! 💛')],
+    ] },
+  beej: { art: 'beej', title: L4('{n} और जादुई बीज', '{n} and the Magic Seed', '{n} aur Jaadui Beej', '{n} আর জাদুর বীজ'),
+    friend: L4('नन्हे दोस्त', 'Little Friend', 'Nanhe dost', 'ছোট্ট বন্ধু'),
+    pages: [
+      ['seed', L4('एक सुबह {n} को बगीचे में एक चमकता हुआ बीज मिला। ✨', 'One morning, {n} found a shiny seed in the garden. ✨', 'Ek subah {n} ko bagiche mein ek chamakta hua beej mila. ✨', 'এক সকালে {n} বাগানে একটা ঝকঝকে বীজ খুঁজে পেল। ✨')],
+      ['taara', L4('तारा बोली, "{n}, यह जादुई बीज है! इसे मिट्टी में लगाओ।"', 'Taara said, "{n}, this is a magic seed! Plant it in the soil."', 'Taara boli, "{n}, yeh jaadui beej hai! Ise mitti mein lagao."', 'তারা বলল, "{n}, এটা জাদুর বীজ! মাটিতে পুঁতে দাও।"')],
+      ['plant', L4('{n} ने गड्ढा खोदा, बीज लगाया और पानी डाला। "बढ़ जा, बीज, बढ़ जा!"', '{n} dug a hole, planted the seed and gave it water. "Grow, little seed, grow!"', '{n} ne gaddha khoda, beej lagaya aur paani daala. "Badh ja, beej, badh ja!"', '{n} গর্ত খুঁড়ল, বীজ পুঁতল আর জল দিল। "বড় হ, বীজ, বড় হ!"')],
+      ['night', L4('रात को चाँद ने बीज को देखा और मुस्कुराया।', 'At night, the Moon looked at the seed and smiled.', 'Raat ko chaand ne beej ko dekha aur muskuraaya.', 'রাতে চাঁদ বীজটাকে দেখে হাসল।')],
+      ['tree', L4('सुबह {n} ने खिड़की खोली… वाह! वहाँ एक बड़ा पेड़ था!', 'In the morning, {n} opened the window… wow! There stood a big tree!', 'Subah {n} ne khidki kholi… waah! Wahaan ek bada ped tha!', 'সকালে {n} জানলা খুলল… বাহ! সেখানে একটা বড় গাছ!')],
+      ['fruits', L4('पेड़ पर लाल, पीले, नीले, हरे, रंग-बिरंगे फल लगे थे!', 'The tree was full of fruits: red, yellow, blue, green, every colour!', 'Ped par laal, peele, neele, hare, rang-birange phal lage the!', 'গাছে লাল, হলুদ, নীল, সবুজ, রংবেরঙের ফল ধরেছে!')],
+      ['share', L4('{n} ने फल तोड़े और सब दोस्तों को बाँटे। सब खुश हो गए।', '{n} picked the fruits and shared them with all the friends. Everyone was happy.', '{n} ne phal tode aur sab doston ko baante. Sab khush ho gaye.', '{n} ফল পাড়ল আর সব বন্ধুকে ভাগ করে দিল। সবাই খুশি হলো।')],
+      ['end', L4('पेड़ ने धीरे से कहा, "जो बाँटता है, उसका बगीचा सबसे बड़ा होता है।" 🌳', 'The tree whispered, "The one who shares has the biggest garden of all." 🌳', 'Ped ne dheere se kaha, "Jo baant-ta hai, uska bagicha sabse bada hota hai." 🌳', 'গাছ আস্তে বলল, "যে ভাগ করে, তার বাগানই সবচেয়ে বড়।" 🌳')],
+    ] },
+};
+export const LISTEN = {
+  h: L4('कौन सी कहानी सुनोगे? आँखें बंद करके सुनो 🎧', 'Which story shall we hear? Close your eyes and listen 🎧', 'Kaun si kahani sunoge? Aankhein band karke suno 🎧', 'কোন গল্প শুনবে? চোখ বন্ধ করে শোনো 🎧'),
+  end: L4('कहानी खत्म! कैसी लगी? 💛', 'The end! Did you like it? 💛', 'Kahani khatam! Kaisi lagi? 💛', 'গল্প শেষ! কেমন লাগল? 💛'),
+};

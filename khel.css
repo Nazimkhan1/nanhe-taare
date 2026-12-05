@@ -261,3 +261,16 @@ html.nt-night body { background: #1B1F4B; } html.nt-night .bar h1 { color: #FFF3
 .lline.on { background: rgba(255,243,191,.18); color: #FFE066; opacity: 1; transform: scale(1.04); }
 .ksmall { position: relative; font-size: 14px; opacity: .75; margin: 0 0 4px; }
 .knightbox { background: linear-gradient(180deg, #2C2A63, #463D86); color: #FFF3BF; } .knightbox .plus { color: #FFE066; }
+/* songs (batch C) */
+.ksongtop { position: relative; display: grid; place-items: center; height: 170px; border-radius: 28px; background: linear-gradient(180deg, #FFF3BF, #FFE8CC); margin: 0 0 6px; overflow: hidden; }
+.ksongtop.night { background: linear-gradient(180deg, #1F2055, #3B2F6B); }
+.ksongpic { font-size: 110px; } .ksongpic.pop, .kcountn.pop { animation: popIn .45s cubic-bezier(.2,.9,.3,1.6); }
+.kcountsky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cst { opacity: 0; transition: opacity .4s; } .cst.in { opacity: 1; animation: twinkle 2.5s ease-in-out infinite; }
+.kcountn { position: relative; font-size: 72px; font-weight: 800; color: #FFE066; text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.ksong { display: flex; flex-direction: column; gap: 8px; margin: 0 0 10px; }
+.ksong .sline.chorus { background: #FFF4E0; border: 2px dashed #FFD8A8; }
+.ksong .sline.on.chorus { border: 3px solid var(--orange); }
+.ksmall2 { text-align: center; color: var(--muted); font-weight: 700; font-size: 14px; margin: 0; }
+.kscene.dim { filter: brightness(.75) saturate(.8); }
+.ksongbtn { margin: 0 0 12px; }
