@@ -133,6 +133,16 @@
     saveBtn: ['💾 सेव करो', '💾 Save', '💾 Save karo', '💾 সেভ করো'],
     nextPic: ['➡️ अगली तस्वीर', '➡️ Next picture', '➡️ Agli tasveer', '➡️ পরের ছবি'],
     savedOk: ['तस्वीर सेव हो गई ✅', 'Picture saved ✅', 'Tasveer save ho gayi ✅', 'ছবি সেভ হয়েছে ✅'],
+    galTitle: ['मेरी गैलरी', 'My gallery', 'Meri gallery', 'আমার গ্যালারি'],
+    galOne: ['1 तस्वीर', '1 picture', '1 tasveer', '1টি ছবি'],
+    galCount: ['{n} तस्वीरें', '{n} pictures', '{n} tasveerein', '{n}টি ছবি'],
+    galEmpty: ['गैलरी अभी खाली है। एक तस्वीर में पूरा रंग भरो, वो यहाँ दीवार पर लग जाएगी!', 'The gallery is empty. Colour a whole picture and it will go up on this wall!', 'Gallery abhi khaali hai. Ek tasveer mein poora rang bharo, woh yahan deewar par lag jayegi!', 'গ্যালারি এখন খালি। একটা পুরো ছবিতে রং করো, সেটা এখানে দেয়ালে টাঙানো হবে!'],
+    galSay: ['यह रही तुम्हारी गैलरी! कितनी सुंदर तस्वीरें!', 'Here is your gallery! Such beautiful pictures!', 'यह रही तुम्हारी गैलरी! कितनी सुंदर तस्वीरें!', 'এই তোমার গ্যালারি! কী সুন্দর ছবি!'],
+    galAdded: ['🖼️ गैलरी में लग गई!', '🖼️ Put up in your gallery!', '🖼️ Gallery mein lag gayi!', '🖼️ গ্যালারিতে টাঙানো হলো!'],
+    galOpen: ['🖼️ मेरी गैलरी', '🖼️ My gallery', '🖼️ Meri gallery', '🖼️ আমার গ্যালারি'],
+    galAgain: ['🎨 फिर से रंगो', '🎨 Colour again', '🎨 Phir se rango', '🎨 আবার রং করো'],
+    galRemove: ['🗑️ हटाओ', '🗑️ Remove', '🗑️ Hatao', '🗑️ সরাও'],
+    galRemoved: ['तस्वीर हटा दी', 'Picture removed', 'Tasveer hata di', 'ছবি সরানো হলো'],
     byName: ['{n} की बनाई तस्वीर', 'Coloured by {n}', '{n} ki banayi tasveer', '{n}-এর আঁকা ছবি'],
     todayPlay: ['आज का खेल', "Today's pick", 'Aaj ka khel', 'আজকের খেলা'],
     todaySay: ['चलो, आज यह करें!', "Let's do this today!", 'चलो, आज यह करें!', 'চলো, আজ এটা করি!'],
@@ -725,9 +735,50 @@
     return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" ${big ? `role="img" aria-label="${esc(pick(p[1]))}"` : 'aria-hidden="true"'}><rect width="300" height="300" fill="#fff"/>${parts}</svg>`;
   };
   const isDone = (id) => { const p = PICS().find((x) => x[0] === id); const f = fillsOf(id); const n = (p[2].join('').match(/data-r/g) || []).length; return n > 0 && f.length >= n && f.slice(0, n).every((c) => c && c.toLowerCase() !== '#fff' && c.toLowerCase() !== '#ffffff'); };
+  // Meri gallery: every finished picture is kept as a snapshot (newest first), so the child can colour it again
+  const GAL_MAX = 40;
+  const gallery = () => {
+    if (store.get('nt-gallery', null) === null) { // first visit: hang the pictures already finished before the gallery existed
+      const rd = store.get('nt-rdone', {});
+      store.set('nt-gallery', PICS().filter((p) => rd[p[0]] && isDone(p[0])).map((p) => ({ p: p[0], f: fillsOf(p[0]), d: rd[p[0]] })));
+    }
+    return store.get('nt-gallery', []).filter((g) => PICS().some((p) => p[0] === g.p));
+  };
+  const addToGallery = (id, fills) => {
+    gallery(); const g = store.get('nt-gallery', []); const key = fills.join();
+    if (g.some((x) => x.p === id && x.f.join() === key)) return false;
+    g.unshift({ p: id, f: fills, d: today() }); store.set('nt-gallery', g.slice(0, GAL_MAX)); return true;
+  };
+  const galN = (n) => (n === 1 ? t('galOne') : t('galCount').replace('{n}', n));
+  const galDate = (d) => { const [y, m, dd] = d.split('-').map(Number); try { return new Date(y, m - 1, dd).toLocaleDateString(lang === 'bn' ? 'bn-IN' : lang === 'en' ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'short' }); } catch (e) { return d; } };
+  const renderGallery = () => {
+    const g = gallery(); const P = (id) => PICS().find((x) => x[0] === id);
+    $app.innerHTML = `${bar(t('galTitle'), true)}
+      ${g.length ? `<p class="sub">${esc(galN(g.length))}</p><div class="gwall">${g.map((x, i) => `<button class="gframe" data-gal="${i}" style="--tilt:${[-2.5, 1.8, -1.2, 2.4, -1.9, 1.1][i % 6]}deg"><span class="gpin" aria-hidden="true"></span>${picSvg(P(x.p), x.f, false)}<b>${esc(pick(P(x.p)[1]))}</b><small>${esc(galDate(x.d))}</small></button>`).join('')}</div>`
+        : `<div class="gempty"><img src="img/taara/taara-wave.svg" alt="" width="120" height="120"><p>${esc(t('galEmpty'))}</p><button class="btn" data-act="up">🖍️ ${esc(pick(SCREENS.find((s) => s.id === 'rang').n))}</button></div>`}
+      <div class="done" id="done" hidden></div>`;
+    say(speakText(g.length ? T.galSay : T.galEmpty));
+  };
+  const galShow = (i) => {
+    const x = gallery()[i]; if (!x) return; const p = PICS().find((q) => q[0] === x.p);
+    const box = document.getElementById('done'); box.hidden = false;
+    box.innerHTML = `<div class="donebox gbig"><div class="gbigpic">${picSvg(p, x.f, true)}</div><h2>${esc(pick(p[1]))}</h2><p class="sub">${esc(galDate(x.d))}</p>
+      <div class="wnav"><button class="btn ghost" data-gt="save" data-i="${i}">${esc(t('saveBtn'))}</button><button class="btn" data-gt="again" data-i="${i}">${esc(t('galAgain'))}</button></div>
+      <button class="btn ghost gdel" data-gt="del" data-i="${i}">${esc(t('galRemove'))}</button><button class="closex" data-gt="close" aria-label="✕">✕</button></div>`;
+    say(speakText(p[1]));
+  };
+  const galTool = (a, i) => {
+    const all = gallery(); const x = all[i];
+    if (a === 'close' || !x) { document.getElementById('done').hidden = true; return; }
+    const p = PICS().find((q) => q[0] === x.p);
+    if (a === 'save') askGate(() => savePng(p, x.f));
+    else if (a === 'again') { store.set(`nt-fill-${x.p}`, []); go(`rang/${x.p}`); }
+    else if (a === 'del') askGate(() => { const keep = all.filter((_, j) => j !== i); store.set('nt-gallery', keep); toast(t('galRemoved')); renderGallery(); });
+  };
   const renderRangHub = () => {
-    const done = store.get('nt-rdone', {});
+    const done = store.get('nt-rdone', {}); const gn = gallery().length;
     $app.innerHTML = `${secHead(pick(SCREENS.find((s) => s.id === 'rang').n))}<p class="sub">${esc(t('rangPick'))}</p>
+      <button class="galcard" data-gallery="1"><span class="galic" aria-hidden="true">🖼️</span><span><b>${esc(t('galTitle'))}</b><small>${esc(gn ? galN(gn) : '✨')}</small></span>${gallery().slice(0, 3).map((x) => `<i class="galmini">${picSvg(PICS().find((q) => q[0] === x.p), x.f, false)}</i>`).join('')}</button>
       <div class="pics">${PICS().map((p) => `<button class="picc" data-pic="${p[0]}">${done[p[0]] ? '<span class="pstar" aria-hidden="true">⭐</span>' : ''}${picSvg(p, fillsOf(p[0]), false)}<b>${esc(pick(p[1]))}</b></button>`).join('')}</div>${footNote()}`;
   };
   const colorClip = (c) => `https://nextgrade.in/assets/kids-audio/${lang === 'bn' ? 'bn' : lang === 'en' ? 'en' : 'hi'}/colours-${c[1]}.mp3`;
@@ -756,15 +807,17 @@
     const rd = store.get('nt-rdone', {}); const first = rd[rpic[0]] !== today();
     rd[rpic[0]] = today(); store.set('nt-rdone', rd);
     if (first) addStar(1);
+    const hung = addToGallery(rpic[0], fillsOf(rpic[0]));
     chime(); setTimeout(() => say(speakText(T.rangDoneSay)), 250);
     const box = document.getElementById('done'); box.hidden = false;
     box.innerHTML = `<div class="donebox"><div class="burst" aria-hidden="true">${['⭐', '🌟', '✨', '🎨', '⭐', '🌈', '✨', '🖍️'].map((x, j) => `<i style="--a:${j * 45}deg">${x}</i>`).join('')}</div>
-      <div class="mini">${picSvg(rpic, fillsOf(rpic[0]), false)}</div><h2>${esc(t('rangDone'))}</h2>${first ? '<p class="plus">+1 ⭐</p>' : ''}
-      <div class="wnav"><button class="btn ghost" data-rt="save">${esc(t('saveBtn'))}</button><button class="btn" data-rt="next">${esc(t('nextPic'))}</button></div><button class="closex" data-rt="close" aria-label="✕">✕</button></div>`;
+      <div class="mini">${picSvg(rpic, fillsOf(rpic[0]), false)}</div><h2>${esc(t('rangDone'))}</h2>${first ? '<p class="plus">+1 ⭐</p>' : ''}${hung ? `<p class="ghung">${esc(t('galAdded'))}</p>` : ''}
+      <div class="wnav"><button class="btn ghost" data-rt="gallery">${esc(t('galOpen'))}</button><button class="btn" data-rt="next">${esc(t('nextPic'))}</button></div>
+      <button class="btn ghost gdel" data-rt="again">${esc(t('galAgain'))}</button><button class="closex" data-rt="close" aria-label="✕">✕</button></div>`;
   };
-  const savePng = () => {
+  const savePng = (pic = rpic, fills = null) => {
     const p = profile() || {};
-    const svg = document.querySelector('#board svg') || new DOMParser().parseFromString(picSvg(rpic, fillsOf(rpic[0]), true), 'image/svg+xml').documentElement;
+    const svg = (!fills && document.querySelector('#board svg')) || new DOMParser().parseFromString(picSvg(pic, fills || fillsOf(pic[0]), true), 'image/svg+xml').documentElement;
     const img = new Image();
     img.onload = () => {
       const W = 1080; const H = 1240; const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
@@ -772,10 +825,10 @@
       g.fillStyle = '#fff'; g.beginPath(); g.roundRect(60, 60, 960, 960, 48); g.fill();
       g.drawImage(img, 90, 90, 900, 900);
       g.fillStyle = '#3B2A1A'; g.textAlign = 'center'; g.font = '800 64px "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif';
-      g.fillText(p.name ? t('byName').replace('{n}', p.name) : pick(rpic[1]), W / 2, 1110);
+      g.fillText(p.name ? t('byName').replace('{n}', p.name) : pick(pic[1]), W / 2, 1110);
       g.fillStyle = '#7A6650'; g.font = '700 36px "Baloo 2", sans-serif'; g.fillText('⭐ Nanhe Taare · nanhe-taare.nextgrade.in', W / 2, 1180);
       c.toBlob((blob) => {
-        const name = `nanhe-taare-${rpic[0]}.png`; const file = new File([blob], name, { type: 'image/png' });
+        const name = `nanhe-taare-${pic[0]}.png`; const file = new File([blob], name, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).then(() => toast(t('savedOk'))).catch(() => {}); return; }
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t('savedOk'));
       }, 'image/png');
@@ -786,7 +839,9 @@
     const board = document.getElementById('board');
     if (a === 'undo') { const u = rundo.pop(); if (u) { u.forEach(([el, f]) => el.setAttribute('fill', f)); saveFills(); tone([[330, 0.1]]); } }
     else if (a === 'clear') { const els = [...board.querySelectorAll('[data-r]')]; if (els.some((el) => el.getAttribute('fill') !== '#fff')) { rundo.push(els.map((el) => [el, el.getAttribute('fill')])); els.forEach((el) => el.setAttribute('fill', '#fff')); saveFills(); tone([[260, 0.2]]); } }
-    else if (a === 'save') askGate(savePng);
+    else if (a === 'save') askGate(() => savePng());
+    else if (a === 'gallery') go('rang/gallery');
+    else if (a === 'again') { store.set(`nt-fill-${rpic[0]}`, []); renderBoard(rpic[0]); }
     else if (a === 'close') document.getElementById('done').hidden = true;
     else if (a === 'next') { const ps = PICS(); const i = ps.findIndex((x) => x[0] === rpic[0]); location.replace(`#rang/${ps[(i + 1) % ps.length][0]}`); }
   };
@@ -867,7 +922,7 @@
     else if (r === 'mummy-papa') renderParents();
     else if (r === 'seekho' && subRoute()) renderCards(subRoute());
     else if (TRACKS[r]) { if (subRoute()) renderLesson(subRoute()); else renderHindiHub(); }
-    else if (r === 'rang') { if (subRoute()) renderBoard(subRoute()); else renderRangHub(); }
+    else if (r === 'rang') { if (subRoute() === 'gallery') renderGallery(); else if (subRoute()) renderBoard(subRoute()); else renderRangHub(); }
     else if (r === 'yatra' && subRoute()) renderTrip();
     else if (GAME_SECS.includes(r) && subRoute()) renderKhel(r, subRoute());
     else renderSection(SCREENS.find((s) => s.id === r));
@@ -921,6 +976,9 @@
     if (d.pic) { go(`rang/${d.pic}`); return; }
     if (d.rc != null) { rangColor(+d.rc); return; }
     if (d.rt) { rangTool(d.rt); return; }
+    if (d.gallery) { say(speakText(T.galTitle)); go('rang/gallery'); return; }
+    if (d.gal != null) { galShow(+d.gal); return; }
+    if (d.gt) { galTool(d.gt, +d.i); return; }
     if (d.set) { const it = SCREENS[0].items[+d.k]; say(speakText(it[1])); go(`seekho/${d.set}`); return; }
     if (d.card) { cardAct(d.card); return; }
     if (d.hl) { pop(); go(`${TR()}/${d.hl}`); return; }
@@ -928,7 +986,7 @@
     if (d.hq != null) { answerQ(b, d.hq); return; }
     if (d.act === 'speak' && card) { playCard(); return; }
     if (d.act === 'speak' && TRACKS[r]) { if (les) hAct(les.quiz ? 'qplay' : 'tap'); else say(speakText(T[TRACKS[r].title])); return; }
-    if (d.act === 'speak' && r === 'rang') { const pc = subRoute() && PICS().find((x) => x[0] === subRoute()); say(pc ? speakText(pc[1]) : speakText(T.rangPick)); return; }
+    if (d.act === 'speak' && r === 'rang') { if (subRoute() === 'gallery') { say(speakText(gallery().length ? T.galSay : T.galEmpty)); return; } const pc = subRoute() && PICS().find((x) => x[0] === subRoute()); say(pc ? speakText(pc[1]) : speakText(T.rangPick)); return; }
     if (d.act === 'speak') { const s = SCREENS.find((x) => x.id === r); say(s ? `${speakText(s.n)}. ${speakText(s.s)}` : speakText(T.lockTitle)); return; }
     if (d.act === 'taara') { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); taaraFace(b.querySelector('img'), 'laugh', 1400); chime(); say(speakText(T.taaraHi)); return; }
     // welcome
