@@ -319,3 +319,10 @@ body.hasnav .app { padding-top: 6px; }
   .rangwrap .board svg { max-height: calc(100vh - 120px); }
   .rangwrap .palette { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* parents: trips panel */
+.trlist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.trrow { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: #FFF9EC; text-align: left; overflow: hidden; }
+.trrow img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #fff; }
+.trrow span { flex: 1; display: flex; flex-direction: column; } .trrow b { font-size: 17px; } .trrow small { font-size: 13px; font-weight: 700; color: var(--muted); }
+.trrow i { position: absolute; left: 0; bottom: 0; height: 4px; width: var(--p); background: linear-gradient(90deg, #FFA94D, #FF6B6B); }

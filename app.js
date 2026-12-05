@@ -106,6 +106,12 @@
     pInstalled: ['✅ ऐप फ़ोन पर लगा हुआ है', '✅ The app is installed', '✅ App phone par laga hua hai', '✅ অ্যাপটি ফোনে বসানো আছে'],
     pPrivacy: ['निजता', 'Privacy', 'Privacy', 'গোপনীয়তা'],
     pPrivacyP: ['लॉग-इन ज़रूरी नहीं, इस ऐप में कोई विज्ञापन नहीं। बिना लॉग-इन बच्चे का नाम, उम्र और तारे सिर्फ़ इसी फ़ोन में रहते हैं। मम्मी-पापा चाहें तो Google से लॉग-इन करके सिर्फ़ प्रगति अपने खाते में सेव कर सकते हैं, और कभी भी मिटा सकते हैं। बच्चों वाले हिस्से में बाहर का कोई लिंक नहीं है।', "Login is optional and there are no ads in this app. Without login the child's name, age and stars stay only on this phone. Parents may log in with Google to save just the progress to their own account, and can delete it any time. The children's part has no links that leave the app.", 'Login zaroori nahi, is app mein koi ad nahi. Bina login bachche ka naam, umar aur taare sirf isi phone mein rehte hain. Mummy-Papa chahein to Google se login karke sirf pragati apne account mein save kar sakte hain, aur kabhi bhi mita sakte hain. Bachchon wale hisse mein bahar ka koi link nahi hai.', 'লগইন জরুরি নয়, এই অ্যাপে কোনো বিজ্ঞাপন নেই। লগইন ছাড়া শিশুর নাম, বয়স আর তারা শুধু এই ফোনেই থাকে। মা-বাবা চাইলে Google দিয়ে লগইন করে শুধু অগ্রগতি নিজের অ্যাকাউন্টে সেভ করতে পারেন, যখন খুশি মুছতে পারেন। শিশুদের অংশে বাইরের কোনো লিংক নেই।'],
+    trH: ['🧳 सैर में क्या सीखा', '🧳 What the trips taught', '🧳 Sair mein kya seekha', '🧳 ভ্রমণে কী শিখল'],
+    trNone: ['अभी कोई सैर शुरू नहीं हुई। "तारा की यात्रा" साथ में खोलें?', 'No trip started yet. Open "Taara’s Trips" together?', 'Abhi koi sair shuru nahi hui. "Taara ki Yatra" saath mein kholein?', 'এখনও কোনো ভ্রমণ শুরু হয়নি। "তারার ভ্রমণ" একসাথে খুলবেন?'],
+    trAsk: ['आज बच्चे से पूछें', 'Ask your child today', 'Aaj bachche se poochhein', 'আজ শিশুকে জিজ্ঞেস করুন'],
+    trTask: ['घर पर करें', 'Do at home', 'Ghar par karein', 'বাড়িতে করুন'],
+    trWords: ['नए शब्द', 'New words', 'Naye shabd', 'নতুন শব্দ'],
+    trStops: ['{n}/5 पड़ाव', '{n}/5 stops', '{n}/5 padaav', '{n}/5 ধাপ'],
     offH: ['📥 बिना इंटरनेट के चलाएँ', '📥 Use without internet', '📥 Bina internet ke chalayein', '📥 ইন্টারনেট ছাড়া চালান'],
     offP: ['एक बार Wi-Fi पर सब डाउनलोड कर लें: सारी आवाज़ें, तस्वीरें, पाठ और सैर। फिर सफ़र में या नेट न होने पर भी सब चलेगा।', 'Download everything once on Wi-Fi: all voices, pictures, lessons and trips. Then it all works on a journey or with no network.', 'Ek baar Wi-Fi par sab download kar lein: saari awaazein, tasveerein, paath aur sair. Phir safar mein ya net na hone par bhi sab chalega.', 'একবার Wi-Fi-তে সব ডাউনলোড করে নিন: সব আওয়াজ, ছবি, পাঠ আর ভ্রমণ। তারপর যাত্রায় বা নেট না থাকলেও সব চলবে।'],
     offBtn: ['📥 सब डाउनलोड करें', '📥 Download everything', '📥 Sab download karein', '📥 সব ডাউনলোড করুন'],
@@ -566,6 +572,7 @@
     const p = profile() || {}; const snd = settings().sound;
     $app.innerHTML = `${secHead(t('lockTitle'))}
       ${weekPanel()}
+      ${tripPanel()}
       ${gpPanel()}
       ${godiPanel()}
       ${offPanel()}
@@ -658,6 +665,24 @@
     godiMode = m; renderGodi(); if (m === 'animals') say(speakText(GODI_ANIMALS[godiI % GODI_ANIMALS.length][1]));
   };
   $app.addEventListener('pointerdown', godiTouch);
+  // ---- parents: what the trips taught (from nt-trips + the trip files; the questions and tasks are the trips' own texts)
+  const TRIP_CACHE = {};
+  const trTx = (o) => (o ? o[lang === 'hinglish' ? 'hinglish' : lang === 'hi' ? 'hi' : 'en'] || o.en || '' : '');
+  const tripPanel = () => {
+    const pr = store.get('nt-trips', {}); const ids = Object.keys(pr).filter((id) => Object.keys((pr[id] || {}).done || {}).length || (pr[id] || {}).page);
+    if (!ids.length) return `<div class="panel"><h3>${esc(t('trH'))}</h3><p>${esc(t('trNone'))}</p><div class="row"><button class="choice on" data-go="yatra">🧳 ${esc(pick(SCREENS.find((x) => x.id === 'yatra').n))}</button></div></div>`;
+    const miss = ids.filter((id) => !TRIP_CACHE[id]);
+    if (miss.length) { Promise.all(miss.map((id) => fetch(`data/trips/${id}.json?v=1`).then((r) => r.json()).then((j) => { TRIP_CACHE[id] = j; }).catch(() => { TRIP_CACHE[id] = null; }))).then(() => { if (route() === 'mummy-papa' && unlocked) render(); }); return ''; }
+    const list = ids.filter((id) => TRIP_CACHE[id]).sort((a, b) => ((pr[b] || {}).at || 0) - ((pr[a] || {}).at || 0));
+    if (!list.length) return '';
+    const last = TRIP_CACHE[list[0]]; const asks = (last.parents && last.parents.ask) || []; const ask = asks.length ? asks[dayNo() % asks.length] : null;
+    const words = list.filter((id) => (pr[id].done || {}).words).flatMap((id) => Object.entries(TRIP_CACHE[id].words || {}).filter(([k, w]) => w.hi && w.en && !['aaru', 'taara', 'gudiya', 'sam', 'zoya'].includes(k)).map(([, w]) => w).map((w) => (lang === 'en' ? w.en : lang === 'hinglish' ? (w.hinglish || w.hi) : w.hi))).slice(0, 14);
+    return `<div class="panel trp"><h3>${esc(t('trH'))}</h3>
+      <div class="trlist">${list.map((id) => { const j = TRIP_CACHE[id]; const n = Object.keys(pr[id].done || {}).length; return `<button class="trrow" data-go="yatra"><img src="${j.dir}${n >= 5 ? j.sticker : j.cover}" alt="" width="44" height="44"><span><b>${esc(trTx(j.title))}</b><small>${esc(t('trStops').replace('{n}', Math.min(n, 5)))}${n >= 5 ? ' · 🏅' : ''}</small></span><i style="--p:${Math.min(n, 5) * 20}%"></i></button>`; }).join('')}</div>
+      ${ask ? `<p class="wktip">💬 <b>${esc(t('trAsk'))}:</b> ${esc(trTx(ask))}</p>` : ''}
+      ${last.task ? `<p class="wktip">🏡 <b>${esc(t('trTask'))}:</b> ${esc(trTx(last.task))}</p>` : ''}
+      ${words.length ? `<p><b>${esc(t('trWords'))}:</b> ${words.map(esc).join(' · ')}</p>` : ''}</div>`;
+  };
   // ---- Download for offline: the service worker fetches every file in data/offline.json (+ the Learn voices for this child's languages)
   let offProg = null;
   const offPanel = () => {
@@ -1132,7 +1157,7 @@
   const renderTrip = () => {
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip'); const parts = location.hash.slice(1).split('/');
-    import('./trip.js?v=3').then((m) => { tripMod = m; if (el.isConnected) m.mount(TRIP_API, el, parts[1], parts[2] || ''); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+    import('./trip.js?v=4').then((m) => { tripMod = m; if (el.isConnected) m.mount(TRIP_API, el, parts[1], parts[2] || ''); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name

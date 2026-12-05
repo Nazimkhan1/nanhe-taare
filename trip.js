@@ -69,7 +69,7 @@ const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
 const prog = () => A.store.get('nt-trips', {});
 const myProg = () => prog()[tripId] || { done: {}, page: 0 };
-const saveProg = (patch) => { const all = prog(); all[tripId] = Object.assign(myProg(), patch); A.store.set('nt-trips', all); };
+const saveProg = (patch) => { const all = prog(); all[tripId] = Object.assign(myProg(), patch, { at: Date.now() }); A.store.set('nt-trips', all); }; // at: for the parents' trip panel
 const markDone = (stop) => { const d = Object.assign({}, myProg().done, { [stop]: 1 }); saveProg({ done: d }); };
 const nextStop = () => { const d = myProg().done; const s = STOPS.find(([k]) => !d[k]); return s ? s[0] : 'end'; };
 
