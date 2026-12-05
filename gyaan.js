@@ -270,3 +270,45 @@ export const SONA = {
   ],
   slept: [(n) => `तारा सो गई… शुभ रात्रि${n ? `, ${n}` : ''}! अब तुम भी आराम करो 💛`, (n) => `Taara is asleep… good night${n ? `, ${n}` : ''}! Now you rest too 💛`, (n) => `Taara so gayi… shubh raatri${n ? `, ${n}` : ''}! Ab tum bhi aaraam karo 💛`, (n) => `তারা ঘুমিয়ে পড়েছে… শুভ রাত্রি${n ? `, ${n}` : ''}! এবার তুমিও বিশ্রাম নাও 💛`],
 };
+
+// Bedtime story + lullaby: approved by the user on 5 Dec 2026 ("OK"). {n} = the child's name.
+export const STORY = {
+  title: L4('तारा और चाँद की चादर', 'Taara and the Moon’s Blanket', 'Taara aur Chaand ki Chaadar', 'তারা আর চাঁদের চাদর'),
+  friend: L4('नन्हे दोस्त', 'little friend', 'nanhe dost', 'ছোট্ট বন্ধু'),
+  pages: [
+    ['sunset', L4('आसमान में शाम हो गई। सूरज दादा बोले, "शुभ रात्रि, तारा!" और पहाड़ के पीछे सो गए।', 'Evening came to the sky. Grandpa Sun said, "Good night, Taara!" and went to sleep behind the hill.', 'Aasmaan mein shaam ho gayi. Sooraj Dada bole, "Shubh raatri, Taara!" aur pahaad ke peeche so gaye.', 'আকাশে সন্ধে নামল। সূর্যদাদু বললেন, "শুভ রাত্রি, তারা!" আর পাহাড়ের পেছনে ঘুমিয়ে পড়লেন।')],
+    ['yawn', L4('तारा ने जम्हाई ली, "आ…ह!" पर तारा अभी सोना नहीं चाहती थी।', 'Taara yawned, "Aaah!" But Taara did not want to sleep yet.', 'Taara ne jamhaai li, "Aa…h!" Par Taara abhi sona nahin chaahti thi.', 'তারা হাই তুলল, "আ…হ!" কিন্তু তারা এখনই ঘুমোতে চাইছিল না।')],
+    ['moon', L4('"चाँद मामा, चलो खेलें!" तारा ने कहा।', '"Uncle Moon, let’s play!" said Taara.', '"Chaand Mama, chalo khelein!" Taara ne kaha.', '"চাঁদমামা, চলো খেলি!" তারা বলল।')],
+    ['moon2', L4('चाँद मामा मुस्कुराए, "चलो, पहले सबको शुभ रात्रि बोलते हैं।"', 'Uncle Moon smiled. "First, let’s say good night to everyone."', 'Chaand Mama muskuraaye, "Chalo, pehle sabko shubh raatri bolte hain."', 'চাঁদমামা হাসলেন, "চলো, আগে সবাইকে শুভ রাত্রি বলি।"')],
+    ['bird', L4('पेड़ पर चिड़िया अपने घोंसले में बैठी थी। "शुभ रात्रि, चिड़िया!" चिड़िया ने पंख समेटे और सो गई।', 'A little bird sat in her nest in a tree. "Good night, little bird!" The bird folded her wings and fell asleep.', 'Ped par chidiya apne ghonsle mein baithi thi. "Shubh raatri, chidiya!" Chidiya ne pankh samete aur so gayi.', 'গাছে পাখি তার বাসায় বসে ছিল। "শুভ রাত্রি, পাখি!" পাখি ডানা গুটিয়ে ঘুমিয়ে পড়ল।')],
+    ['cow', L4('खेत में गाय बैठी थी। "शुभ रात्रि, गाय!" गाय ने आँखें बंद कीं और सो गई।', 'A cow sat in the field. "Good night, cow!" The cow closed her eyes and fell asleep.', 'Khet mein gaay baithi thi. "Shubh raatri, gaay!" Gaay ne aankhein band keen aur so gayi.', 'মাঠে গরু বসে ছিল। "শুভ রাত্রি, গরু!" গরু চোখ বুজল আর ঘুমিয়ে পড়ল।')],
+    ['frog', L4('तालाब में मेंढक टर्र-टर्र कर रहा था। "शुभ रात्रि, मेंढक!" "टर्र…" और मेंढक भी सो गया।', 'A frog in the pond went ribbit, ribbit. "Good night, frog!" "Ribbit…" And the frog fell asleep too.', 'Taalaab mein mendhak tarr-tarr kar raha tha. "Shubh raatri, mendhak!" "Tarr…" aur mendhak bhi so gaya.', 'পুকুরে ব্যাঙ ডাকছিল গ্যাঙর-গ্যাং। "শুভ রাত্রি, ব্যাঙ!" "গ্যাঙর…" আর ব্যাঙও ঘুমিয়ে পড়ল।')],
+    ['window', L4('एक घर की खिड़की में देखा, {n} कंबल में आराम से लेटे हैं। "शुभ रात्रि, {n}!" {n} ने धीरे से कहा, "शुभ रात्रि, तारा।"', 'In a window, {n} lay snug under a blanket. "Good night, {n}!" {n} whispered, "Good night, Taara."', 'Ek ghar ki khidki mein dekha, {n} kambal mein aaraam se lete hain. "Shubh raatri, {n}!" {n} ne dheere se kaha, "Shubh raatri, Taara."', 'একটা বাড়ির জানলায় দেখা গেল, {n} কম্বল গায়ে আরাম করে শুয়ে আছে। "শুভ রাত্রি, {n}!" {n} আস্তে বলল, "শুভ রাত্রি, তারা।"')],
+    ['blanket', L4('अब सब सो गए थे। चाँद मामा ने अपनी चाँदी जैसी चादर फैलाई और पूरी दुनिया को ओढ़ा दी।', 'Now everyone was asleep. Uncle Moon spread his silver blanket over the whole wide world.', 'Ab sab so gaye the. Chaand Mama ne apni chaandi jaisi chaadar phailaayi aur poori duniya ko odha di.', 'এখন সবাই ঘুমিয়ে পড়েছে। চাঁদমামা তাঁর রুপোলি চাদর বিছিয়ে সারা পৃথিবীকে ঢেকে দিলেন।')],
+    ['sleep', L4('तारा की आँखें भारी हो गईं। "चाँद मामा… कल फिर खेलेंगे…" और तारा भी चमकते-चमकते सो गई।', 'Taara’s eyes grew heavy. "Uncle Moon… let’s play tomorrow…" And Taara fell asleep, still twinkling.', 'Taara ki aankhein bhaari ho gayin. "Chaand Mama… kal phir khelenge…" aur Taara bhi chamakte-chamakte so gayi.', 'তারার চোখ ভারী হয়ে এল। "চাঁদমামা… কাল আবার খেলব…" আর তারাও ঝিকমিক করতে করতে ঘুমিয়ে পড়ল।')],
+    ['night', L4('शुभ रात्रि। 🌙', 'Good night. 🌙', 'Shubh raatri. 🌙', 'শুভ রাত্রি। 🌙')],
+  ],
+};
+export const LORI_WORDS = {
+  title: L4('सो जा, नन्हा तारा', 'Sleep Now, Little Star', 'So ja, nanha taara', 'ঘুমো ঘুমো, ছোট্ট তারা'),
+  lines: [
+    L4('सो जा, सो जा, नन्हा तारा,', 'Sleep now, sleep now, little star,', 'So ja, so ja, nanha taara,', 'ঘুমো ঘুমো, ছোট্ট তারা,'),
+    L4('चाँद ने ओढ़ा कंबल प्यारा।', 'The moon has tucked you where you are.', 'Chaand ne odha kambal pyaara.', 'চাঁদের আলোয় ভরল পাড়া।'),
+    L4('हवा भी धीरे गाती है,', 'The wind is singing soft and low,', 'Hawa bhi dheere gaati hai,', 'বাতাস গাইছে মিষ্টি সুরে,'),
+    L4('नींद की परियाँ आती हैं।', 'The dreams are coming, here they go.', 'Neend ki pariyan aati hain.', 'ঘুমপরিরা আসছে উড়ে।'),
+    L4('आँखें मूँदो, हाथ में हाथ,', 'Close your eyes and hold my hand,', 'Aankhein moondo, haath mein haath,', 'চোখ দুটি বোজো, হাতে হাত,'),
+    L4('सपनों में हम होंगे साथ।', 'We’ll meet again in dreamland.', 'Sapnon mein hum honge saath.', 'স্বপ্নে দেখা হবে সারারাত।'),
+    L4('सुबह सूरज जब आएगा,', 'When the morning sun comes through,', 'Subah sooraj jab aayega,', 'সকালে সূর্য যখন আসবে,'),
+    L4('तारा फिर से मुस्काएगा।', 'Taara will smile again with you.', 'Taara phir se muskaayega.', 'তারা আবার মিষ্টি হাসবে।'),
+  ],
+  play: L4('▶ लोरी बजाओ', '▶ Play the lullaby', '▶ Lori bajao', '▶ ঘুমপাড়ানি বাজাও'),
+  pause: L4('⏸ रोको', '⏸ Pause', '⏸ Roko', '⏸ থামাও'),
+  read: L4('🔊 बोलकर सुनाओ', '🔊 Read it aloud', '🔊 Bolkar sunao', '🔊 পড়ে শোনাও'),
+  sing: L4('गाना बजेगा, तुम साथ में गाओ। मम्मी-पापा भी गा सकते हैं 💛', 'The tune plays, you sing along. Mummy and Papa can sing too 💛', 'Gaana bajega, tum saath mein gaao. Mummy-Papa bhi gaa sakte hain 💛', 'সুর বাজবে, তুমি সঙ্গে গাও। মা-বাবাও গাইতে পারে 💛'),
+};
+export const STORY_UI = {
+  auto: L4('▶ पूरी कहानी सुनो', '▶ Hear the whole story', '▶ Poori kahani suno', '▶ পুরো গল্প শোনো'),
+  end: L4('कहानी खत्म। अब आँखें बंद… 🌙', 'The end. Now close your eyes… 🌙', 'Kahani khatam. Ab aankhein band… 🌙', 'গল্প শেষ। এবার চোখ বন্ধ… 🌙'),
+  lori: L4('🎶 लोरी सुनो', '🎶 Hear the lullaby', '🎶 Lori suno', '🎶 ঘুমপাড়ানি শোনো'),
+  again: L4('🔁 फिर से', '🔁 Again', '🔁 Phir se', '🔁 আবার'),
+};

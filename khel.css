@@ -246,3 +246,18 @@ html.nt-night body { background: #1B1F4B; } html.nt-night .bar h1 { color: #FFF3
 .kwin { position: absolute; left: 18px; top: 14px; font-size: 44px; }
 .kblanket { position: absolute; left: 50%; top: 130px; transform: translateX(-50%); width: 170px; height: 70px; border-radius: 30px 30px 18px 18px; background: repeating-linear-gradient(45deg, #74C0FC 0 14px, #A5D8FF 14px 28px); box-shadow: 0 4px 0 rgba(0,0,0,.12); animation: popIn .4s ease; }
 .kroom .ksleepT { margin-top: 20px; }
+/* bedtime story + lullaby */
+.kstoryt { font-weight: 800; color: var(--ink); }
+.kscene { display: block; width: 100%; padding: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 6px 0 rgba(0,0,0,.1), 0 12px 26px rgba(0,0,0,.1); }
+.kstoryscene { display: block; width: 100%; height: auto; }
+.kstoryscene .tw { animation: twinkle 3s ease-in-out infinite; } .kstoryscene .zz { animation: float 3s ease-in-out infinite; }
+.kstorytext { background: #fff; border-radius: 24px; border: 3px solid #E5DBFF; padding: 14px 16px; margin: 14px 0; font-size: clamp(20px, 5.2vw, 25px); font-weight: 700; line-height: 1.55; min-height: 110px; }
+.kstorytext .sent { border-radius: 10px; padding: 1px 2px; transition: background .25s; }
+.kstorytext .sent.on { background: #E5DBFF; box-shadow: 0 0 0 3px #E5DBFF; }
+.lorib { padding-top: 110px; }
+.klori { position: relative; margin: 0 0 10px; }
+.lline { margin: 0; padding: 4px 8px; font-size: 21px; font-weight: 700; line-height: 1.5; border-radius: 14px; transition: background .3s, color .3s, transform .3s; opacity: .8; }
+.lline.gap { margin-bottom: 12px; }
+.lline.on { background: rgba(255,243,191,.18); color: #FFE066; opacity: 1; transform: scale(1.04); }
+.ksmall { position: relative; font-size: 14px; opacity: .75; margin: 0 0 4px; }
+.knightbox { background: linear-gradient(180deg, #2C2A63, #463D86); color: #FFF3BF; } .knightbox .plus { color: #FFE066; }

@@ -1,8 +1,8 @@
 /* Nanhe Taare service worker: works offline after the first visit.
    App files: network-first (always fresh when online, cached copy offline) — never stuck on an old version.
    Pictures/icons/data/fonts: cache-first. Firebase (login/cloud) is never cached. */
-const V = 'nt-v22';
-const SHELL = ['./', './index.html', './app.css?v=10', './app.js?v=21', './trip.js?v=1', './trip.css?v=1', './khel.js?v=2', './khel2.js?v=3', './gyaan.js?v=2', './khel.css?v=5', './rang.js?v=1', './cloud.js?v=3', './privacy.html', './pricing.html', './terms.html', './refund.html', './firebase-config.js', './manifest.json', './data/seekho.json', './data/hindi.json', './icons/taara.svg', './img/taara/taara-happy.svg', './img/taara/taara-laugh.svg', './img/taara/taara-curious.svg', './img/taara/taara-jump.svg', './icons/icon-192.png'];
+const V = 'nt-v23';
+const SHELL = ['./', './index.html', './app.css?v=10', './app.js?v=22', './trip.js?v=1', './trip.css?v=1', './khel.js?v=2', './khel2.js?v=4', './gyaan.js?v=3', './khel.css?v=6', './rang.js?v=1', './cloud.js?v=3', './privacy.html', './pricing.html', './terms.html', './refund.html', './firebase-config.js', './manifest.json', './data/seekho.json', './data/hindi.json', './icons/taara.svg', './img/taara/taara-happy.svg', './img/taara/taara-laugh.svg', './img/taara/taara-curious.svg', './img/taara/taara-jump.svg', './icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

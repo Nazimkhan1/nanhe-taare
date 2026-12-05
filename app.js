@@ -234,7 +234,7 @@
       ['🧸', N('दोस्तों के साथ खेलो', 'Play with friends', 'Doston ke saath khelo', 'বন্ধুদের সঙ্গে খেলো')], ['🍳', N('रसोई', 'Kitchen', 'Rasoi', 'রান্নাঘর')], ['🛋️', N('कमरा सजाओ', 'Decorate the room', 'Kamra sajao', 'ঘর সাজাও')],
       ['🌻', N('बगीचा', 'Garden', 'Bagicha', 'বাগান')], ['👗', N('कपड़े पहनाओ', 'Dress up', 'Kapde pehnao', 'জামা পরাও')]] },
     { id: 'sona', e: '🌙', c: 1, n: N('सोने का समय', 'Bedtime', 'Sone ka Time', 'ঘুমের সময়'), s: N('कहानी, लोरी, शुभ रात्रि', 'Story, lullaby, good night', 'Kahani, lori, shubh ratri', 'গল্প, ঘুমপাড়ানি, শুভরাত্রি'), items: [
-      ['📖', N('सोने की कहानी', 'Bedtime story', 'Sone ki kahani', 'ঘুমের গল্প')], ['🎶', N('लोरी', 'Lullaby', 'Lori', 'ঘুমপাড়ানি গান')], ['⏲️', N('नींद का टाइमर', 'Sleep timer', 'Neend ka timer', 'ঘুমের টাইমার'), '', 'sona/timer'],
+      ['📖', N('सोने की कहानी', 'Bedtime story', 'Sone ki kahani', 'ঘুমের গল্প'), '', 'sona/kahani'], ['🎶', N('लोरी', 'Lullaby', 'Lori', 'ঘুমপাড়ানি গান'), '', 'sona/lori'], ['⏲️', N('नींद का टाइमर', 'Sleep timer', 'Neend ka timer', 'ঘুমের টাইমার'), '', 'sona/timer'],
       ['🥱', N('तारा को भी नींद आई', 'Taara is sleepy too', 'Taara ko bhi neend aayi', 'তারারও ঘুম পেয়েছে'), '', 'sona/neend']] },
   ];
   // Order of the home tiles (SCREENS[0] must stay 'seekho': the flashcard code reads it by index).
@@ -881,7 +881,7 @@
   // ---- mini-games (khel.js, loaded only when a game opens); the game's title is its tile's name
   const GAME_SECS = ['khelo', 'dimaag', 'ganit', 'sangeet', 'likho', 'yoga', 'inaam', 'sitara', 'coding', 'mann', 'vigyan', 'duniya', 'sona'];
   // games in khel2.js (plan §23 batch A); the rest are in khel.js
-  const K2 = ['gayab', 'jigsaw', 'maze', 'teer', 'loop', 'raasta', 'galti', 'ghadi', 'sikke', 'naap', 'hindi', 'abc', 'bangla', 'ginti', 'certificate', 'bansuri', 'band', 'asan', 'chalo', 'naacho', 'kehti', 'bhavna', 'brush', 'haath', 'baantna', 'shukriya', 'raat', 'sadak', 'chumbak', 'tairna', 'indradhanush', 'titli', 'dino', 'antariksh', 'jhande', 'hello', 'mausam', 'aasmaan', 'paudhe', 'janwar', 'paani', 'timer', 'neend'];
+  const K2 = ['gayab', 'jigsaw', 'maze', 'teer', 'loop', 'raasta', 'galti', 'ghadi', 'sikke', 'naap', 'hindi', 'abc', 'bangla', 'ginti', 'certificate', 'bansuri', 'band', 'asan', 'chalo', 'naacho', 'kehti', 'bhavna', 'brush', 'haath', 'baantna', 'shukriya', 'raat', 'sadak', 'chumbak', 'tairna', 'indradhanush', 'titli', 'dino', 'antariksh', 'jhande', 'hello', 'mausam', 'aasmaan', 'paudhe', 'janwar', 'paani', 'timer', 'neend', 'kahani', 'lori'];
   let khel2Mod = null;
   let khelMod = null;
   const stopKhel = () => { if (khelMod) khelMod.unmount(); if (khel2Mod) khel2Mod.unmount(); };
@@ -891,7 +891,7 @@
     if (!it) { location.replace(`#${sec}`); return; }
     $app.innerHTML = '<div id="trip"></div>';
     const el = document.getElementById('trip');
-    (K2.includes(g) ? import('./khel2.js?v=3').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
+    (K2.includes(g) ? import('./khel2.js?v=4').then((m) => { khel2Mod = m; return m; }) : import('./khel.js?v=2').then((m) => { khelMod = m; return m; })).then((m) => { if (el.isConnected) m.mount(KHEL_API, el, sec, g, pick(it[1])); }).catch(() => { el.innerHTML = `<p class="sub" style="margin-top:60px">${esc(t('soon'))}</p>`; });
   };
 
   const go = (id) => { navStack.push(curHash()); location.hash = id; };
